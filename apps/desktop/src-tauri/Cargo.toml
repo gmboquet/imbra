@@ -16,7 +16,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
 keyring = "3"
-rfd = "0.15"
+rfd = "0.18"
 
 # The operating system's preferred languages, which decide the menu bar's language before the page loads;
 # and the system's own way to open a web page in the person's browser (`open_in_browser`).
