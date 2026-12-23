@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "typescript": "5.9.2",
-    "@types/node": "22.20.0"
+    "@types/node": "26.6.12"
   },
   "engines": {
     "node": ">=22.13.0"
