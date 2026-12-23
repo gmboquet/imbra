@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="imbra-gateway" content="http://127.0.0.1:8732/">
+    <meta name="imbra-workspace-session" content="/__imbra/workspace/">
+    <title>Imbra scientific workbench (local gateway)</title>
+
+    <!--
+      Release metadata. Every host document is generated from this one by tools/local-host.mjs, so
+      this block is the single place the product describes itself: the browser tab, an operating
+      system that installs the page, and a link unfurled in a chat all read from here.
+
+      `theme-color` is stated twice because the application has a real dark mode at styles.css:988.
+      A single value would paint the browser's own chrome in the light background while the page
+      below it is dark, which reads as a rendering fault rather than a choice.
+    -->
+    <meta name="description" content="Imbra is a scientific workbench: state a typed problem, watch the program that answers it, and inspect every result against the evidence and the limits behind it.">
+    <meta name="application-name" content="Imbra">
+    <meta name="theme-color" content="#f6f7f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1412" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="./brand/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Imbra">
+    <meta property="og:title" content="Imbra scientific workbench">
+    <meta property="og:description" content="State a typed problem, watch the program that answers it, and inspect every result against the evidence and the limits behind it.">
+    <meta property="og:image" content="./brand/icon-512.png">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./experience.css">
+    <link rel="stylesheet" href="./research-journey.css">
+    <link rel="stylesheet" href="./workspace-layout.css">
+    <link rel="stylesheet" href="./entity-editors.css">
+    <link rel="stylesheet" href="./controls.css">
+    <link rel="stylesheet" href="./frame.css">
+    <script type="importmap">
+      { "imports": {
+        "@imbra/client-contracts": "./dist/vendor/client-contracts/index.js",
+        "@imbra/localization": "./dist/vendor/localization/index.js",
+        "@imbra/localization/messages/": "./dist/vendor/localization/messages/"
+      } }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="shell.skipToWorkbench">Skip to workbench</a>
+    <div id="imbra-app" data-experience="simple">
+      <div class="app-layout">
+        <aside class="sidebar">
+          <nav aria-label="Workbench views" data-i18n-aria-label="shell.workbenchViews" role="tablist" aria-orientation="vertical">
+            <button role="tab" aria-selected="true" id="tab-messenger" aria-controls="panel-messenger" data-view-target="messenger"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.7-4A8 8 0 1 1 20 11.5Z"/><path d="M8 10h8M8 13.5h5"/></svg><span class="nav-label" data-i18n="shell.chat">Chat</span> <span id="approval-count" aria-label="pending approvals" data-i18n-aria-label="shell.pendingApprovals" hidden></span></button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-research" aria-controls="panel-research" data-view-target="research"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6m-5 0v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/><circle cx="11" cy="17.5" r=".5"/></svg><span class="nav-label" data-i18n="shell.research">Research</span></button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-info" aria-controls="panel-info" data-view-target="info"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 7h7M7.3 9.2l3.5 6.6M16.7 9.2l-3.5 6.6"/></svg><span class="nav-label" data-i18n="nav.info">Info</span></button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-team" aria-controls="panel-team" data-view-target="team"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 4a4 4 0 0 1 0 8"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg><span class="nav-label" data-i18n="shell.team">Team</span></button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-resources" aria-controls="panel-resources" data-view-target="resources"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h16v7H4zM4 14h16v7H4z"/><path d="M8 6.5h.01M8 17.5h.01M12 6.5h5M12 17.5h5"/></svg><span class="nav-label" data-i18n="shell.resources">Resources</span></button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-knowledge" aria-controls="panel-knowledge" data-view-target="knowledge"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h5v16H4zM10 4h5v16h-5zM16 5l4-1 4 15-4 1z"/></svg><span class="nav-label" data-i18n="nav.library">Library</span></button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-admin" aria-controls="panel-admin" data-view-target="admin"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span class="nav-label" data-i18n="shell.settings">Settings</span></button>
+              </nav>
+            <div class="sidebar-settings">
+            <label class="check-label" for="low-bandwidth">
+              <input id="low-bandwidth" type="checkbox" aria-labelledby="low-bandwidth-label">
+              <span id="low-bandwidth-label" data-i18n="shell.lowBandwidthDisplay">Low-bandwidth display</span>
+            </label>
+          </div>
+        </aside>
+
+        <main id="main-content">
+          <section id="panel-messenger" role="tabpanel" aria-labelledby="tab-messenger" data-view="messenger" class="messenger">
+            <!-- The list sits beside the conversation rather than above it: a history list is scanned
+                 vertically, and stacking it over the transcript would push the composer off screen. -->
+            <button id="conversation-toggle" class="conversation-toggle secondary" type="button" aria-expanded="false" aria-controls="conversation-panel" data-i18n="shell.chats">Chats</button>
+            <aside id="conversation-panel" class="conversation-panel" aria-label="Chat histories" data-i18n-aria-label="shell.chatHistories">
+              <div class="conversation-heading">
+                <span class="conversation-heading-title" data-i18n="shell.chats">Chats</span>
+                <button id="conversation-new" type="button" title="New chat" data-i18n-title="shell.newChat" aria-label="New chat" data-i18n-aria-label="shell.newChat">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 15v5Z"/></svg>
+                </button>
+              </div>
+              <div class="conversation-search">
+                <label class="visually-hidden" for="conversation-query" data-i18n="shell.searchConversations">Search conversations</label>
+                <input id="conversation-query" type="search" placeholder="Search chats" data-i18n-placeholder="shell.searchChats" autocomplete="off">
+              </div>
+              <div id="conversation-list"></div>
+            </aside>
+            <div class="messenger-main">
+            <!--
+              The same conversation as Space, laid out the way a messenger is: the transcript takes the
+              height, the composer is pinned beneath it, and a message is a bubble with an author rather
+              than a row in a list. Space stays the structured reading of the same events; this is the
+              one you type in.
+
+              The composer sits below the transcript because that is where every messenger puts it and
+              where a hand already is after reading. Above it, a composer reads as "fill this in", which
+              is a different act from replying to what someone just said.
+            -->
+            <header class="messenger-header">
+              <h2 data-i18n="shell.chat">Chat</h2>
+              <p class="muted" data-i18n="shell.sayWhatYouWantDone">
+                Say what you want done. Add "time limit 10 minutes" or "with evidence" to change how this
+                one runs; everything else comes from Settings.
+              </p>
+            </header>
+            <!-- Which conversation is open, and what it is filed under. The transcript began with no
+                 title of any kind, so a person reading it could not tell which of their conversations
+                 they were in; and R10's projects had nowhere to be set from. Both belong here. -->
+            <div id="conversation-header" class="conversation-header" hidden></div>
+            <div id="messenger-stream" class="messenger-stream" aria-live="polite" aria-label="Conversation" data-i18n-aria-label="shell.conversation"></div>
+            <!-- Above the composer, not below: a list that opens downward would sit off the bottom
+                 of the window, since the composer is already pinned there. -->
+            <!-- Which plan this conversation can edit, and how. The grammar is invisible without it:
+                 nothing else on screen says that "task: …" does something here and nothing elsewhere. -->
+            <div id="plan-banner" class="plan-banner" hidden></div>
+            <div id="completion-box" class="completion-box" hidden></div>
+            <div id="skill-completion-box" class="completion-box" hidden></div>
+            <label class="agent-traffic-toggle" for="show-agent-traffic">
+              <input type="checkbox" id="show-agent-traffic" aria-labelledby="show-agent-traffic-label" />
+              <span id="show-agent-traffic-label" data-i18n="shell.showWhatTheAgentsSaid">Show what the agents said to each other</span>
+            </label>
+            <form id="messenger-composer" class="messenger-composer">
+              <label class="visually-hidden" for="messenger-input" data-i18n="shell.message">Message</label>
+              <!-- What you dropped, before you have said anything about it. Empty until something is
+                   attached, so the composer keeps its shape in the ordinary case. -->
+              <ul id="composer-attachments" class="composer-attachments" aria-label="Attached to this message" data-i18n-aria-label="shell.attachedToThisMessage"></ul>
+              <ul id="composer-skills" class="composer-skills" aria-label="Skills for this message" data-i18n-aria-label="shell.skillsForThisMessage" hidden></ul>
+              <textarea id="messenger-input" name="post" rows="1" required maxlength="4000"
+                        placeholder="Ask anything · @models · /skills" data-i18n-placeholder="shell.askAnythingModelsSkills"
+                        title="Enter sends; Shift+Enter adds a new line" data-i18n-title="shell.enterSendsShiftEnterAdds"
+                        role="combobox" aria-expanded="false" aria-autocomplete="list"
+                        aria-controls="completion-box" spellcheck="true"></textarea>
+              <div class="composer-toolbar">
+                <div id="composer-utilities" class="composer-utilities"></div>
+                <div class="messenger-route muted">
+                  <button type="button" id="route-pick" class="route-pick" aria-haspopup="listbox"
+                          aria-expanded="false" aria-controls="route-options"></button>
+                  <select id="question-execution" class="route-pick" aria-label="Execution environment for this question"><option value="">Default environment</option></select>
+                  <button type="button" id="approval-pick" class="route-pick" aria-haspopup="listbox"
+                          aria-expanded="false" aria-controls="approval-options"></button>
+                  <button type="button" id="knowledge-pick" class="route-pick" aria-haspopup="listbox"
+                          aria-expanded="false" aria-controls="knowledge-options"></button>
+                </div>
+                <div class="composer-actions">
+                  <!-- While a run goes: what it is doing when that is not obvious, then hold and stop. Drawn as
+                       icons by run-control.ts; Send stays live and adds to the run. -->
+                  <span id="run-state" class="run-state muted" aria-live="polite" hidden></span>
+                  <button type="button" id="messenger-pause" class="icon-button run-control" hidden aria-label="Pause" title="Pause" data-i18n-aria-label="shell.pause" data-i18n-title="shell.pause"></button>
+                  <button type="button" id="messenger-stop" class="icon-button run-control run-stop" hidden aria-label="Stop" title="Stop" data-i18n-aria-label="shell.stop" data-i18n-title="shell.stop"></button>
+                  <button type="submit" data-i18n="shell.send">Send</button>
+                </div>
+              </div>
+              <p id="messenger-hint" class="messenger-hint muted" aria-live="polite"></p>
+              <ul id="route-options" class="route-options" role="listbox" aria-label="Which model answers" data-i18n-aria-label="shell.whichModelAnswers" hidden></ul>
+              <ul id="approval-options" class="route-options" role="listbox" aria-label="How much this chat asks before acting" data-i18n-aria-label="shell.howMuchThisChatAsks" hidden></ul>
+              <ul id="knowledge-options" class="route-options" role="listbox" aria-label="What answers may draw on" data-i18n-aria-label="shell.whatAnswersMayDrawOn" hidden></ul>
+            </form>
+            <p id="execution-note" class="muted" aria-live="polite"></p>
+            </div>
+
+            <!--
+              The workbench, beside the conversation rather than behind a tab.
+              ================================================================
+
+              It was its own view, and that was wrong in the way that only shows up when you use it:
+              the panels read a run, and the run is started by typing in the chat — so every question
+              about what just happened cost a trip to another screen and back, and the plan somebody
+              was editing by typing sat where they could not see it while they typed.
+
+              Everything below the divider is built by workbench-view.ts. One mount point on purpose:
+              the arrangement is a tree the reader edits and stores, so writing it out here would be
+              writing down one arrangement and calling it the shape of the screen.
+            -->
+            <div id="workbench-divider" class="workbench-divider" role="separator"
+                 aria-orientation="vertical" aria-label="Resize the workbench" data-i18n-aria-label="shell.resizeTheWorkbench" tabindex="0"></div>
+            <div id="workbench-column" class="workbench-column">
+              <div class="workbench-column-bar">
+                <h2 class="workbench-column-title" tabindex="-1" data-i18n="shell.workbench">Workbench</h2>
+                <button id="workbench-toggle" type="button" class="workbench-toggle"
+                        aria-expanded="true" aria-controls="research-workbench" data-i18n="shell.hide">hide</button>
+              </div>
+              <div id="research-workbench"></div>
+            </div>
+          </section>
+
+
+
+          <section id="panel-research" role="tabpanel" aria-labelledby="tab-research" data-view="research" hidden>
+            <h2 tabindex="-1" data-i18n="shell.research">Research</h2>
+            <div id="research-workspace" class="research-workspace"></div>
+          </section>
+
+
+          <!--
+            No longer a tab: the rail offered Activity, greyed out, and nothing answered a press, so the
+            entry is gone. The section stays because the run's plan, result, evidence and approval list
+            are rendered into the elements below on every read, and it is where Activity returns if it
+            is ever finished. Nothing opens it; `showView("activity")` is still refused with a reason.
+          -->
+          <section id="panel-activity" data-view="activity" hidden>
+            <h2 tabindex="-1" data-i18n="shell.activity">Activity</h2>
+            <p class="lede" data-i18n="shell.whatIsRunningWhatIt">
+              What is running, what it decided, and what it produced.
+            </p>
+
+            <h3 data-i18n="shell.waitingOnYou">Waiting on you</h3>
+            <div id="approval-list" class="approval-list"></div>
+
+            <h3 data-i18n="shell.planAndProgress">Plan and progress</h3>
+            <section class="panel wide">
+              <div class="meta">
+                <span><span data-i18n="shell.programRevision">Program revision</span> <strong id="program-revision"></strong></span>
+                <span><span data-i18n="shell.run">Run</span> <strong id="run-id"></strong></span>
+              </div>
+              <p id="program-shape" class="muted"></p>
+            <ol id="program-list" class="program-list"></ol>
+            </section>
+
+
+            <!-- No section heading over this grid. It read "Result" above a panel also headed
+                 "Result", 43 pixels apart, which looks like a rendering fault; and the grid also holds
+                 "Evidence artifacts", which is not the result, so the outer label was wrong as well as
+                 redundant. Both panels head themselves. -->
+            <div class="grid">
+              <section class="panel">
+                <h3><span data-i18n="shell.result">Result</span> <span id="result-status" class="status"></span></h3>
+                <ul id="limitations" class="plain-list"></ul>
+              </section>
+              <section class="panel">
+                <h3 data-i18n="shell.evidenceArtifacts">Evidence artifacts</h3>
+                <ul id="evidence-list" class="plain-list"></ul>
+              </section>
+            </div>
+
+
+            <h3 data-i18n="shell.artifacts">Artifacts</h3>
+            <section class="panel wide table-scroll">
+              <table>
+                <thead><tr><th data-i18n="shell.artifact">Artifact</th><th data-i18n="shell.mediaType">Media type</th><th data-i18n="shell.size">Size</th><th data-i18n="shell.revision">Revision</th></tr></thead>
+                <tbody id="artifact-list"></tbody>
+              </table>
+            </section>
+
+          </section>
+
+          <section id="panel-knowledge" role="tabpanel" aria-labelledby="tab-knowledge" data-view="knowledge" hidden>
+            <h2 tabindex="-1" data-i18n="nav.library">Library</h2>
+            <!--
+              One pane over everything a model can read here: claims, the bytes behind them, and the
+              conversations in this browser. It sits above the import machinery rather than replacing
+              it — adding a folder still goes through the path below, which keeps the dropped bytes
+              instead of re-reading by a path a packaged app is never granted.
+            -->
+            <div id="library-local">
+              <div class="library-heading"><div><h3 data-i18n="shell.yourFilesReadyToUse">Files</h3><p class="muted" data-i18n="shell.addFilesHereToMake">What you add here can be searched and cited in any chat.</p></div></div>
+              <!-- Adding first, where the eye starts; then what the store already holds, by file. -->
+              <div id="local-import-host"></div>
+              <div id="library-stored-files" hidden></div>
+            </div>
+            <div id="managed-library"></div>
+            <section id="connection-knowledge" class="workspace-hub-section" aria-label="Knowledge store connections" data-i18n-aria-label="shell.knowledgeStoreConnections"></section>
+            <section id="connection-vector" class="workspace-hub-section" aria-label="Vector store connections" data-i18n-aria-label="shell.vectorStoreConnections"></section>
+            <section id="library-skills" class="workspace-hub-section" aria-label="Reusable skills" data-i18n-aria-label="shell.reusableSkills"></section>
+            <details id="library-graph"><summary data-i18n="shell.exploreTheKnowledgeGraph">Knowledge graph</summary></details>
+            <details id="legacy-library">
+            <summary data-i18n="shell.addResearchByFolder">Add research by folder</summary>
+
+            <section class="panel" id="add-folder-panel">
+                <h3 data-i18n="shell.addYourResearch">Add your research</h3>
+                <!-- One place to add, and no choice of model here: each kind of file is read with the model
+                     Settings › Readers names, and a file can be read again with another from the list below. -->
+                <div id="folder-drop" class="drop-zone" tabindex="0">
+                  <span class="drop-zone-hint" data-i18n="library.dropHint">Drop files or folders here</span>
+                  <label for="folder-path" data-i18n="shell.folderOnThisMachineOr">Folder on this machine — or drag one onto this window</label>
+                  <input id="folder-path" type="text" placeholder="/Users/you/Documents/project" spellcheck="false" />
+                  <button id="add-folder" class="secondary" type="button" data-i18n="shell.addFolder">Read path</button>
+                  <button id="browse-files" type="button" data-i18n="shell.chooseFiles">Add files</button>
+                  <button id="browse-folder" class="secondary" type="button" data-i18n="shell.chooseAFolder">Add folder</button>
+                  <input id="folder-picker" type="file" webkitdirectory multiple hidden />
+                  <input id="file-picker" type="file" multiple hidden />
+                  <button id="import-stop" class="secondary" type="button" hidden data-i18n="shell.stopAfterThisFile">Stop after this file</button>
+                </div>
+                <p id="folder-report" class="muted" role="status"></p>
+                <ul id="folder-file-results" class="plain-list" aria-label="Recent import results" data-i18n-aria-label="shell.recentImportResults"></ul>
+                  <p id="index-savings" class="muted"></p>
+              </section>
+            </details>
+          </section>
+
+
+          <section id="panel-info" role="tabpanel" aria-labelledby="tab-info" data-view="info" hidden>
+            <h2 tabindex="-1" data-i18n="nav.info">Info</h2>
+            <!--
+              Everything the app knows from the chats and files it was given, three ways: drawn as a
+              graph, listed as facts, and browsed as files. The graph is built by info-view.ts; the other
+              two panes are the Library's own components, moved here rather than rebuilt.
+            -->
+            <div id="info-view" class="info-view"></div>
+            <div class="info-pane info-pane-graph" data-info-pane="graph"></div>
+            <div class="info-pane info-pane-facts" data-info-pane="facts" hidden>
+              <!-- The list first: it is what somebody opening Facts came for. Gaps under it, and the
+                   words the store keeps returning to folded at the foot, where they are a way in
+                   rather than a wall in front of the list. No lede above it: each row already says where
+                   its claim came from and offers Correct, and Gaps says what is missing. -->
+              <section class="panel">
+                  <h3 data-i18n="shell.claims">Claims</h3>
+                  <div class="claim-controls">
+                      <label class="visually-hidden" for="claim-search" data-i18n="shell.searchClaims">Search claims</label>
+                      <input id="claim-search" type="search" placeholder="Search what is stored" data-i18n-placeholder="shell.searchWhatIsStored" />
+                    </div>
+                    <p id="claim-count" class="muted" role="status"></p>
+                    <ul id="claim-list" class="plain-list"></ul>
+                    <button id="claim-more" type="button" hidden data-i18n="shell.showMore">Show more</button>
+              </section>
+              <section class="panel">
+                  <h3 data-i18n="shell.gaps">Gaps</h3>
+                  <p id="gap-empty" class="muted" data-i18n="shell.nothingRecordedAGapAppears">Nothing recorded. A gap appears when a run needs something the store does not hold and says so; gaps are not derived from what is already here.</p>
+                    <ul id="gap-list" class="plain-list"></ul>
+              </section>
+              <details class="info-topics">
+                <summary data-i18n="info.topics">Topics in the store</summary>
+                <div id="knowledge-ontology"></div>
+              </details>
+            </div>
+            <div class="info-pane info-pane-files" data-info-pane="files" hidden>
+              <div id="knowledge-explorer"></div>
+            </div>
+          </section>
+          <section id="panel-team" role="tabpanel" aria-labelledby="tab-team" data-view="team" hidden>
+            <h2 tabindex="-1" data-i18n="shell.team">Team</h2>
+            <p class="workspace-intro" data-i18n="shell.coordinateThePeopleAndAgents">Coordinate the people and agents working with you.</p>
+            <div id="team-actions" class="workspace-hub-actions"></div>
+            <section id="team-agent-directory" class="workspace-hub-section" aria-label="Configure agents" data-i18n-aria-label="shell.configureAgents"></section>
+            <!--
+              People first, and agents second, because a panel called Team that opens on six agents
+              and no people is answering a question nobody asked. People come from the daemon on
+              this machine; the agents below come from the session.
+            -->
+            <div class="workspace-hub-section"><h3 data-i18n="shell.people">People</h3><p class="muted" data-i18n="shell.everyoneThisWorkspaceHasMet">The people you work with. Their meetings, tasks and mentions attach to them.</p><div id="team-people"></div></div>
+            <div class="workspace-hub-section"><h3 data-i18n="shell.builtInSpecialists">Built-in specialists</h3><p class="muted" data-i18n="shell.existingRuntimeSpecialistsTheirRecorded">Specialists that come with the runtime.</p><div id="team-workers"></div></div>
+            <!-- Meeting files are processed in the Library. -->
+          </section>
+          <section id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" data-view="resources" hidden>
+            <h2 tabindex="-1" data-i18n="shell.resources">Resources</h2>
+            <p class="workspace-intro" data-i18n="shell.seeTheCapacityAvailableTo">Models, tools and machines your work can use.</p>
+            <div id="resource-actions" class="workspace-hub-actions"></div>
+            <div id="resource-balances"></div>
+            <section id="model-directory" class="workspace-hub-section" aria-label="Model directory" data-i18n-aria-label="shell.modelDirectory"></section>
+            <details class="workspace-hub-section" id="model-connection-settings"><summary data-i18n="shell.manageModelConnections">Model connections</summary><section id="connection-model" aria-label="Model connections" data-i18n-aria-label="shell.modelConnections"></section></details>
+            <section id="connection-tool" class="workspace-hub-section" aria-label="Tool servers" data-i18n-aria-label="shell.toolServers"></section>
+            <section id="resource-inventory" class="workspace-hub-section" aria-label="Resource inventory" data-i18n-aria-label="shell.resourceInventory"></section>
+            <section id="connection-compute" class="workspace-hub-section" aria-label="Compute connections" data-i18n-aria-label="shell.computeConnections"></section>
+            <details id="resource-model-fallback" class="workspace-hub-section" open><summary data-i18n="shell.existingRuntimeModelsAndInstalled">Existing runtime models and installed roles</summary><div id="resource-models"></div></details>
+            <details class="workspace-hub-section"><summary data-i18n="shell.connectedComputersAndDevices">Paired devices</summary><div id="admin-devices"></div></details>
+          </section>
+
+          <section id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" data-view="admin" hidden>
+            <h2 tabindex="-1" data-i18n="shell.settings">Settings</h2>
+            <section id="workspace-appearance" class="workspace-appearance" aria-label="Appearance and layout" data-i18n-aria-label="shell.appearanceAndLayout">
+              <h3 data-i18n="shell.appearanceAndLayout">Appearance and layout</h3>
+              <label class="experience-picker">
+                <span data-i18n="shell.workspaceDetail">Workspace detail</span>
+                <select id="experience-mode" aria-label="Workspace detail" data-i18n-aria-label="shell.workspaceDetail">
+                  <option value="simple" data-i18n="shell.simpleView">Simple view</option>
+                  <option value="expert" data-i18n="shell.expertView">Expert view</option>
+                </select>
+              </label>
+              <label class="experience-picker">
+                <span data-i18n="shell.chatDetail">Chat detail</span>
+                <select id="chat-detail" aria-label="Chat detail" data-i18n-aria-label="shell.chatDetail">
+                  <option value="minimal" data-i18n="shell.chatDetailMinimal">Minimal · messages only</option>
+                  <option value="standard" data-i18n="shell.chatDetailStandard">Standard · who answered</option>
+                  <option value="full" data-i18n="shell.chatDetailFull">Full · context and progress</option>
+                </select>
+              </label>
+            </section>
+            <details class="workspace-setting-section"><summary data-i18n="shell.language">Language</summary>
+
+            <!--
+              The language the interface speaks.
+
+              The picker is filled by i18n.ts rather than written out here, so the list of languages and
+              the coverage figure beside each one come from the catalogue itself. A hand-written list
+              would drift from what is actually translated, which is the one thing this setting must
+              not do.
+
+              No paragraph above the picker: its first choice reads "System default (English)" and the note
+              under it says which language is in use and why, so a third line saying it followed the system
+              language (found on 2026-09-29) said it again.
+            -->
+            <!-- Named for screen readers only: the section's own heading, just above, already says it. -->
+            <label class="field">
+              <span class="visually-hidden" data-i18n="shell.language">Language</span>
+              <select id="language-pick" aria-describedby="language-note"></select>
+            </label>
+            <p id="language-note" class="muted" role="status"></p>
+
+            </details>
+            <details id="security-settings" class="workspace-setting-section"><summary data-i18n="settings.security">Security and models</summary>
+            <p class="muted" data-i18n="settings.approvalPrompt">Ask in Chat or use /permissions, /model, /sandbox or /folder.</p>
+            <form id="chat-defaults-form" class="panel wide">
+              <div class="grid">
+                <label>
+                  <span data-i18n="shell.defaultModel">Default model</span>
+                  <select id="default-model" name="default_model" aria-describedby="chat-defaults-note">
+                    <option value="cheap" data-i18n="shell.cheapestThatWorks">Cheapest that works</option>
+                    <option value="fast" data-i18n="shell.fastestThatWorks">Fastest that works</option>
+                    <option value="local-only" data-i18n="shell.onlyModelsOnThisMachine">Only models on this machine</option>
+                  </select>
+                </label>
+                <label>
+                  <span data-i18n="shell.defaultApprovals">Default approvals</span>
+                  <select id="default-approval" name="default_approval" aria-describedby="chat-defaults-note">
+                    <option value="manual" data-i18n="shell.approveEachStep">Approve each step</option>
+                    <option value="auto" data-i18n="shell.autoApprove">Auto approve</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                <span data-i18n="settings.executionLabel">Default execution environment</span>
+                <select id="default-execution" aria-describedby="default-execution-note" disabled></select>
+              </label>
+              <p id="default-execution-note" class="muted"></p>
+              <p id="chat-defaults-note" class="muted"></p>
+              <p id="approval-details" class="muted"></p>
+              <div class="security-actions"><button type="button" id="security-review" class="secondary" data-i18n="settings.approvalHere">Review this chat</button>
+                <button type="button" id="security-folder" class="secondary" data-i18n="settings.folderPick">Choose a folder</button></div>
+              <p id="chat-defaults-status" class="muted" role="status"></p>
+            </form>
+            </details>
+            <details class="workspace-setting-section"><summary data-i18n="shell.requestDefaults">Request defaults</summary>
+            <form id="parameter-form" class="panel wide">
+              <div class="grid">
+                <label>
+                  <span data-i18n="shell.timeLimit">Time limit</span>
+                  <select id="param-wall-seconds" name="wall_seconds">
+                    <option value="" data-i18n="shell.noLimit">No limit</option>
+                    <option value="60" data-i18n="shell.text1Minute">1 minute</option>
+                    <option value="300" data-i18n="shell.text5Minutes">5 minutes</option>
+                    <option value="900" data-i18n="shell.text15Minutes">15 minutes</option>
+                    <option value="1800" data-i18n="shell.text30Minutes">30 minutes</option>
+                    <option value="3600" data-i18n="shell.text1Hour">1 hour</option>
+                    <option value="14400" data-i18n="shell.text4Hours">4 hours</option>
+                  </select>
+                </label>
+                <label>
+                  <span data-i18n="shell.spendLimit">Spend limit</span>
+                  <select id="param-cost-limit" name="cost_limit">
+                    <option value="" data-i18n="shell.noLimit">No limit</option>
+                    <option value="0.25">$0.25</option>
+                    <option value="1">$1</option>
+                    <option value="5">$5</option>
+                    <option value="20">$20</option>
+                  </select>
+                </label>
+                <label>
+                  <span data-i18n="shell.confidenceTarget">Confidence target</span>
+                  <select id="param-confidence" name="confidence_target">
+                    <option value="0.6" data-i18n="shell.lowAnswerQuickly">Low — answer quickly</option>
+                    <option value="0.8" data-i18n="shell.medium">Medium</option>
+                    <option value="0.9" data-i18n="shell.high">High</option>
+                    <option value="0.95" data-i18n="shell.veryHighCheckEverything">Very high — check everything</option>
+                  </select>
+                </label>
+              </div>
+              <label class="check-label" for="param-evidence">
+                <input id="param-evidence" type="checkbox" aria-labelledby="param-evidence-label">
+                <span id="param-evidence-label" data-i18n="shell.requireLinkedEvidenceByDefault">Require linked evidence by default</span>
+              </label>
+              <p class="muted" data-i18n="settings.requestOverrides">For one request, include “time limit 10 minutes” or “with sources” in your message.</p>
+              <p id="parameter-status" class="muted" aria-live="polite"></p>
+            </form>
+
+            </details>
+            <details class="workspace-setting-section"><summary data-i18n="settings.knowledgeStore">Knowledge store</summary>
+            <p id="knowledge-store-hint" class="muted" data-i18n="settings.storeHint">Changing the folder takes effect after you restart the runtime. Existing files stay in their original folder.</p>
+            <form id="knowledge-store-form" class="panel wide">
+              <div class="grid">
+                <label>
+                  <span data-i18n="shell.knowledgeStoreFolder">Knowledge store folder</span>
+                  <input id="knowledge-store-root" name="knowledge_store_root" type="text"
+                         spellcheck="false" autocapitalize="off" autocorrect="off"
+                         aria-describedby="knowledge-store-hint knowledge-store-note" />
+                </label>
+                <button id="knowledge-store-save" type="submit" class="secondary" data-i18n="shell.saveFolder" disabled>Save folder</button>
+              </div>
+              <button id="knowledge-store-retry" type="button" class="secondary" data-i18n="common.retry" hidden>Retry</button>
+              <p id="knowledge-store-note" class="muted" aria-live="polite" data-i18n="shell.readingWhereTheStoreIs">Reading where the store is…</p>
+            </form>
+            </details>
+            <details class="workspace-setting-section"><summary data-i18n="shell.credentials">Credentials</summary>
+            <p class="muted" data-i18n="shell.addOrUpdateCredentialsIn">
+              Add or update credentials in a saved model, store or compute connection. Saved keys stay
+              hidden; you can keep, replace or clear them. Existing runtime credentials are listed separately.
+            </p>
+            <p class="muted"><button type="button" class="file-link" data-open-models data-i18n="shell.modelsAreAddedInResources">Models are added and removed in Resources › Models.</button></p>
+            <div id="connection-credentials" class="connection-credentials" aria-label="Editable connection credentials" data-i18n-aria-label="shell.editableConnectionCredentials"></div><details><summary data-i18n="shell.existingRuntimeCredentialStatus">Existing runtime credential status</summary><div id="admin-credentials"></div></details>
+            <!-- Where model downloads go and where files already on this machine are looked for (model-sources-view.ts). -->
+            <div id="model-files-setting" class="model-files-setting"></div>
+
+            </details>
+            <!-- Which model reads each kind of file. The Library asked beside every import; it is chosen once here. -->
+            <details class="workspace-setting-section" id="settings-readers"><summary data-i18n="readers.heading">Readers</summary>
+            <p class="muted" data-i18n="readers.lead">Each kind of file you add is read with the model set here. To read a file again with another model, choose it under Library › Files.</p>
+            <div id="readers-picture" hidden></div>
+            <!-- What "readable" means here, measured on this machine rather than listed: collapsed, because
+                 it is reference, not a decision. -->
+            <details id="modality-details">
+              <summary id="modality-summary" data-i18n="shell.whatThisMachineCanRead">What this machine can read</summary>
+              <div id="modality-list"></div>
+            </details>
+            </details>
+            <!-- Which engines models may search the web with, in order, and which models may use which.
+                 Drawn by websearch-settings.ts from the daemon's v1/web-search, when this is opened. -->
+            <details class="workspace-setting-section" id="settings-websearch"><summary data-i18n="websearch.heading">Web search</summary>
+            <div id="websearch-settings" class="websearch-settings"></div>
+            </details>
+            <!--
+              Last but the advanced settings: most work here needs nothing beyond this device, and second on
+              the page it put a team's connection above everything one person sets.
+            -->
+            <details class="project-team-workspace">
+              <summary data-i18n="shell.connectATeamWorkspace">Team workspace</summary>
+              <p data-i18n="shell.mostWorkHereDoesNot">Most work here needs nothing beyond this device. Connect a shared workspace only if a team needs to track execution together.</p>
+              <div id="managed-projects" class="managed-projects"></div>
+            </details>
+            <details class="workspace-setting-section"><summary data-i18n="shell.advancedRuntimeSettings">Advanced runtime settings</summary>
+
+            <h3 data-i18n="shell.droppingFilesOntoThisWindow">Dropping files onto this window</h3>
+            <p id="shell-drop-state" class="muted" data-i18n="shell.checking">Checking…</p>
+
+            <!--
+              Each diagnostic below is a section of its own. Opened together they were one block about
+              12,700 pixels tall; closed, each is its heading and the one sentence that says where it
+              stands (filled in by settings-diagnostics.ts from what the panel drew). The panels draw no
+              heading of their own, because the heading is here.
+            -->
+            <details class="settings-diagnostic" data-diagnostic="stored">
+              <summary><h3 data-i18n="shell.storedKnowledge">Stored knowledge</h3><span id="admin-stored-status" class="settings-diagnostic-status"></span></summary>
+              <!-- Counted here and listed once, in Info › Facts, where each fact is corrected or retired. -->
+              <div id="admin-stored"></div>
+            </details>
+            <!-- The transcripts this machine's harnesses have already written. Shown before the
+                 button that takes them in, because it is somebody's whole working history. -->
+            <details class="settings-diagnostic" data-diagnostic="history">
+              <summary><h3 data-i18n="chat.whatThisMachineHasAlready">What this machine has already recorded</h3><span id="admin-history-status" class="settings-diagnostic-status"></span></summary>
+              <div id="admin-history"></div>
+            </details>
+            <!-- What reads the words out of scans, and whether it has ever been checked against text
+                 this machine already holds. Beside the folder panel because that is where recognised
+                 passages come from. -->
+            <details class="settings-diagnostic" data-diagnostic="recogniser">
+              <summary><h3 data-i18n="explorer.readingWordsOutOfPictures">Reading words out of pictures</h3><span id="admin-recogniser-status" class="settings-diagnostic-status"></span></summary>
+              <div id="admin-recogniser"></div>
+            </details>
+            <!-- Binding a measurement's own space to words, which is the only route into a satellite
+                 embedding tile: nothing can look at sixty-four numbers per pixel and say what it is.
+                 Beside the recogniser because the pairs come from names it reads off a map sheet. -->
+            <details class="settings-diagnostic" data-diagnostic="ground">
+              <summary><h3 data-i18n="research.bindingMeasuredGroundToWords">Binding measured ground to words</h3><span id="admin-ground-status" class="settings-diagnostic-status"></span></summary>
+              <div id="admin-ground"></div>
+            </details>
+            <details class="settings-diagnostic" data-diagnostic="training">
+              <summary><h3 data-i18n="shell.training">Training</h3><span id="admin-training-status" class="settings-diagnostic-status"></span></summary>
+              <div id="admin-training"></div>
+            </details>
+            <!-- What the workspace has noticed about the person and concluded, who does what, how they
+                 write and which answers they judged. -->
+            <details class="settings-diagnostic" data-diagnostic="learning">
+              <summary><h3 data-i18n="settings.whatThisWorkspaceHasNoticed">What this workspace has noticed</h3><span id="admin-learning-status" class="settings-diagnostic-status"></span></summary>
+              <div id="admin-learning"></div>
+            </details>
+            <!-- Which model class answers, as each class's router last fitted it. Drawn by the learning
+                 panel into its own section, so it can be opened without the rest. -->
+            <details class="settings-diagnostic" data-diagnostic="routing">
+              <summary><h3 data-i18n="settings.routing">Routing</h3><span id="admin-routing-status" class="settings-diagnostic-status"></span></summary>
+              <div id="admin-routing"></div>
+            </details>
+            <!-- What the runtime has learned about which tool suits which task, and whether it is
+                 acting on it. A policy that quietly changed routing with nothing on screen would be
+                 the arrangement this whole application exists to refuse. -->
+            <details class="settings-diagnostic" data-diagnostic="tool-policy">
+              <summary><h3 data-i18n="settings.choosingWhichToolToUse">Choosing which tool to use</h3><span id="admin-tool-policy-status" class="settings-diagnostic-status"></span></summary>
+              <div id="admin-tool-policy"></div>
+            </details>
+            <!-- Whether the confidence numbers this app puts on every claim may be quoted or
+                 only compared. Measured by the daemon, not asserted here. -->
+            <details class="settings-diagnostic" data-diagnostic="calibration">
+              <summary><h3 data-i18n="research.whetherTheseConfidenceNumbersMean">Whether these confidence numbers mean anything</h3><span id="admin-calibration-status" class="settings-diagnostic-status"></span></summary>
+              <div id="admin-calibration"></div>
+            </details>
+            </details>
+          </section>
+        </main>
+      </div>
+      <footer class="workspace-statusbar">
+        <p id="connection-state" class="connection-state" role="status"></p>
+        <div class="session-summary" hidden aria-label="Current session" data-i18n-aria-label="shell.currentSession">
+          <span id="session-name" data-i18n="shell.loadingSession">Loading session…</span>
+          <span id="principal-name" class="muted"></span>
+        </div>
+      </footer>
+      <div class="application-notice">
+        <div id="application-status" role="status" aria-live="polite" data-i18n="shell.loadingWorkbench">Loading workbench…</div>
+        <button id="application-dismiss" type="button" aria-label="Close" data-i18n-aria-label="app.close">×</button>
+      </div>
+
+      <!-- The question a drop raises when it arrives without a location.
+
+           A browser hands a page the bytes of a dropped file and withholds where it came from, and
+           nothing here is read without a path — so a dropped picture used to produce a red line saying
+           the window could not see where it came from, and no way forward but finding the Knowledge
+           panel and typing an absolute path from memory. The missing fact is one folder, and asking for
+           it is also how access to that folder is given: on the desktop the chooser below is the
+           system's own, and picking a folder in it is the grant. -->
+      <div id="folder-access" class="folder-access" role="dialog" aria-modal="true"
+           aria-labelledby="folder-access-heading" aria-describedby="folder-access-detail" hidden>
+        <div class="folder-access-card">
+          <h2 id="folder-access-heading" data-i18n="shell.whichFolderIsThatFile">Which folder is that file in?</h2>
+          <p id="folder-access-detail" class="muted"></p>
+          <label for="folder-access-path" data-i18n="shell.folderOnThisMachine">Folder on this machine</label>
+          <input id="folder-access-path" type="text" placeholder="/Users/you/Downloads" spellcheck="false" />
+          <p id="folder-access-report" class="muted" role="status"></p>
+          <div class="folder-access-actions">
+            <!-- Shown only where the host has a chooser to open, like the one on the Knowledge panel. -->
+            <button id="folder-access-browse" type="button" hidden data-i18n="shell.chooseFolder">Choose folder…</button>
+            <button id="folder-access-grant" type="button" data-i18n="shell.giveAccess">Give access</button>
+            <button id="folder-access-cancel" type="button" class="secondary" data-i18n="shell.cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./dist/src/boot.js" data-imbra-entry="production"></script>
+  </body>
+</html>

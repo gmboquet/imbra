@@ -1,0 +1,183 @@
+/* --------------------------------------------------------------------------------- dropping in */
+
+/*
+ * What a drop target looks like while something is held over it.
+ *
+ * There was no rule for this at all, so the window sat completely inert while a folder hovered over
+ * it — and since Tauri had also swallowed the drop itself, "drag and drop does not work" was the
+ * only conclusion available to anyone trying it. Feedback while hovering is what tells a person the
+ * window will take the thing before they let go of it.
+ */
+[data-drop-over="true"],
+#messenger-input[data-over="true"] {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+
+/*
+ * The question a pathless drop raises, over the top of everything.
+ *
+ * A dialog rather than another line in the status toast: the toast reports, and this one asks — it
+ * needs a field, a chooser and a way out, and it has to hold still until it is answered. Above the
+ * status toast's own layer, since a poll's announcement must not land on top of the thing asking for
+ * an answer.
+ */
+.folder-access {
+  align-items: center;
+  background: rgb(16 24 20 / 45%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  position: fixed;
+  z-index: 40;
+}
+
+.folder-access[hidden] { display: none; }
+
+.folder-access-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 0.5rem;
+  max-width: min(32rem, 100%);
+  padding: 1.25rem;
+  width: 100%;
+}
+
+.folder-access-card h2 { font-size: 1.0625rem; margin: 0; }
+.folder-access-card p { margin: 0; }
+.folder-access-card label { font-size: 0.8125rem; }
+.folder-access-card input { width: 100%; }
+/* Nothing to report yet is not a gap in the layout. */
+.folder-access-card p:empty { display: none; }
+
+.folder-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  /* The chooser and the typed path both grant; Cancel is pushed away from them so the button that
+     dismisses the question is not adjacent to the two that answer it. */
+  justify-content: flex-start;
+  margin-top: 0.25rem;
+}
+
+.folder-access-actions #folder-access-cancel { margin-left: auto; }
+
+/* ------------------------------------------------------------------------------- attachments */
+
+/*
+ * What you dropped, sitting above the typing box until you have said what to do with it.
+ *
+ * A row rather than a list: a handful of small chips reads at a glance, and a stack of full-width rows
+ * would push the transcript off the screen for something that is only there until the message is sent.
+ */
+.composer-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+
+.attachment {
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  display: flex;
+  font-size: 0.8125rem;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  /* The remove control sits in the corner rather than in the row, so the chip is the width of its
+     name and nothing else. */
+  position: relative;
+}
+
+.attachment-icon { flex: none; font-size: 1rem; line-height: 1; }
+
+/* The name is the part worth the space; a long one is cut in the middle of the row, not the layout. */
+.attachment-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-status { flex: 0 1 auto; font-size: 0.75rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* A file still being read cannot be asked about yet, and a failed one will not be there at all. */
+.attachment[data-state="reading"] { opacity: 0.75; }
+/*
+ * A failure gets the room to say why.
+ *
+ * The reason sat on one unwrapped line inside a chip clipped to the row's width, so "There is nothing
+ * at /tmp/…/aaaa….txt on this machine" was cut off mid-path with no way to read the rest — on the one
+ * chip whose entire purpose is to explain itself. A chip that failed takes the whole row and wraps.
+ */
+.attachment[data-state="failed"] {
+  border-color: var(--danger, #b3261e);
+  flex-basis: 100%;
+}
+
+.attachment[data-state="failed"] .attachment-status {
+  color: var(--danger, #b3261e);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* The name may still be long; it keeps its ellipsis so the reason is what gets the space. */
+.attachment[data-state="failed"] .attachment-name { flex: 0 1 auto; }
+
+/*
+ * A small × in the corner, and only while you are pointing at the chip.
+ *
+ * It sat in the row as a full-height button, which made every chip wider than its own name and put a
+ * permanent piece of chrome next to something that is usually about to be sent anyway. Out of the flow
+ * and out of sight until wanted, the chip is just the file.
+ *
+ * It stays reachable by keyboard: `:focus-visible` brings it back, because a control that only exists
+ * under a pointer is a control somebody tabbing through the composer can never use.
+ */
+.attachment-remove {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-3);
+  cursor: pointer;
+  display: flex;
+  font-size: 0.6875rem;
+  height: 1rem;
+  justify-content: center;
+  line-height: 1;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  right: -0.3rem;
+  top: -0.3rem;
+  transition: opacity var(--fast);
+  width: 1rem;
+}
+
+.attachment:hover .attachment-remove,
+.attachment-remove:focus-visible { opacity: 1; }
+
+/* The mark stays a small ×; the target is what a finger needs. 16px drawn, 24px to hit, which is the
+   size WCAG 2.2 asks for and the size every other small control here already has. */
+.attachment-remove::after { content: ""; inset: -0.25rem; position: absolute; }
+
+.attachment-remove:hover { color: var(--text); }
+
+/* No pointer to hover with, so it is always there. */
+@media (hover: none) {
+  .attachment-remove { opacity: 1; }
+}

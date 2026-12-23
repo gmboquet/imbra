@@ -1,0 +1,165 @@
+{
+  "comment": "Requested preference lists and the locale each must resolve to. Run by the TypeScript tests and by the desktop host's Rust tests, so the two cannot disagree.",
+  "cases": [
+    {
+      "requested": [
+        "en-US"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "en-GB",
+        "fr-FR"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "zh-Hans-US",
+        "en-US"
+      ],
+      "expected": "zh-Hans"
+    },
+    {
+      "requested": [
+        "zh-Hant-US"
+      ],
+      "expected": "zh-Hant"
+    },
+    {
+      "requested": [
+        "zh-CN"
+      ],
+      "expected": "zh-Hans"
+    },
+    {
+      "requested": [
+        "zh-TW"
+      ],
+      "expected": "zh-Hant"
+    },
+    {
+      "requested": [
+        "zh-HK"
+      ],
+      "expected": "zh-Hant"
+    },
+    {
+      "requested": [
+        "zh-Hans-HK"
+      ],
+      "expected": "zh-Hans"
+    },
+    {
+      "requested": [
+        "zh"
+      ],
+      "expected": "zh-Hans"
+    },
+    {
+      "requested": [
+        "zh_TW"
+      ],
+      "expected": "zh-Hant"
+    },
+    {
+      "requested": [
+        "yue-Hant-HK"
+      ],
+      "expected": "zh-Hant"
+    },
+    {
+      "requested": [
+        "pt-BR"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "es-419"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "ar-EG"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "ja-JP"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "ko-KR"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "de-CH"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "ru-RU"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "hi-IN"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "fr-CA"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "nb-NO",
+        "zh-TW"
+      ],
+      "expected": "zh-Hant"
+    },
+    {
+      "requested": [
+        "nb-NO",
+        "sv-SE"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "zh-Hans-CN-u-nu-hanidec"
+      ],
+      "expected": "zh-Hans"
+    },
+    {
+      "requested": [
+        "EN-us"
+      ],
+      "expected": "en"
+    },
+    {
+      "requested": [],
+      "expected": "en"
+    },
+    {
+      "requested": [
+        "",
+        "*",
+        "C"
+      ],
+      "expected": "en"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imbra-harness"
+dynamic = ["version"]
+description = "A standalone Python agent harness with bounded model sessions, explicit tools, and replayable work."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{name = "Grant Boquet"}]
+keywords = ["agents", "harness", "tool calling", "replay"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+]
+dependencies = []
+
+[project.optional-dependencies]
+rsi = [
+  "numpy>=2,<3", "scipy>=1.16,<2", "torch>=2.10,<3", "transformers==5.13.0",
+  "safetensors>=0.5"
+]
+security = ["cryptography>=42"]
+dev = ["setuptools>=77", "wheel", "pytest>=8", "cryptography>=42", "ruff>=0.15", "build>=1.2", "twine>=6"]
+
+[project.scripts]
+imbra-harness = "imbra.cli:main"
+imbra-conformance = "imbra.language.conformance:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "imbra.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+include = ["imbra", "imbra.language", "imbra.ops", "imbra.ops.adapters", "imbra.runtime",
+           "imbra.rsi", "imbra.rsi.measured", "imbra.rsi.interventions",
+           "imbra.runtime.mcp", "imbra.runtime.skills", "imbra.runtime.task", "imbra.security"]
+
+[tool.setuptools.package-data]
+"imbra.rsi" = ["lean/Finite.lean", "lean/LICENSE", "lean/NOTICE",
+               "chat_ui/*.html", "chat_ui/*.js", "chat_ui/*.css"]
+"imbra.rsi.measured" = ["sources.R"]
+"imbra.rsi.interventions" = ["workers/*.py"]
+imbra = ["protocols/COMPATIBILITY.md", "protocols/v1/README.md", "protocols/v1/*.json",
+         "protocols/v1/fixtures/*.json"]
+"imbra.language" = ["quantitative-semantics-v1.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+python_classes = ["Test*", "*Test"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

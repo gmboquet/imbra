@@ -1,0 +1,13 @@
+{
+  "readers.allKinds": "所有文件类型：这里可以读取 {total} 种中的 {readable} 种",
+  "readers.automatic": "自动",
+  "readers.automaticNamed": "自动 · {model}",
+  "readers.failed": "无法保存该读取器。",
+  "readers.heading": "读取器",
+  "readers.lead": "你添加的每种文件都会用这里设置的模型读取。要用其他模型重新读取某个文件，请在“资料库 › 文件”中选择它。",
+  "readers.noPictureReader": "这台机器上还没有能读取图片的模型。请在本地运行时中拉取一个视觉模型，或声明一个可接收图片的远程模型。",
+  "readers.pictures": "图片、视频和图表",
+  "readers.remoteModel": "{model} · {provider}（远程）",
+  "readers.saved": "读取器已保存。",
+  "readers.saving": "正在保存…"
+}

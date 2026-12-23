@@ -1,0 +1,25 @@
+{
+  "constraint": null,
+  "dependencies": [
+    "source-rate",
+    "background-rate"
+  ],
+  "description": "",
+  "dtype": "float64",
+  "expression": "source-rate + background-rate",
+  "id": "total-rate",
+  "prior": null,
+  "role": "derived",
+  "schema_version": "1.0.0",
+  "shape": [],
+  "transform": {
+    "kind": "identity",
+    "lower": 0.0,
+    "offset": 0.0,
+    "scale": 1.0,
+    "schema_version": "1.0.0",
+    "upper": 1.0
+  },
+  "unit": "kg/s",
+  "value": null
+}

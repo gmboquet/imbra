@@ -1,0 +1,62 @@
+{
+  "acceptance": {
+    "minimum_evidence": 1,
+    "verified": true
+  },
+  "authority": {
+    "allowed_effects": [
+      "pure",
+      "read"
+    ],
+    "approvals": [
+      "approval:read"
+    ],
+    "principals": [
+      "principal:operator"
+    ],
+    "readable_scopes": [
+      "scope:public"
+    ],
+    "writable_scopes": []
+  },
+  "budget": {
+    "accelerator_seconds": 0,
+    "child_depth": 1,
+    "cost": 1.5,
+    "cpu_seconds": 10,
+    "memory_bytes": 1000000,
+    "network_bytes": 5000,
+    "storage_bytes": 100000,
+    "tokens": 2000,
+    "wall_seconds": 30
+  },
+  "evidence": [
+    "evidence:policy"
+  ],
+  "extensions": {
+    "example:priority": "high",
+    "unknown-future-namespace:opaque-payload": {
+      "nested": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "artifact:answer",
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "media_type": "application/vnd.imbra.answer+json",
+      "revision": 2,
+      "schema_id": "schema:answer",
+      "schema_version": "1.0.0",
+      "size_bytes": 41
+    }
+  ],
+  "objective": "Produce a verified answer.",
+  "output_schema": "schema:answer",
+  "parent_problem_id": null,
+  "problem_id": "problem:root",
+  "schema_version": "1.0.0"
+}

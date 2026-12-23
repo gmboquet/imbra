@@ -1,0 +1,11 @@
+{
+  "family": "lognormal",
+  "id": "source-rate-prior",
+  "parameters": {
+    "log_mean": 2.0,
+    "log_std": 0.5
+  },
+  "schema_version": "1.0.0",
+  "source_ref": "knowledge://claim/source-rate-prior",
+  "unit": "kg/s"
+}

@@ -1,0 +1,22 @@
+{
+  "panel.calls": "调用",
+  "panel.capability": "工具来源",
+  "panel.chain": "调用链",
+  "panel.computation": "计算",
+  "panel.crossplot": "交会图",
+  "panel.data": "数据",
+  "panel.evidence": "证据",
+  "panel.filePreview": "文件",
+  "panel.gap": "能力缺口",
+  "panel.geoScene": "三维重建",
+  "panel.imagery": "岩心图像",
+  "panel.knowledge": "知识库",
+  "panel.map": "地图",
+  "panel.matrix": "资料矩阵",
+  "panel.progress": "进度",
+  "panel.project": "项目",
+  "panel.reasoning": "推理",
+  "panel.section": "连井剖面",
+  "panel.seismic": "地震剖面",
+  "panel.well": "测井"
+}

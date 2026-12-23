@@ -1,0 +1,51 @@
+/* -------------------------------------------------------------------------------------- dark
+
+   Redefined at the token layer only, so every rule above holds without a dark-mode twin. The
+   surfaces stay close together for the same reason they do in light: depth as a sequence of
+   near-neighbours rather than a few hard jumps. */
+
+/* Not for a reader who chose Light: the settings stamp `data-workspace-theme` on the root, and an
+   operating system set to dark gave that reader dark ink on the light accent — 3.6:1 on the Send
+   button. `html` rather than `:root` so this ties with the chosen palettes in workspace-layout.css,
+   which load later and so still win for a reader who chose Dark. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-workspace-theme="light"]) {
+    --bg: #0e1412;
+    --surface: #161d1a;
+    --surface-2: #1c2521;
+    --surface-3: #253029;
+
+    --text: #e8efec;
+    --text-2: #9aa8a3;
+    --text-3: #83918c; /* Lifted from #6f7d78: at that value timestamps and the context line sat at
+                          4.33:1 on this surface, just under the 4.5 a body-sized text needs, and the
+                          "New" button at 3.65 — close enough to look deliberate and still unreadable
+                          for anyone who needs the contrast. */
+
+    --border: #26302c;
+    --border-strong: #36423d;
+
+    --accent: #3fa383;
+    --accent-soft: #172e26;
+    --accent-text: #7fd4b6;
+
+    --warning: #d6a45c;
+    --warning-soft: #2a2318;
+    --error: #f2867e;
+    --error-soft: #2e1b1a;
+    --success-soft: #16302a;
+    --success-text: #6ecfab;
+    --warning-border: #3d3524;
+    /* Dark ink on the accent, because the dark-mode accent is light enough that white on it fails
+       contrast — the same token, a different correct answer. */
+    --on-accent: #08110d;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 25%), 0 8px 20px rgb(0 0 0 / 30%);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 45%);
+    --ring: 0 0 0 3px rgb(63 163 131 / 25%);
+    /* Lifted for a dark surface: the light-mode red is unreadable on it. */
+    --danger: #ff8a80;
+  }
+
+}

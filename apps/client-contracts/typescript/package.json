@@ -1,0 +1,21 @@
+ {
+  "name": "@imbra/client-contracts",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "NODE_NO_WARNINGS=1 node tools/build.mjs",
+    "check": "npm run build && node --check dist/index.js",
+    "test:schema-evolution": "npm run build && node --test tests/schema-evolution.test.mjs"
+  }
+}

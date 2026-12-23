@@ -1,0 +1,303 @@
+{
+  "chat_statement": {
+    "author": "research",
+    "author_kind": "agent",
+    "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+    "created_ms": 1788838921291,
+    "id": "message:70e897a63fb133480a41f446d9d43a381c30ca8608bfd9bbbe6b40b518d1581f",
+    "kind": "reply",
+    "membership_revision": 1,
+    "participants": [
+      {
+        "binding": "automatic",
+        "id": "imbra",
+        "kind": "assistant",
+        "name": "Imbra"
+      },
+      {
+        "binding": "deployment:v1",
+        "id": "research",
+        "kind": "agent",
+        "name": "Research"
+      }
+    ],
+    "previous_sha256": "b3dcabaf0031aff3bc294269757b6d2b5b179ff9a8930b8fdac32e5a3a436d35",
+    "provenance": {
+      "identity": {
+        "binding": "deployment:v1",
+        "id": "research",
+        "kind": "agent",
+        "name": "Research"
+      },
+      "included": [
+        "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419"
+      ],
+      "omitted_before": 0,
+      "output": {
+        "artifact_id": "sha256:8033404775a230402add0035f7d8a145046b2bafa42ee761949b030a64e90cee",
+        "content_sha256": "8033404775a230402add0035f7d8a145046b2bafa42ee761949b030a64e90cee",
+        "media_type": "text/plain; charset=utf-8",
+        "revision": 1,
+        "schema_id": "imbra.content.text",
+        "schema_version": "1.0.0",
+        "size_bytes": 27
+      },
+      "project": "p",
+      "quality_status": "not_evaluated",
+      "result": {
+        "artifact_id": "sha256:b3154b7fbf3cd49f9bb1487b3384a3c0a5709243d17256cb81855d3111ad3e21",
+        "content_sha256": "b3154b7fbf3cd49f9bb1487b3384a3c0a5709243d17256cb81855d3111ad3e21",
+        "media_type": "application/octet-stream",
+        "revision": 1,
+        "schema_id": "imbra.language.result",
+        "schema_version": "1.0.0",
+        "size_bytes": 572
+      },
+      "source_sha256": "b3dcabaf0031aff3bc294269757b6d2b5b179ff9a8930b8fdac32e5a3a436d35",
+      "task": "p/reply",
+      "text_complete": true,
+      "work_sha256": "236e437259acc04b5aa4ae910b5cb6c22da833f0c70a3fbf5bc6e5fdfcb1b5d5"
+    },
+    "recipient": null,
+    "reply_to": "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419",
+    "schema_version": "1.1.0",
+    "sequence": 2,
+    "text": "A bounded synthetic answer."
+  },
+  "chat_reply_statement": {
+    "author": "research",
+    "author_kind": "agent",
+    "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+    "created_ms": 1788838921291,
+    "id": "message:70e897a63fb133480a41f446d9d43a381c30ca8608bfd9bbbe6b40b518d1581f",
+    "kind": "reply",
+    "membership_revision": 1,
+    "participants": [
+      {
+        "binding": "automatic",
+        "id": "imbra",
+        "kind": "assistant",
+        "name": "Imbra"
+      },
+      {
+        "binding": "deployment:v1",
+        "id": "research",
+        "kind": "agent",
+        "name": "Research"
+      }
+    ],
+    "previous_sha256": "b3dcabaf0031aff3bc294269757b6d2b5b179ff9a8930b8fdac32e5a3a436d35",
+    "provenance": {
+      "identity": {
+        "binding": "deployment:v1",
+        "id": "research",
+        "kind": "agent",
+        "name": "Research"
+      },
+      "included": [
+        "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419"
+      ],
+      "omitted_before": 0,
+      "output": {
+        "artifact_id": "sha256:8033404775a230402add0035f7d8a145046b2bafa42ee761949b030a64e90cee",
+        "content_sha256": "8033404775a230402add0035f7d8a145046b2bafa42ee761949b030a64e90cee",
+        "media_type": "text/plain; charset=utf-8",
+        "revision": 1,
+        "schema_id": "imbra.content.text",
+        "schema_version": "1.0.0",
+        "size_bytes": 27
+      },
+      "project": "p",
+      "quality_status": "not_evaluated",
+      "result": {
+        "artifact_id": "sha256:b3154b7fbf3cd49f9bb1487b3384a3c0a5709243d17256cb81855d3111ad3e21",
+        "content_sha256": "b3154b7fbf3cd49f9bb1487b3384a3c0a5709243d17256cb81855d3111ad3e21",
+        "media_type": "application/octet-stream",
+        "revision": 1,
+        "schema_id": "imbra.language.result",
+        "schema_version": "1.0.0",
+        "size_bytes": 572
+      },
+      "source_sha256": "b3dcabaf0031aff3bc294269757b6d2b5b179ff9a8930b8fdac32e5a3a436d35",
+      "task": "p/reply",
+      "text_complete": true,
+      "work_sha256": "236e437259acc04b5aa4ae910b5cb6c22da833f0c70a3fbf5bc6e5fdfcb1b5d5"
+    },
+    "recipient": null,
+    "reply_to": "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419",
+    "schema_version": "1.1.0",
+    "sequence": 2,
+    "text": "A bounded synthetic answer."
+  },
+  "chat_message_result": {
+    "schema_version": "1.0.0",
+    "message": {
+      "author": "research",
+      "author_kind": "agent",
+      "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+      "created_ms": 1788838921291,
+      "id": "message:70e897a63fb133480a41f446d9d43a381c30ca8608bfd9bbbe6b40b518d1581f",
+      "kind": "reply",
+      "membership_revision": 1,
+      "participants": [
+        {
+          "binding": "automatic",
+          "id": "imbra",
+          "kind": "assistant",
+          "name": "Imbra"
+        },
+        {
+          "binding": "deployment:v1",
+          "id": "research",
+          "kind": "agent",
+          "name": "Research"
+        }
+      ],
+      "previous_sha256": "b3dcabaf0031aff3bc294269757b6d2b5b179ff9a8930b8fdac32e5a3a436d35",
+      "provenance": {
+        "identity": {
+          "binding": "deployment:v1",
+          "id": "research",
+          "kind": "agent",
+          "name": "Research"
+        },
+        "included": [
+          "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419"
+        ],
+        "omitted_before": 0,
+        "output": {
+          "artifact_id": "sha256:8033404775a230402add0035f7d8a145046b2bafa42ee761949b030a64e90cee",
+          "content_sha256": "8033404775a230402add0035f7d8a145046b2bafa42ee761949b030a64e90cee",
+          "media_type": "text/plain; charset=utf-8",
+          "revision": 1,
+          "schema_id": "imbra.content.text",
+          "schema_version": "1.0.0",
+          "size_bytes": 27
+        },
+        "project": "p",
+        "quality_status": "not_evaluated",
+        "result": {
+          "artifact_id": "sha256:b3154b7fbf3cd49f9bb1487b3384a3c0a5709243d17256cb81855d3111ad3e21",
+          "content_sha256": "b3154b7fbf3cd49f9bb1487b3384a3c0a5709243d17256cb81855d3111ad3e21",
+          "media_type": "application/octet-stream",
+          "revision": 1,
+          "schema_id": "imbra.language.result",
+          "schema_version": "1.0.0",
+          "size_bytes": 572
+        },
+        "source_sha256": "b3dcabaf0031aff3bc294269757b6d2b5b179ff9a8930b8fdac32e5a3a436d35",
+        "task": "p/reply",
+        "text_complete": true,
+        "work_sha256": "236e437259acc04b5aa4ae910b5cb6c22da833f0c70a3fbf5bc6e5fdfcb1b5d5"
+      },
+      "recipient": null,
+      "reply_to": "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419",
+      "schema_version": "1.1.0",
+      "sequence": 2,
+      "text": "A bounded synthetic answer."
+    },
+    "extensions": {}
+  },
+  "chat_message_page": {
+    "schema_version": "1.0.0",
+    "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+    "items": [
+      {
+        "author": "alice",
+        "author_kind": "human",
+        "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+        "created_ms": 1788838921258,
+        "id": "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419",
+        "kind": "statement",
+        "membership_revision": 1,
+        "participants": [
+          {
+            "binding": "automatic",
+            "id": "imbra",
+            "kind": "assistant",
+            "name": "Imbra"
+          },
+          {
+            "binding": "deployment:v1",
+            "id": "research",
+            "kind": "agent",
+            "name": "Research"
+          }
+        ],
+        "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "recipient": "research",
+        "reply_to": null,
+        "schema_version": "1.0.0",
+        "sequence": 1,
+        "text": "Compare the measurements."
+      },
+      {
+        "author": "research",
+        "author_kind": "agent",
+        "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+        "created_ms": 1788838921291,
+        "id": "message:70e897a63fb133480a41f446d9d43a381c30ca8608bfd9bbbe6b40b518d1581f",
+        "kind": "reply",
+        "membership_revision": 1,
+        "participants": [
+          {
+            "binding": "automatic",
+            "id": "imbra",
+            "kind": "assistant",
+            "name": "Imbra"
+          },
+          {
+            "binding": "deployment:v1",
+            "id": "research",
+            "kind": "agent",
+            "name": "Research"
+          }
+        ],
+        "previous_sha256": "b3dcabaf0031aff3bc294269757b6d2b5b179ff9a8930b8fdac32e5a3a436d35",
+        "provenance": {
+          "identity": {
+            "binding": "deployment:v1",
+            "id": "research",
+            "kind": "agent",
+            "name": "Research"
+          },
+          "included": [
+            "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419"
+          ],
+          "omitted_before": 0,
+          "output": {
+            "artifact_id": "sha256:8033404775a230402add0035f7d8a145046b2bafa42ee761949b030a64e90cee",
+            "content_sha256": "8033404775a230402add0035f7d8a145046b2bafa42ee761949b030a64e90cee",
+            "media_type": "text/plain; charset=utf-8",
+            "revision": 1,
+            "schema_id": "imbra.content.text",
+            "schema_version": "1.0.0",
+            "size_bytes": 27
+          },
+          "project": "p",
+          "quality_status": "not_evaluated",
+          "result": {
+            "artifact_id": "sha256:b3154b7fbf3cd49f9bb1487b3384a3c0a5709243d17256cb81855d3111ad3e21",
+            "content_sha256": "b3154b7fbf3cd49f9bb1487b3384a3c0a5709243d17256cb81855d3111ad3e21",
+            "media_type": "application/octet-stream",
+            "revision": 1,
+            "schema_id": "imbra.language.result",
+            "schema_version": "1.0.0",
+            "size_bytes": 572
+          },
+          "source_sha256": "b3dcabaf0031aff3bc294269757b6d2b5b179ff9a8930b8fdac32e5a3a436d35",
+          "task": "p/reply",
+          "text_complete": true,
+          "work_sha256": "236e437259acc04b5aa4ae910b5cb6c22da833f0c70a3fbf5bc6e5fdfcb1b5d5"
+        },
+        "recipient": null,
+        "reply_to": "message:7c83609d0f3e51622f552d47c4cf3791ba65ff82891380fbc12812294eceb419",
+        "schema_version": "1.1.0",
+        "sequence": 2,
+        "text": "A bounded synthetic answer."
+      }
+    ],
+    "next": null,
+    "extensions": {}
+  }
+}

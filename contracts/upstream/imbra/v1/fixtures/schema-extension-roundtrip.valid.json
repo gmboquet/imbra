@@ -1,0 +1,40 @@
+ {
+  "case_id": "unknown-namespaced-values-remain-opaque",
+  "extension_field": "extensions",
+  "document": {
+    "schema_version": "1.0.0",
+    "record_id": "record:one",
+    "extensions": {
+      "acme:trace": {
+        "source": "instrument:7",
+        "samples": [1, 2, 3]
+      },
+      "research:uncertainty": 0.125
+    },
+    "nested": {
+      "extensions": {
+        "future:opaque": {
+          "mode": "not-understood-by-this-consumer"
+        }
+      }
+    }
+  },
+  "expected": {
+    "schema_version": "1.0.0",
+    "record_id": "record:one",
+    "extensions": {
+      "acme:trace": {
+        "source": "instrument:7",
+        "samples": [1, 2, 3]
+      },
+      "research:uncertainty": 0.125
+    },
+    "nested": {
+      "extensions": {
+        "future:opaque": {
+          "mode": "not-understood-by-this-consumer"
+        }
+      }
+    }
+  }
+}

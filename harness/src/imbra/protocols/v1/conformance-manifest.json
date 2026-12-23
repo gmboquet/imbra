@@ -1,0 +1,225 @@
+{
+  "$schema": "conformance.schema.json#/$defs/manifest",
+  "schema_version": "1.0.0",
+  "protocol_version": "v1",
+  "report_schema": "conformance.schema.json#/$defs/report",
+  "artifact_set": {
+    "algorithm": "sha256-path-nul-content-sha256-lf-v1",
+    "patterns": [
+      "*.schema.json",
+      "fixtures/*.json",
+      "quantitative-semantics-v1.json"
+    ],
+    "sha256": "19621d7c3ccff2acba324c0f4bbe3b5aeb46772b3db23be2094127a35f73fcf7"
+  },
+  "raw_expectations": {
+    ".valid.json": {
+      "schema": "accept",
+      "contract": "accept"
+    },
+    ".invalid.json": {
+      "schema": "reject",
+      "contract": "not_run"
+    },
+    ".contract-invalid.json": {
+      "schema": "accept",
+      "contract": "reject"
+    }
+  },
+  "raw_families": [
+    {
+      "prefix": "language-artifact-ref",
+      "schema_file": "language.schema.json",
+      "schema_pointer": "#/$defs/artifact_ref",
+      "contract": "artifact_ref"
+    },
+    {
+      "prefix": "language-capability-ref",
+      "schema_file": "language.schema.json",
+      "schema_pointer": "#/$defs/capability_ref",
+      "contract": "capability_ref"
+    },
+    {
+      "prefix": "language-problem",
+      "schema_file": "language.schema.json",
+      "schema_pointer": "#/$defs/problem",
+      "contract": "problem"
+    },
+    {
+      "prefix": "language-program",
+      "schema_file": "language.schema.json",
+      "schema_pointer": "#/$defs/program",
+      "contract": "program"
+    },
+    {
+      "prefix": "language-result",
+      "schema_file": "language.schema.json",
+      "schema_pointer": "#/$defs/result",
+      "contract": "result"
+    },
+    {
+      "prefix": "common-authority",
+      "schema_file": "common.schema.json",
+      "schema_pointer": "#/$defs/authority",
+      "contract": "authority"
+    },
+    {
+      "prefix": "common-budget",
+      "schema_file": "common.schema.json",
+      "schema_pointer": "#/$defs/budget",
+      "contract": "budget"
+    },
+    {
+      "prefix": "authority-effect-approval",
+      "schema_file": "authority.schema.json",
+      "schema_pointer": "#/$defs/effect_approval",
+      "contract": "effect_approval"
+    },
+    {
+      "prefix": "authority-execution-disclosure",
+      "schema_file": "authority.schema.json",
+      "schema_pointer": "#/$defs/execution_disclosure",
+      "contract": "execution_disclosure"
+    },
+    {
+      "prefix": "authority-authorization-receipt",
+      "schema_file": "authority.schema.json",
+      "schema_pointer": "#/$defs/authorization_receipt",
+      "contract": "authorization_receipt"
+    },
+    {
+      "prefix": "quantitative-constraint-spec",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/constraint_spec",
+      "contract": "constraint_spec"
+    },
+    {
+      "prefix": "quantitative-transform-spec",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/transform_spec",
+      "contract": "transform_spec"
+    },
+    {
+      "prefix": "quantitative-prior-spec",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/prior_spec",
+      "contract": "prior_spec"
+    },
+    {
+      "prefix": "quantitative-value-spec",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/value_spec",
+      "contract": "value_spec"
+    },
+    {
+      "prefix": "quantitative-likelihood-spec",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/likelihood_spec",
+      "contract": "likelihood_spec"
+    },
+    {
+      "prefix": "quantitative-observation-spec",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/observation_spec",
+      "contract": "observation_spec"
+    },
+    {
+      "prefix": "quantitative-uncertainty-component",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/uncertainty_component",
+      "contract": "uncertainty_component"
+    },
+    {
+      "prefix": "quantitative-posterior-artifact",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/posterior_artifact",
+      "contract": "posterior_artifact"
+    },
+    {
+      "prefix": "quantitative-predictive-artifact",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/predictive_artifact",
+      "contract": "predictive_artifact"
+    },
+    {
+      "prefix": "quantitative-calibration-artifact",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/calibration_artifact",
+      "contract": "calibration_artifact"
+    },
+    {
+      "prefix": "quantitative-decision-artifact",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/decision_artifact",
+      "contract": "decision_artifact"
+    },
+    {
+      "prefix": "quantitative-capability-extension",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/capability_extension",
+      "contract": "capability_extension"
+    },
+    {
+      "prefix": "quantitative-trace-event",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/trace_event",
+      "contract": "trace_event"
+    }
+  ],
+  "raw_files": [
+    {
+      "fixture": "client-command.invalid.json",
+      "schema_file": "client.schema.json",
+      "schema_pointer": "#/$defs/command",
+      "contract": null
+    },
+    {
+      "fixture": "client-command.valid.json",
+      "schema_file": "client.schema.json",
+      "schema_pointer": "#/$defs/command",
+      "contract": null
+    },
+    {
+      "fixture": "client-session.valid.json",
+      "schema_file": "client.schema.json",
+      "schema_pointer": "#/$defs/session",
+      "contract": null
+    }
+  ],
+  "case_families": [
+    {
+      "prefix": "schema-version-compat",
+      "schema_file": "schema-evolution.schema.json",
+      "schema_pointer": "#/$defs/versioned_document_acceptance_case",
+      "behavior": "versioned_document"
+    },
+    {
+      "prefix": "schema-negotiation",
+      "schema_file": "schema-evolution.schema.json",
+      "schema_pointer": "#/$defs/negotiation_case",
+      "behavior": "schema_negotiation"
+    },
+    {
+      "prefix": "schema-extension",
+      "schema_file": "schema-evolution.schema.json",
+      "schema_pointer_by_suffix": {
+        ".valid.json": "#/$defs/extension_round_trip_case",
+        ".invalid.json": "#/$defs/extension_rejection_case"
+      },
+      "behavior": "extension_round_trip"
+    },
+    {
+      "prefix": "schema-client-version",
+      "schema_file": "schema-evolution.schema.json",
+      "schema_pointer": "#/$defs/versioned_document_rejection_case",
+      "behavior": "unsupported_version"
+    }
+  ],
+  "reference_files": [
+    {
+      "fixture": "quantitative-semantics-v1.json",
+      "schema_file": "quantitative-semantics.schema.json",
+      "schema_pointer": "#/$defs/reference_fixture"
+    }
+  ]
+}

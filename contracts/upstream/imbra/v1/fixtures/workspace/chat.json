@@ -1,0 +1,175 @@
+{
+  "chat_identity_page": {
+    "extensions": {},
+    "items": [
+      {
+        "binding": "automatic",
+        "id": "imbra",
+        "kind": "assistant",
+        "name": "Imbra",
+        "revision": 1
+      },
+      {
+        "binding": "capability:research:v1",
+        "id": "research",
+        "kind": "agent",
+        "name": "Research",
+        "revision": 1
+      }
+    ],
+    "next": null,
+    "schema_version": "1.0.0"
+  },
+  "chat_create": {
+    "schema_version": "1.0.0",
+    "request": "research-group",
+    "title": "Materials study 研究",
+    "kind": "group",
+    "members": [
+      "imbra",
+      "research"
+    ],
+    "extensions": {}
+  },
+  "chat_detail": {
+    "activity": 3,
+    "archived": false,
+    "extensions": {},
+    "id": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+    "kind": "group",
+    "members": [
+      "imbra"
+    ],
+    "messages": 1,
+    "revision": 2,
+    "schema_version": "1.0.0",
+    "title": "Materials study"
+  },
+  "chat_request": {
+    "schema_version": "1.0.0",
+    "chat": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+    "extensions": {}
+  },
+  "chat_send": {
+    "schema_version": "1.0.0",
+    "chat": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+    "request": "question",
+    "text": "Review the new measurements.",
+    "recipient": "research",
+    "reply_to": null,
+    "extensions": {}
+  },
+  "chat_message_result": {
+    "extensions": {},
+    "message": {
+      "author": "alice",
+      "author_kind": "human",
+      "chat": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+      "created_ms": 1788823686354,
+      "id": "message:80f3ce099f692a15eacb0db6599492357296912ffa013d4ccce14ada24fc3cf0",
+      "kind": "statement",
+      "membership_revision": 1,
+      "participants": [
+        {
+          "binding": "automatic",
+          "id": "imbra",
+          "kind": "assistant",
+          "name": "Imbra"
+        },
+        {
+          "binding": "capability:research:v1",
+          "id": "research",
+          "kind": "agent",
+          "name": "Research"
+        }
+      ],
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "recipient": "research",
+      "reply_to": null,
+      "schema_version": "1.0.0",
+      "sequence": 1,
+      "text": "Review the new measurements."
+    },
+    "schema_version": "1.0.0"
+  },
+  "chat_messages_request": {
+    "schema_version": "1.0.0",
+    "chat": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+    "after": 0,
+    "limit": 50,
+    "extensions": {}
+  },
+  "chat_message_page": {
+    "chat": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+    "extensions": {},
+    "items": [
+      {
+        "author": "alice",
+        "author_kind": "human",
+        "chat": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+        "created_ms": 1788823686354,
+        "id": "message:80f3ce099f692a15eacb0db6599492357296912ffa013d4ccce14ada24fc3cf0",
+        "kind": "statement",
+        "membership_revision": 1,
+        "participants": [
+          {
+            "binding": "automatic",
+            "id": "imbra",
+            "kind": "assistant",
+            "name": "Imbra"
+          },
+          {
+            "binding": "capability:research:v1",
+            "id": "research",
+            "kind": "agent",
+            "name": "Research"
+          }
+        ],
+        "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "recipient": "research",
+        "reply_to": null,
+        "schema_version": "1.0.0",
+        "sequence": 1,
+        "text": "Review the new measurements."
+      }
+    ],
+    "next": null,
+    "schema_version": "1.0.0"
+  },
+  "chat_update": {
+    "schema_version": "1.0.0",
+    "chat": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+    "expected_revision": 1,
+    "title": "Materials study",
+    "members": [
+      "imbra"
+    ],
+    "archived": false,
+    "extensions": {}
+  },
+  "chat_changed": {
+    "extensions": {},
+    "id": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+    "revision": 2,
+    "schema_version": "1.0.0"
+  },
+  "chat_page": {
+    "extensions": {},
+    "items": [
+      {
+        "activity": 3,
+        "archived": false,
+        "id": "chat:0d64787f741be3cd9f1232ff2faa88fbc868523378fb9ca85ff1894ea1190d2a",
+        "kind": "group",
+        "members": [
+          "imbra"
+        ],
+        "messages": 1,
+        "revision": 2,
+        "title": "Materials study"
+      }
+    ],
+    "next": null,
+    "schema_version": "1.0.0"
+  }
+}

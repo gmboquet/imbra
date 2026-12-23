@@ -1,0 +1,62 @@
+@import url("./research-journey.css");
+
+/*
+ * The workbench's stylesheet, one file per part of the interface, in the order the cascade reads them.
+ * Order matters: a later part may override an earlier one, as it did when this was one file. The
+ * shared frame (title bars, outlines, sashes) is frame.css, linked from index.html after these.
+ */
+@import url("./styles/base.css");
+@import url("./styles/messenger.css");
+@import url("./styles/admin.css");
+@import url("./styles/narrow.css");
+@import url("./styles/dark.css");
+@import url("./styles/completion.css");
+@import url("./styles/chat-list.css");
+@import url("./styles/attachments.css");
+@import url("./styles/decisions.css");
+@import url("./styles/chat-details.css");
+@import url("./styles/workbench.css");
+@import url("./styles/project.css");
+@import url("./styles/panels.css");
+@import url("./styles/workbench-column.css");
+@import url("./styles/geoscience.css");
+@import url("./styles/conversation-menu.css");
+@import url("./styles/scene.css");
+@import url("./styles/decision-workbench.css");
+@import url("./styles/explorer.css");
+@import url("./styles/timeline.css");
+@import url("./styles/team.css");
+@import url("./styles/info.css");
+@import url("./styles/library.css");
+@import url("./styles/models.css");
+@import url("./styles/websearch.css");
+
+@import url("./styles/team-execution.css");
+
+@import url("./styles/working-folder.css");
+
+/* Worker status belongs beside the research, outside the composer. */
+.worker-roster { list-style: none; margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line, #dce2df); border-radius: 10px; }
+.worker-roster summary { cursor: pointer; font-size: 12px; font-weight: 600; }
+.worker-list { list-style: none; padding: 0; margin: 8px 0 0; max-height: 280px; overflow: auto; }
+.worker-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 8px 0; border-top: 1px solid var(--line, #dce2df); }
+.worker-list strong { font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.worker-list p, .worker-list small { grid-column: 1 / -1; margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.worker-list small { opacity: .7; }
+.worker-state { font-size: 11px; align-self: start; }
+.worker-list [data-state="running"] .worker-state { color: var(--accent, #246c58); }
+.worker-list [data-state="failed"] .worker-state { color: #ae3d32; }
+
+.computer-control { position: relative; display: flex; align-items: center; gap: 2px; min-width: 0; max-width: 75%; color: var(--text-2); }
+.computer-control details { min-width: 0; }
+.computer-control summary { display: flex; align-items: center; gap: 4px; min-height: 24px; cursor: pointer; }
+.computer-control summary::-webkit-details-marker { display: none; }
+.computer-control summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(-45deg); flex: none; }
+.computer-control details[open] summary::after { transform: rotate(135deg); }
+.computer-control summary span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.computer-control button { flex: none; display: grid; place-items: center; width: 26px; min-height: 24px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: inherit; }
+.computer-control button:hover:enabled { background: var(--surface-2); color: var(--text); }
+.computer-control button svg { width: 14px; height: 14px; fill: currentColor; }
+.computer-control details > div, .computer-control-error:not(:empty) { position: absolute; z-index: 110; inset-inline-end: 0; inset-block-end: 100%; width: min(20rem, calc(100vw - 2rem)); padding: .6rem .8rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; font-size: .8rem; overflow: auto; max-height: 50dvh; overflow-wrap: anywhere; }
+.computer-control p, .computer-control pre { margin: .3rem 0; white-space: pre-wrap; }
+.computer-control-error:empty { display: none; }

@@ -1,0 +1,3 @@
+GeoLean.Finite is distributed under the MIT license in the adjacent LICENSE.
+Its source is unchanged from lean/GeoLean/Finite.lean in GeoLean revision
+b0c8233ccb50f83038eaaba603affc7572afd164. It imports Lean Std.

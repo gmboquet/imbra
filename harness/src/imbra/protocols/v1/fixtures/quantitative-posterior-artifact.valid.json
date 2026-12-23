@@ -1,0 +1,113 @@
+{
+  "backend_id": "backend:reference",
+  "diagnostics": {
+    "ess": 400.0
+  },
+  "id": "posterior-01",
+  "job_id": "job:01",
+  "likelihood": {
+    "discrepancy_ref": "knowledge://claim/sensor-discrepancy",
+    "family": "normal",
+    "id": "sensor-rate-likelihood",
+    "observation_ids": [
+      "sensor-rate-obs"
+    ],
+    "parameters": {
+      "sigma": 0.2
+    },
+    "schema_version": "1.0.0"
+  },
+  "method": "reference-bayesian-inversion",
+  "observations": [
+    {
+      "content_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "data_ref": "artifact://sensor-rate-observation",
+      "id": "sensor-rate-obs",
+      "likelihood": {
+        "discrepancy_ref": "knowledge://claim/sensor-discrepancy",
+        "family": "normal",
+        "id": "sensor-rate-likelihood",
+        "observation_ids": [
+          "sensor-rate-obs"
+        ],
+        "parameters": {
+          "sigma": 0.2
+        },
+        "schema_version": "1.0.0"
+      },
+      "measurement_uncertainty": 0.2,
+      "schema_version": "1.0.0",
+      "unit": "kg/s",
+      "value_spec_id": "source-rate"
+    }
+  ],
+  "random_seed": 17,
+  "sample_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "sample_ref": "artifact://posterior-01-samples",
+  "schema_version": "1.0.0",
+  "summary": {
+    "mean": 12.5,
+    "stddev": 1.2
+  },
+  "uncertainty": [
+    {
+      "artifact_digest": null,
+      "id": "u-meas",
+      "kind": "measurement",
+      "measure": "stddev",
+      "schema_version": "1.0.0",
+      "unit": "kg/s",
+      "value": 0.1
+    },
+    {
+      "artifact_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "id": "u-epi",
+      "kind": "epistemic",
+      "measure": "ensemble",
+      "schema_version": "1.0.0",
+      "unit": "1",
+      "value": null
+    }
+  ],
+  "values": [
+    {
+      "constraint": {
+        "allowed_values": [],
+        "lower": 0.0,
+        "lower_inclusive": false,
+        "schema_version": "1.0.0",
+        "upper": 1000.0,
+        "upper_inclusive": true
+      },
+      "dependencies": [],
+      "description": "Unknown positive source release rate",
+      "dtype": "float64",
+      "expression": null,
+      "id": "source-rate",
+      "prior": {
+        "family": "lognormal",
+        "id": "source-rate-prior",
+        "parameters": {
+          "log_mean": 2.0,
+          "log_std": 0.5
+        },
+        "schema_version": "1.0.0",
+        "source_ref": "knowledge://claim/source-rate-prior",
+        "unit": "kg/s"
+      },
+      "role": "latent",
+      "schema_version": "1.0.0",
+      "shape": [],
+      "transform": {
+        "kind": "log",
+        "lower": 0.0,
+        "offset": 0.0,
+        "scale": 1.0,
+        "schema_version": "1.0.0",
+        "upper": 1.0
+      },
+      "unit": "kg/s",
+      "value": null
+    }
+  ]
+}

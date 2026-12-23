@@ -1,0 +1,83 @@
+/* ------------------------------------------------------------------------- the @ completion box
+
+   Opens upward from the composer, which is pinned to the bottom of the panel — a list dropping
+   downward would open off the edge of the window. */
+
+.completion-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  flex: none;
+  margin-bottom: 0.4rem;
+  max-height: 17rem;
+  overflow-y: auto;
+}
+
+/* The page a correction is typed against. Bounded, because a full-resolution scan would push the
+   box it belongs to off the screen, and scrollable so the detail is still reachable. */
+.correction-page {
+  margin: 0 0 0.5rem;
+  max-height: 18rem;
+  overflow: auto;
+}
+
+.correction-page img {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  display: block;
+  max-width: 100%;
+}
+
+.correction-page figcaption {
+  color: var(--text-2);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+  padding-top: 0.2rem;
+}
+
+.completion-box[hidden] { display: none; }
+
+/* Said, rather than left to a scrollbar: a list that stops without saying so reads as the whole of
+   what there is. Outside the listbox, because it is not an option to arrow onto. */
+.completion-more {
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 0.75rem;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+}
+
+.completion-list { list-style: none; margin: 0; padding: 0.25rem; }
+
+.completion-group {
+  color: var(--text-3);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0.55rem 0.2rem;
+  text-transform: uppercase;
+}
+
+.completion-row {
+  align-items: baseline;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.3rem 0.55rem;
+}
+
+.completion-row:hover { background: var(--surface-2); }
+/* The selected row is a filled surface rather than an outline, so it is unmistakable at a glance
+   while the eye is on the text being typed rather than on the list. */
+.completion-row[aria-selected="true"] { background: var(--accent-soft); }
+
+.completion-name { font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.completion-detail { color: var(--text-2); font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Where the work goes is the part that costs money, so the remote rows carry the accent. */
+.completion-row[data-source="remote"] .completion-detail { color: var(--warning); }

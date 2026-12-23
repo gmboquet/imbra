@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "ai.imbra.desktop",
+  "version": "0.2.1",
+  "application_entry": "../web/production.html",
+  "targets": [
+    "macos-universal",
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "release": {
+    "signed_only": true,
+    "notarization_required": true,
+    "allow_downgrade": false
+  }
+}

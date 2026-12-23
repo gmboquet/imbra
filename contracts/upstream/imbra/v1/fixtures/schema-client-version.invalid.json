@@ -1,0 +1,24 @@
+ {
+  "case_id": "client-consumers-reject-unsupported-schema-versions",
+  "document": {
+    "schema_version": "7.0.0",
+    "session_id": "session-unsupported",
+    "principal_id": "principal:test",
+    "created_at": "2026-07-18T00:00:00Z",
+    "expires_at": "2026-07-18T01:00:00Z",
+    "authority": {
+      "principals": ["principal:test"],
+      "readable_scopes": [],
+      "writable_scopes": [],
+      "allowed_effects": ["pure"],
+      "approvals": []
+    },
+    "event_cursor": null,
+    "extensions": {
+      "future:value": true
+    }
+  },
+  "expected": {
+    "error": "unsupported_schema_version"
+  }
+}

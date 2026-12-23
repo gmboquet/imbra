@@ -1,0 +1,41 @@
+{
+  "name": "imbra-app",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/client-contracts/typescript",
+    "apps/localization",
+    "apps/web",
+    "apps/desktop",
+    "apps/cli",
+    "gateway/core",
+    "gateway/smartgis",
+    "gateway/server"
+  ],
+  "scripts": {
+    "check:contracts": "python tools/sync_upstream_contracts.py",
+    "check:repository": "python tools/validate.py",
+    "check:types": "npm run check --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "package:app": "npm run package:web && python3.11 -IB tools/package_unified.py",
+    "package:web": "npm run build --workspace @imbra/web && python3 tools/package_web.py",
+    "rebuild:desktop": "npm run build --workspace @imbra/web && node tools/desktop.mjs build",
+    "check:localization": "npm test --workspace @imbra/localization",
+    "open:desktop": "node tools/desktop.mjs open",
+    "build:gateway": "npm run build -w @imbra/gateway-core -w @imbra/gateway-smartgis -w @imbra/gateway-server",
+    "pregateway": "npm run build:gateway",
+    "gateway": "node gateway/start.mjs",
+    "test:gateway": "node --test gateway/tests/*.test.mjs",
+    "package:gateway": "npm run build && python3 tools/package_web.py && python3 tools/package_gateway.py",
+    "start:gateway": "node gateway/start.mjs --web",
+    "prestart:gateway": "npm run package:web && npm run build:gateway"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2",
+    "@types/node": "22.20.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

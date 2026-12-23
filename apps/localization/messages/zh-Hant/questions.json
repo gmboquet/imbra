@@ -1,0 +1,21 @@
+{
+  "questions.ask": "提問",
+  "questions.askPlaceholder": "這試圖確立什麼？",
+  "questions.assess": "記錄目前的信念",
+  "questions.assessPlaceholder": "目前相信什麼，以及依據為何",
+  "questions.challenges": "有 {refs} 提出反論",
+  "questions.count": "{count} 個問題 · {open} 個待解",
+  "questions.failed": "無法讀取問題：{why}",
+  "questions.history": "先前的信念",
+  "questions.loading": "正在讀取此工作區正在追問的問題…",
+  "questions.name": "問題",
+  "questions.noRoute": "此工作區無法記錄問題：其所連線的路由未設定問題路由。這與尚未提出任何問題不同。",
+  "questions.nothingYet": "尚未記錄任何問題。一個案例包含一個問題；此處用於追蹤調查實際追問的多個問題。",
+  "questions.onOldEvidence": "基於工作區已不再採用的證據進行評估",
+  "questions.stateAnswered": "已解答",
+  "questions.stateOpen": "待解",
+  "questions.stateWithdrawn": "已撤回",
+  "questions.supersededCount": "保留 {count} 筆早期評估",
+  "questions.supports": "依據 {refs}",
+  "questions.unassessed": "尚無人評估。這不等於答案未知。"
+}

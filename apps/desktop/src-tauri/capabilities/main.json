@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "What the workbench window may ask the host for. Tauri v2 denies every core operation unless a capability names it, and with no capability file at all the compiled app carried none: `listen(\"tauri://drag-drop\")` was refused, the webview swallowed the HTML5 drop it had already intercepted, and dropping a folder onto the window did nothing whatsoever — no error, no event, nothing.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:default"
+  ]
+}

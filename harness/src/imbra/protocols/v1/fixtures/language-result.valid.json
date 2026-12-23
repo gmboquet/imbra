@@ -1,0 +1,28 @@
+{
+  "evidence": [
+    {
+      "artifact_id": "artifact:answer",
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "media_type": "application/vnd.imbra.answer+json",
+      "revision": 2,
+      "schema_id": "schema:answer",
+      "schema_version": "1.0.0",
+      "size_bytes": 41
+    }
+  ],
+  "limitations": [],
+  "output": {
+    "artifact_id": "artifact:answer",
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "media_type": "application/vnd.imbra.answer+json",
+    "revision": 2,
+    "schema_id": "schema:answer",
+    "schema_version": "1.0.0",
+    "size_bytes": 41
+  },
+  "problem_id": "problem:root",
+  "run_id": "run:01",
+  "schema_version": "1.0.0",
+  "status": "satisfied",
+  "unresolved": []
+}

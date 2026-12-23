@@ -1,0 +1,22 @@
+{
+  "panel.calls": "呼叫",
+  "panel.capability": "工具來源",
+  "panel.chain": "呼叫鏈",
+  "panel.computation": "計算",
+  "panel.crossplot": "交會圖",
+  "panel.data": "資料",
+  "panel.evidence": "證據",
+  "panel.filePreview": "檔案",
+  "panel.gap": "能力缺口",
+  "panel.geoScene": "三維重建",
+  "panel.imagery": "岩心影像",
+  "panel.knowledge": "知識庫",
+  "panel.map": "地圖",
+  "panel.matrix": "資料矩陣",
+  "panel.progress": "進度",
+  "panel.project": "專案",
+  "panel.reasoning": "推理",
+  "panel.section": "連井剖面",
+  "panel.seismic": "地震剖面",
+  "panel.well": "測井"
+}

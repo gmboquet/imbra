@@ -1,0 +1,410 @@
+/*
+ * The workbench frame: activity bar, view title bars, outlines, sashes and tool buttons.
+ *
+ * One file for the parts every view shares, so a change to how the frame looks is made once. The
+ * sizes follow an editor's: a 48-pixel activity bar, 36-pixel title bars, 24-pixel list rows and
+ * 26-pixel tool buttons, drawn with the theme's tokens so light and dark stay one design.
+ */
+#imbra-app {
+  --frame-bar-h: 36px;
+  --frame-row-h: 24px;
+  --frame-tool: 26px;
+  --frame-font: calc(var(--workspace-ui-size, 14px) * 13 / 14);
+  --frame-small: calc(var(--workspace-ui-size, 14px) * 12 / 14);
+}
+
+/* ------------------------------------------------------------------------------ tool buttons */
+
+#imbra-app button.tool-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--frame-tool); height: var(--frame-tool); min-height: 0; padding: 0;
+  border: 1px solid transparent; border-radius: 4px; background: transparent; box-shadow: none;
+  color: var(--text-2);
+}
+#imbra-app button.tool-button:hover { background: var(--surface-2); color: var(--text); }
+#imbra-app button.tool-button[aria-pressed="true"] { color: var(--accent-text); background: var(--accent-soft); }
+#imbra-app button.tool-button[hidden] { display: none; }
+#imbra-app button.tool-button:disabled { background: transparent; color: var(--text-3); opacity: .5; }
+.tool-button svg.icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* -------------------------------------------------------------------------------------- sash */
+
+.sash { position: relative; z-index: 4; flex: none; touch-action: none; outline: none; background: var(--border); }
+.sash[aria-orientation="vertical"] { width: 1px; cursor: col-resize; align-self: stretch; }
+.sash[aria-orientation="horizontal"] { height: 1px; cursor: row-resize; justify-self: stretch; }
+/* A seven-pixel target over a one-pixel line: easy to catch, and it takes no room from either pane. */
+.sash::before { content: ""; position: absolute; }
+.sash[aria-orientation="vertical"]::before { inset: 0 -3px; }
+.sash[aria-orientation="horizontal"]::before { inset: -3px 0; }
+.sash::after { content: ""; position: absolute; pointer-events: none; background: transparent; transition: background-color 90ms ease 250ms; }
+.sash[aria-orientation="vertical"]::after { inset: 0 -1px; }
+.sash[aria-orientation="horizontal"]::after { inset: -1px 0; }
+.sash:hover::after, .sash:focus-visible::after { background: var(--accent); }
+.sash[data-dragging]::after { background: var(--accent); transition-delay: 0s; }
+.sash:focus-visible { box-shadow: none; outline: none; }
+.sash[hidden] { display: none; }
+html[data-sash-dragging] { user-select: none; -webkit-user-select: none; }
+html[data-sash-dragging="column"], html[data-sash-dragging="column"] * { cursor: col-resize !important; }
+html[data-sash-dragging="row"], html[data-sash-dragging="row"] * { cursor: row-resize !important; }
+/* A frame or canvas under the pointer would swallow the drag's moves. */
+html[data-sash-dragging] iframe, html[data-sash-dragging] canvas { pointer-events: none; }
+
+/* -------------------------------------------------------------------------------- activity bar */
+
+#imbra-app[data-workspace-layout] .sidebar { padding: 4px 0; background: var(--surface-2); }
+#imbra-app[data-workspace-layout] .sidebar nav { gap: 0; }
+#imbra-app[data-workspace-layout] .sidebar nav > button { border-radius: 0; background: transparent; color: var(--text-2); }
+#imbra-app[data-workspace-layout] .sidebar nav > button:hover { background: transparent; color: var(--text); }
+#imbra-app[data-workspace-layout] .sidebar button[aria-selected="true"] { background: transparent; color: var(--text); }
+#imbra-app[data-workspace-layout] .sidebar button[aria-selected="true"]::before { inset: 0 auto 0 0; width: 2px; }
+#imbra-app[data-workspace-layout][data-nav-labels="false"] .sidebar nav > button { min-height: 48px; padding: 0; }
+#imbra-app[data-workspace-layout][data-nav-labels="false"] .sidebar .nav-icon { width: 22px; height: 22px; }
+
+/* ------------------------------------------------------------------------------ view title bar */
+
+#imbra-app .view-header {
+  display: flex; align-items: center; gap: 10px; flex: none; box-sizing: border-box;
+  min-height: var(--frame-bar-h); margin: 0; padding: 0 10px 0 16px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
+}
+#imbra-app .view-header h2 {
+  flex: none; margin: 0; font-size: var(--frame-font); font-weight: 600; line-height: 1.3; letter-spacing: 0;
+}
+/* A view's name takes focus when the view opens, for a keyboard; the mark says so without a pill. */
+#imbra-app .view-header h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; box-shadow: none; border-radius: 2px; }
+#imbra-app .view-header .view-subtitle {
+  flex: 0 1 auto; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: var(--frame-small); color: var(--text-2);
+}
+#imbra-app .view-actions { display: flex; align-items: center; gap: 2px; margin-left: auto; flex: none; }
+/* A chat's title can be long; it is cut short on one line rather than pushing its tools to a second. */
+#imbra-app[data-workspace-layout] .messenger-header.view-header { flex-wrap: nowrap; padding-block: 0; min-height: var(--frame-bar-h); }
+/* The chat list's heading shares the title bar's line, as a side bar's title does beside an editor's tabs. */
+#imbra-app[data-workspace-layout] .conversation-panel { padding-top: 0; }
+#imbra-app[data-workspace-layout] .conversation-heading { min-height: var(--frame-bar-h); margin: 0 -9px; padding: 0 6px 0 16px; border-bottom: 1px solid var(--border); box-sizing: border-box; }
+#imbra-app[data-workspace-layout] .messenger-header.view-header h2 { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#imbra-app .view-actions:empty { display: none; }
+
+/* --------------------------------------------------------------------- framed pages and outline */
+
+#imbra-app[data-workspace-layout] #main-content:has(> [data-frame]:not([hidden])) { padding: 0; overflow: hidden; }
+#imbra-app [data-frame]:not([hidden]) { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+#imbra-app .view-body-frame { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; }
+#imbra-app .view-body { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; box-sizing: border-box; padding: 12px 24px 40px; }
+#imbra-app .view-outline {
+  flex: 0 0 var(--outline-width, 200px); width: var(--outline-width, 200px); min-width: 0; box-sizing: border-box;
+  overflow: auto; padding: 8px 0; background: var(--bg);
+}
+#imbra-app .view-outline ul { list-style: none; margin: 0; padding: 0; }
+#imbra-app button.view-outline-link {
+  display: block; width: 100%; min-height: var(--frame-row-h); padding: 3px 12px 3px 16px; box-sizing: border-box;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: left;
+  font-size: var(--frame-font); font-weight: 400; line-height: 1.35; color: var(--text-2);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+#imbra-app button.view-outline-link:hover { background: var(--surface-2); color: var(--text); }
+#imbra-app button.view-outline-link[aria-current] { color: var(--accent-text); background: var(--accent-soft); font-weight: 600; box-shadow: inset 2px 0 0 var(--accent); }
+#imbra-app [data-outline-hidden="true"] .view-outline,
+#imbra-app [data-outline-hidden="true"] .view-body-frame > .sash { display: none; }
+@media (max-width: 760px) {
+  #imbra-app .view-outline, #imbra-app .view-body-frame > .sash, #imbra-app button.view-outline-toggle { display: none; }
+  #imbra-app .view-body { padding: 12px 16px 32px; }
+  /* Cut to a few words at this width, a subtitle says nothing; the page's name stands alone. */
+  #imbra-app .view-header .view-subtitle { display: none; }
+  /*
+   * Every section's heading on its own line and its actions under it. Left to wrap by width, one
+   * section kept its button beside the heading and the next dropped it below, depending on how long
+   * the heading happened to be.
+   */
+  #imbra-app .view-body :is(.catalog-heading, .dataset-heading, .library-heading) > :is(h3, h4, h5) { flex-basis: 100%; }
+}
+
+/*
+ * A page's sections, one design. Three heading shapes grew in different files (a heading with its
+ * buttons beside it, a heading over a line of text with buttons to the right, a bare heading); they
+ * are drawn alike here, with the actions at the right edge and every section as wide as the rest.
+ */
+#imbra-app [data-frame="outline"] .view-body > * { max-width: 980px; }
+#imbra-app .view-body > .workspace-hub-section,
+#imbra-app .view-body > section,
+#imbra-app .view-body > details,
+#imbra-app .view-body > div:has(> .library-heading) { padding-block: 14px; border-top: 1px solid var(--border); scroll-margin-top: 8px; }
+/* The first section showing has no rule above it, whichever that is while a search hides the others. */
+#imbra-app .view-body > :nth-child(1 of :not([data-filtered-out="true"], [hidden])) { border-top: 0; }
+#imbra-app .view-body h3,
+#imbra-app .view-body .library-heading h3,
+#imbra-app .view-body .catalog-heading h3 { font-size: var(--frame-font); font-weight: 600; letter-spacing: 0; margin: 0 0 4px; }
+#imbra-app .view-body > details > summary { font-size: var(--frame-font); font-weight: 600; min-height: var(--frame-row-h); display: flex; align-items: center; }
+#imbra-app .view-body :is(.catalog-heading, .dataset-heading) { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+#imbra-app .view-body :is(.catalog-heading, .dataset-heading) > :is(h3, h4, h5) { margin: 0 auto 0 0; }
+#imbra-app .view-body .library-heading { margin-bottom: 8px; align-items: center; }
+#imbra-app .view-body .library-heading p,
+#imbra-app .view-body .workspace-hub-section p { font-size: var(--frame-small); }
+#imbra-app .view-body :is(.catalog-heading, .library-heading, .dataset-heading) { gap: 6px; }
+#imbra-app .view-body :is(.catalog-heading, .library-heading, .dataset-heading, .workspace-hub-actions, .team-people-toolbar) button:not(.tool-button),
+#imbra-app .view-body .workspace-hub-section > button:not(.tool-button) {
+  font-weight: 500; /* sized by the small button scale in controls.css */
+}
+#imbra-app .view-body .workspace-hub-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#imbra-app .view-body > .workspace-hub-actions:empty,
+#imbra-app .view-body > #resource-balances:empty { display: none; }
+
+/* -------------------------------------------------------------------------------------- research */
+
+/*
+ * The research workbench under its title bar: the mode row and the view's toolbar kept as low as
+ * the title bar, and its two side panes sized by sashes (the panes' own borders give way to them).
+ */
+#imbra-app button.tool-button[aria-expanded="true"] { color: var(--accent-text); background: var(--accent-soft); }
+#imbra-app .workbench > .rj-mode { min-height: 30px; padding: 2px 8px; box-sizing: border-box; background: var(--bg); }
+#imbra-app .workbench .rj-mode > button { padding: 3px 8px; }
+#imbra-app .rw-toolbar { min-height: 32px; padding: 0 6px; gap: 6px; background: var(--bg); }
+#imbra-app .rw-toolbar .rw-view-title { font-size: var(--frame-font); font-weight: 600; }
+/* "Open…" is a menu, marked by its caret; the disclosure chevron every summary gets is one mark too many. */
+#imbra-app .research-open > summary::before { content: none; }
+#imbra-app .rw-body > .rw-navigation { border-inline-end: 0; }
+#imbra-app .rw-body > .rw-inspector { border-inline-start: 0; }
+#imbra-app .research-journey.rw-navigation-closed .rw-body > .sash[data-edge="right"],
+#imbra-app .research-journey:not(.rw-context-open) .rw-body > .sash[data-edge="left"] { display: none; }
+@container research-workspace (min-width: 901px) {
+  #imbra-app .rw-body > .rw-navigation { flex-basis: var(--rw-navigation-width, 184px); width: var(--rw-navigation-width, 184px); }
+  #imbra-app .rw-context-open .rw-body > .rw-inspector { flex-basis: var(--rw-context-width, 280px); width: var(--rw-context-width, 280px); }
+}
+@container research-workspace (max-width: 900px) {
+  #imbra-app .rw-body > .sash { display: none; }
+}
+
+/* ------------------------------------------------------------------------------ floating windows */
+
+/* A file preview floats like a window, so it is resized from its corner like one. */
+#imbra-app .resource-preview-popover { resize: both; min-width: 260px; min-height: 160px; }
+
+/* A page's own actions in its title bar, as compact as the tool buttons beside them. */
+#imbra-app .view-actions .workspace-hub-actions { display: flex; align-items: center; gap: 4px; margin: 0; }
+#imbra-app .view-actions button:not(.tool-button) { font-weight: 500; } /* sized by the small button scale */
+/* People draws its buttons inside its list; they sit on its heading row like every other section's. */
+#imbra-app .view-body > .workspace-hub-section:has(> #team-people) { position: relative; }
+#imbra-app .view-body #team-people > .team-people-toolbar { position: absolute; top: 10px; right: 0; }
+
+/* The journey's toolbar rides on the workbench's mode row: toggles, then the view's name, filling the row. */
+#imbra-app .rj-mode > .rj-journey-toolbar { display: flex; flex: 1 1 auto; min-width: 0; margin-left: 6px; }
+#imbra-app .rj-mode > .rj-journey-toolbar[hidden] { display: none; }
+#imbra-app .rj-journey-toolbar > .rw-toolbar { flex: 1 1 auto; min-width: 0; min-height: 0; padding: 0; border: 0; background: transparent; }
+#imbra-app .rj-journey-toolbar .rw-view-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* A page's search box, in its title bar; sections it rules out are not drawn. */
+#imbra-app input.view-filter { width: 220px; height: 26px; min-height: 0; padding: 2px 8px; font-size: var(--frame-small); border-radius: 4px; }
+#imbra-app .view-body > [data-filtered-out="true"], #imbra-app .view-body details[data-filtered-out="true"] { display: none !important; }
+#imbra-app .view-body > .view-filter-empty { padding: 24px 0; margin: 0; }
+#imbra-app .view-body > .view-filter-empty[hidden] { display: none; }
+@media (max-width: 760px) { #imbra-app input.view-filter { width: 140px; } }
+
+/*
+ * Last in the file, after the section rules it overrides at this width: a heading that stacks into a
+ * column keeps its actions at the start rather than centred under the text.
+ */
+@media (max-width: 760px) {
+  #imbra-app .view-body .library-heading { align-items: flex-start; }
+  #imbra-app .view-body .library-heading > .workspace-hub-actions { margin-block: 6px 0; }
+}
+
+/* A consistent, labelled navigation rail and readable workspace controls. */
+#imbra-app[data-workspace-layout] {
+  --frame-bar-h: 46px;
+  --frame-tool: 34px;
+  --frame-font: var(--workspace-ui-size, 14px);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+#imbra-app[data-workspace-layout] .app-layout {display:grid}
+#imbra-app[data-workspace-layout][data-nav-labels="true"]:not([data-workspace-focus="true"]) .app-layout {
+  grid-template-columns: calc(var(--workspace-ui-size,14px) * 5.6) minmax(0,1fr);
+}
+#imbra-app[data-workspace-layout] .sidebar {padding: 6px; background:var(--bg)}
+#imbra-app[data-workspace-layout] .sidebar nav {gap:4px}
+#imbra-app[data-workspace-layout] .sidebar nav > button {
+  padding:8px 2px; min-height:56px; gap:5px; border-radius:10px; font-size:calc(var(--workspace-ui-size,14px) * .77);
+  white-space:normal; overflow-wrap:anywhere; line-height:1.2; font-weight:500;
+}
+#imbra-app[data-workspace-layout] .sidebar nav > button[aria-selected="true"] {color:var(--accent-text); background:var(--accent-soft);font-weight:650}
+#imbra-app[data-workspace-layout] .sidebar nav > button[aria-selected="true"]::before {display:none}
+#imbra-app[data-workspace-layout] .sidebar nav > button:hover {background:var(--surface-2);color:var(--text)}
+#imbra-app .workspace-statusbar {min-height:30px; gap:10px}
+#imbra-app .workspace-statusbar, #imbra-app .workspace-statusbar .connection-state, #imbra-app #open-connection-details {
+  font-size:calc(var(--workspace-ui-size,14px) * .8); line-height:1.3;
+}
+#imbra-app .workspace-statusbar .connection-state[data-reachable="false"] {color:var(--text-2)}
+#imbra-app .workspace-statusbar .connection-state[data-reachable="false"]::before {background:var(--text-3)}
+#imbra-app #application-status[data-notice-kind="workbench-connection"] {display:none}
+#imbra-app .workspace-statusbar button {min-height:28px}
+#imbra-app .workspace-statusbar button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+#imbra-app .view-header .research-record-toolbar button {font-size:var(--frame-small);min-height:32px}
+#imbra-app .view-header .research-record-toolbar {min-width:0;flex:1; margin:0;padding-block:4px}
+#imbra-app .research-record-label {max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#imbra-app :is(.view-body,#panel-info):has(> .workspace-offline) > :not(.workspace-offline,h2,.view-header,.workspace-pane-header),
+#imbra-app [data-view]:has(.workspace-offline) :is(.view-outline,.sash,.view-outline-toggle,.view-subtitle,.workspace-hub-actions) {display:none!important}
+#imbra-app [data-view] .view-body:has(> .workspace-offline) {display:flex;flex-direction:column;min-height:0}
+#imbra-app .workspace-offline {max-width:38rem;margin:auto;padding:clamp(16px,5vw,56px);box-sizing:border-box;overflow:auto}
+#imbra-app .workspace-offline p {color:var(--text-2);margin-block:12px 20px;font-size:1rem;line-height:1.6}
+#imbra-app .workspace-offline h3 {font-size:1.5rem;letter-spacing:-.03em}
+#imbra-app .workspace-offline .button-row {display:flex;flex-wrap:wrap;gap:8px}
+#imbra-app .workspace-offline button {min-height:38px}
+
+/* The same local entry points work before the first gateway response. */
+#imbra-app .research-home {flex:1;min-height:0;overflow:auto;display:flex;background:var(--surface);container-type:inline-size}
+#imbra-app .research-start {width:min(100%,780px);margin:auto;box-sizing:border-box;padding:clamp(18px,5cqw,46px)}
+#imbra-app .research-start h3, #imbra-app .task-starters h3 {
+  font-size:clamp(1.45rem,2.2vw,2.2rem); letter-spacing:-.04em; line-height:1.22; font-weight:620; margin:0 0 10px;
+}
+#imbra-app :is(.research-start,.task-starters) > p {font-size:1rem;line-height:1.55;color:var(--text-2);margin:0 0 24px}
+#imbra-app .research-start h4 {font-size:.92rem;line-height:1.5;margin:26px 0 12px;color:var(--text-2);font-weight:600}
+#imbra-app .study-options, #imbra-app .task-starter-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#imbra-app .study-options:not(:has(> button:not([hidden]))) {display:none}
+#imbra-app .study-options .study-action:only-child, #imbra-app .study-options :is([hidden]+.study-action) {grid-column:1/-1}
+#imbra-app .study-options .study-action[hidden] {display:none}
+#imbra-app .study-action, #imbra-app .task-starter-grid button {
+  display:grid;grid-template-columns:22px minmax(0,1fr) 16px; gap:12px;align-items:start;justify-content:start;
+  text-align:left; background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:none;
+  padding:18px; color:var(--text);white-space:normal;height:auto;transition:background 120ms,border-color 120ms;
+}
+#imbra-app :is(.research-start,.task-starters) svg.icon {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;color:var(--accent-text)}
+#imbra-app .study-action svg:last-child, #imbra-app .start-research svg:last-child {width:16px;height:16px;align-self:center}
+#imbra-app :is(.study-action,.task-starter-grid) strong {font-weight:600;font-size:1rem;line-height:1.35;display:block}
+#imbra-app :is(.study-action span,.task-starter-grid button) > span {font-size:.91rem;display:block;font-weight:400;line-height:1.5;color:var(--text-2);margin-top:6px}
+#imbra-app .research-start > .study-options:first-of-type .study-action {background:color-mix(in srgb,var(--surface),var(--accent-soft) 62%);border-color:color-mix(in srgb,var(--border),var(--accent) 20%)}
+#imbra-app :is(.study-options button,.task-starter-grid button):is(:hover,:focus-visible) {background:var(--accent-soft);border-color:var(--accent)}
+#imbra-app .task-starters {max-width:50rem;box-sizing:border-box;container-type:inline-size}
+#imbra-app .task-starters h3::before {content:"";display:block;background:url("./brand/imbra-mark.png") center / contain no-repeat;width:46px;height:46px;margin-bottom:16px}
+#imbra-app .task-starter-grid button {grid-template-columns:22px minmax(0,1fr);row-gap:0;padding:15px 16px}
+#imbra-app .task-starter-grid button > span {grid-column:2}
+#imbra-app button.start-research {display:inline-flex;gap:8px;min-height:40px;align-items:center;margin:14px 0 0;padding:6px 10px;background:transparent;box-shadow:none;border:0;color:var(--accent-text);font-size:.95rem}
+#imbra-app button.start-research:hover {background:var(--accent-soft)}
+@container (max-width:560px) {
+  #imbra-app .study-options, #imbra-app .task-starter-grid {grid-template-columns:minmax(0,1fr);gap:8px}
+  #imbra-app .study-action, #imbra-app .task-starter-grid button {padding:13px;align-items:center}
+  #imbra-app .task-starter-grid button > span {display:none}
+  #imbra-app .task-starters h3::before {display:none}
+}
+#imbra-app[data-workspace-layout] .messenger-composer {
+  width:calc(100% - 36px);max-width:850px;margin:0 auto 18px;padding:12px 14px;box-sizing:border-box;
+  border-radius:19px;box-shadow:0 2px 7px rgb(0 0 0 / 5%),0 7px 32px rgb(0 0 0 / 3%);
+}
+#imbra-app[data-wide-messages="true"] .messenger-composer {max-width:none}
+#imbra-app .draft-connection {display:none}
+#imbra-app[data-connected="false"] .draft-connection {
+  grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;
+  padding:0 0 6px;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--text-2);
+}
+#imbra-app .draft-connection button {background:none;border:0;box-shadow:none;color:var(--accent-text);font-size:inherit;min-height:28px;padding:0 4px}
+#imbra-app #messenger-composer .composer-actions button[type=submit] {min-height:36px;padding:6px 17px;font-size:.95rem}
+/* The settings row must wrap before it can overlap Send, including in a narrow split pane. */
+#imbra-app #messenger-composer[data-compact] .composer-toolbar {flex-wrap:wrap;align-items:center;gap:4px}
+#imbra-app #messenger-composer[data-compact] .messenger-route {flex:1 1 auto;min-width:min-content;flex-wrap:wrap}
+#imbra-app #messenger-composer[data-compact] .composer-actions {max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+#imbra-app #messenger-composer .composer-menu {position:static}
+#imbra-app #messenger-composer .composer-menu-panel {left:0;right:auto;bottom:calc(100% + 6px);max-width:100%;max-height:min(56dvh,430px)}
+@media (max-width:760px) {
+  #imbra-app[data-workspace-layout]:not([data-workspace-focus="true"]) .app-layout {display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)}
+  #imbra-app[data-workspace-layout]:not([data-workspace-focus="true"]) .sidebar {display:block;width:100%;min-height:0;height:auto;box-sizing:border-box;padding:3px;border:0;border-bottom:1px solid var(--border)}
+  #imbra-app[data-workspace-layout] .sidebar nav {display:flex;flex-direction:row;align-items:stretch;min-height:0;overflow:auto;gap:1px}
+  #imbra-app[data-workspace-layout] .sidebar nav > button {min-width:41px;flex:1 0 0;width:auto;margin:0;min-height:48px;padding:6px 0;font-size:clamp(9px,2.4vw,11px);gap:3px;border-radius:8px}
+  #imbra-app[data-workspace-layout] .sidebar nav > button#tab-admin {margin:0}
+  #imbra-app[data-workspace-layout] .sidebar nav > button#tab-resources {flex-grow:1.28}
+  #imbra-app[data-workspace-layout] .sidebar nav > button#tab-research {flex-grow:1.13}
+  #imbra-app[data-workspace-layout] .sidebar nav > button .nav-label {letter-spacing:-.02em}
+  #imbra-app[data-workspace-layout] .sidebar nav > button .nav-icon {width:19px;height:19px}
+  #imbra-app[data-workspace-layout] .messenger-composer {width:calc(100% - 20px);margin-bottom:10px;padding:9px 10px;border-radius:16px}
+  #imbra-app .workspace-statusbar {padding:0 8px;gap:6px}
+  #imbra-app .workspace-statusbar :is(button,#open-connection-details,.connection-state) {font-size:11px}
+  #imbra-app .workspace-statusbar button {min-height:34px;padding:2px}
+  #imbra-app .view-header {padding-inline:10px;gap:6px}
+  #imbra-app #messenger-composer[data-compact] :is(#composer-add-trigger,#approval-pick,#composer-options-trigger) {gap:5px;min-height:38px;padding:4px}
+  #imbra-app #messenger-composer[data-compact] #composer-add-trigger::before {margin:0}
+  #imbra-app #messenger-composer[data-compact] .messenger-route {display:contents}
+  #imbra-app #messenger-composer[data-compact] .composer-toolbar {gap:2px}
+  #imbra-app #messenger-composer[data-compact] .composer-utilities {align-self:center}
+  #imbra-app #messenger-composer textarea {font-size:max(16px,var(--chat-font-size))}
+}
+
+#imbra-app button.workspace-command-button .palette-compact {display:none}
+@media (max-width:520px) {
+  #imbra-app .workspace-command-button > span:first-child {display:none}
+  #imbra-app button.workspace-command-button .palette-compact {display:block}
+  #imbra-app .workspace-statusbar {gap:5px;padding-inline:6px}
+  #imbra-app .workspace-statusbar #open-connection-details {font-size:10.5px}
+  #imbra-app[data-workspace-layout] .sidebar nav > button .nav-label {white-space:nowrap}
+}
+#imbra-app .gateway-port {display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:14px}
+#imbra-app .gateway-port label {display:grid;gap:4px}
+#imbra-app .gateway-port :is(input,button) {height:36px;box-sizing:border-box}
+#imbra-app .gateway-port p {margin:0;flex-basis:100%}
+#imbra-app[data-local-text] .sidebar nav > button[hidden],
+#imbra-app[data-local-text] #messenger-composer .composer-toolbar :is(.composer-utilities,.messenger-route),
+#imbra-app[data-local-text] #panel-admin .view-body > details:not(#security-settings):not(:has(#language-pick)),
+#imbra-app[data-local-text] .rw-workspace-links,
+#imbra-app[data-local-text] .rw-navigation-label:has(+.rw-workspace-links) {display:none!important}
+#imbra-app .composer-toolbar .local-model-link {
+ display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;border:0;box-shadow:none;background:transparent;
+ color:var(--text-2);padding:4px 6px;border-radius:7px;font-weight:400;text-align:left;font-size:.83rem;min-height:34px;
+}
+#imbra-app .composer-toolbar .local-model-link:hover {background:var(--surface-2)}
+#imbra-app .composer-toolbar .local-model-link strong {color:var(--text);font-weight:550}
+#imbra-app[data-connected="true"] .local-model-link span::before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px}
+@media(max-width:520px) {
+  #imbra-app .composer-toolbar .local-model-link {flex:1 1 120px;font-size:.8rem}
+  #imbra-app .composer-toolbar .local-model-link span {display:none}
+}
+
+/* Research has a full tab when there is too little space to share the chat. */
+#imbra-app[data-loaded="false"] :is(#workbench-divider,#workbench-column,.agent-traffic-toggle),
+#imbra-app[data-local-text] .agent-traffic-toggle {display:none}
+#imbra-app[data-workspace-layout] .workbench-column:not(.is-planning-visible) {max-width:calc(100% - min(var(--history-width),35%) - 372px)}
+#imbra-app[data-workspace-layout][data-history-visible="false"] .workbench-column {max-width:calc(100% - 372px)}
+#imbra-app[data-workspace-layout] .agent-traffic-toggle {padding:4px 14px;font-size:.85rem;flex-shrink:0}
+#imbra-app #messenger-composer button[type=submit]:disabled {background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);opacity:1;cursor:not-allowed}
+@media(max-width:1000px) {
+  #imbra-app[data-workspace-layout] #panel-messenger :is(#workbench-column,#workbench-divider) {display:none!important}
+  #imbra-app[data-workspace-layout] #panel-messenger:not([hidden]) {display:flex;flex-wrap:nowrap}
+  #imbra-app[data-workspace-layout] #panel-messenger .messenger-main {width:100%;min-width:0;overflow:hidden}
+}
+
+/* A settings review never sits behind the composer or its suggestion list. */
+#imbra-app .security-review {
+  width:min(440px,calc(100vw - 24px));box-sizing:border-box;max-height:calc(100dvh - 24px);overflow:auto;
+  color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  margin:auto;padding:20px;box-shadow:0 18px 64px #0003;font-size:var(--workspace-ui-size,14px)
+}
+#imbra-app .security-review::backdrop {background:rgb(7 20 17 / .37)}
+#imbra-app .security-review h2 {font-size:1.2em;margin:0 0 16px}
+#imbra-app .security-review label {display:grid;gap:5px;font-weight:550;margin:12px 0}
+#imbra-app .security-review select {width:100%;min-width:0;max-width:100%;min-height:38px;font-weight:400}
+#imbra-app .security-review :is(li,p) {overflow-wrap:anywhere;line-height:1.45;font-size:.94em}
+#imbra-app .security-review .security-status {font-weight:550;color:var(--accent-text)}
+#imbra-app .security-actions {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#imbra-app .security-review .security-actions {justify-content:flex-end;margin-top:18px}
+#imbra-app .security-actions button {min-height:38px}
+#imbra-app #local-access,#imbra-app #local-folder {padding:5px 9px;border-radius:9px;background:var(--surface-2);color:var(--text);min-height:34px;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:.88em}
+#imbra-app[data-local-text] #security-settings :is(label:has(#default-execution),#default-execution-note) {display:none}
+#imbra-app[data-local-text] #local-folder[hidden] {display:none}
+@media(max-width:520px) {
+  #imbra-app[data-local-text] .composer-toolbar .local-model-link {flex:1 1 84px;min-width:0;overflow-wrap:anywhere}
+  #imbra-app[data-local-text] #local-access {font-size:.8em;padding-inline:5px}
+}
+
+#imbra-app .task-ribbon,#imbra-app .task-model,#imbra-app .task-heading {display:flex;align-items:center;gap:8px;min-width:0}
+#imbra-app .task-ribbon {margin:0 0 5px;flex-wrap:wrap}
+#imbra-app .task-ribbon span,#imbra-app .task-ribbon button {font-size:.88em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+#imbra-app .task-ribbon span {flex:1;min-width:0}
+#imbra-app .task-ribbon button {min-height:30px;padding:4px 9px}
+#imbra-app .task-dialog {width:min(590px,calc(100vw - 24px));overscroll-behavior:contain}
+#imbra-app .task-heading,#imbra-app .task-model {justify-content:space-between;margin:0 0 12px}
+#imbra-app .task-heading h2 {margin:0}
+#imbra-app .task-dialog textarea {box-sizing:border-box;resize:vertical;min-width:0;min-height:60px;width:100%;font:inherit;font-weight:400}
+#imbra-app .task-dialog [hidden] {display:none!important}
+#imbra-app .task-row,#imbra-app .task-special:not(:empty) {border-top:1px solid var(--border);padding:14px 0;overflow-wrap:anywhere;line-height:1.45}
+#imbra-app .task-row small {display:block;margin:2px 0 6px}
+#imbra-app .task-row pre {white-space:pre-wrap;max-height:28dvh;overflow:auto;background:var(--surface-2);border-radius:8px;padding:10px;margin:6px 0}
+#imbra-app .task-row .task-message {font:inherit}
+#imbra-app .task-row summary {cursor:pointer;font-size:.9em}
+#imbra-app .task-row[data-status="failed"] strong,#imbra-app #task-note.error {color:var(--danger,#b44029)}
+#imbra-app .task-model {margin:8px 0;flex-wrap:wrap}
+#imbra-app .task-dialog .security-actions {margin:12px 0}

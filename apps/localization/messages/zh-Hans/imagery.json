@@ -1,0 +1,16 @@
+{
+  "imagery.cannotMeasure": "无法从此图像测量",
+  "imagery.compareFirst": "对比首帧",
+  "imagery.depthNotRecorded": "深度未记录",
+  "imagery.figureNote": "图表按记录版本显示；原始图与重绘图在来源说明中分别标明。",
+  "imagery.figureScale": "按原图坐标轴、图例或比例尺解读；未设置像元测量标定。",
+  "imagery.figureSourced": "图表 · 来源附后",
+  "imagery.figureUnsourced": "图表 · 未记录来源",
+  "imagery.micrographNote": "按存储原样显示。此处未做任何增强、调平或插值——调整显微照片就是编辑证据。",
+  "imagery.satellite": "卫星",
+  "imagery.satelliteNote": "影像按所列来源版本显示；合成方式见来源说明。日期切换不插值。补充资料未自动进入原模型计算或改写已存知识。",
+  "imagery.scaleFromNotStated": "未说明比例尺的确定方式",
+  "imagery.sourceNotRecorded": "来源未记录",
+  "imagery.storedNote": "按存储原样显示。此处未做任何增强、调平或插值；记录未说明这是哪类图像。",
+  "imagery.surfaceObservation": "{platform} · 地表观测"
+}

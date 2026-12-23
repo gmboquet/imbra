@@ -1,0 +1,9 @@
+{
+  "artifact_id": "artifact:answer",
+  "content_sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "media_type": "application/vnd.imbra.answer+json",
+  "revision": 2,
+  "schema_id": "schema:answer",
+  "schema_version": "1.0.0",
+  "size_bytes": 41
+}

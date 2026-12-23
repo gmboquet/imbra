@@ -1,0 +1,8 @@
+{
+  "preset.audit": "Audit",
+  "preset.data": "Data",
+  "preset.derivation": "Derivation",
+  "preset.field": "Field",
+  "preset.investigate": "Investigate",
+  "preset.project": "Project"
+}

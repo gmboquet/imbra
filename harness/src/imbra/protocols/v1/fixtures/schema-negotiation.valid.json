@@ -1,0 +1,23 @@
+ {
+  "case_id": "highest-exact-common-with-required-extension",
+  "producer": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "readable_versions": ["1.0.0", "1.1.0"],
+    "writable_versions": ["1.0.0", "1.1.0"],
+    "understood_extension_namespaces": ["acme", "research"],
+    "preserves_unknown_extensions": true
+  },
+  "consumer": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "readable_versions": ["1.0.0", "1.1.0"],
+    "writable_versions": ["1.0.0"],
+    "understood_extension_namespaces": ["acme"],
+    "preserves_unknown_extensions": true
+  },
+  "required_extension_namespaces": ["acme"],
+  "expected": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "version": "1.1.0",
+    "required_extension_namespaces": ["acme"]
+  }
+}

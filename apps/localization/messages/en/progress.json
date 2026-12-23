@@ -1,0 +1,7 @@
+{
+  "progress.failures": "failures",
+  "progress.phases": "phases",
+  "progress.plan": "plan",
+  "progress.time": "time",
+  "progress.toolTimeNotMeasured": "TOOL TIME NOT MEASURED"
+}

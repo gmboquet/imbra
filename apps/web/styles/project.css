@@ -1,0 +1,187 @@
+/* ------------------------------------------------------------------------------- the project panel
+
+   Eight sections over one client-side record. Everything here is either an editor or a marker on an
+   editor: who wrote a field, whether an input can be read, whether a milestone is late. The markers
+   carry the honesty requirements and are coloured accordingly; the editors get out of the way. */
+
+.wb-project { padding-bottom: var(--pad-panel); }
+.wb-project-head { flex-wrap: wrap; gap: 2px; }
+.wb-project-notice { color: var(--accent-text); flex: none; min-height: 1.2em; }
+
+/*
+ * Room to write, not just room to list.
+ *
+ * `--pad-panel` and its 2px gap are the density the rest of the workbench wants: a data panel is read
+ * a chip at a time, and space between chips is space not spent on the data. A spec field is written a
+ * sentence at a time, in prose, often by someone who has never seen the other panels this density was
+ * tuned for — and inherited it anyway, because both share `.wb-field-block`. Wider here, only here.
+ */
+.wb-field-block { display: flex; flex-direction: column; gap: 6px; padding: 14px var(--pad-panel) 12px; }
+.wb-field-top { align-items: baseline; display: flex; flex-wrap: wrap; gap: 6px; }
+.wb-field-block + .wb-field-block { border-top: 1px solid var(--border); }
+.wb-textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+  padding: 4px 6px;
+  resize: vertical;
+  width: 100%;
+}
+.wb-textarea:focus-visible { border-color: var(--accent); }
+
+/* Who wrote what is in the field. A specification half-written by a model and presented as the
+   author's own is the failure the whole provenance idea exists to prevent, so this line is never
+   optional and never blank. */
+.wb-provenance { align-items: baseline; display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* The draft, beside the field and never inside it. */
+.wb-draft {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--warning);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+  padding: 5px 7px;
+}
+.wb-draft.is-ready { border-left-color: var(--accent); }
+.wb-draft.is-failed { border-left-color: var(--error); }
+.wb-draft-text {
+  font-size: var(--fs-data);
+  line-height: var(--lh-data);
+  margin: 0;
+  max-height: 12rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+/* The timeline. A missed milestone stays missed, so OVERDUE is a marker rather than a colour shift. */
+.wb-axis {
+  background: var(--surface-3);
+  height: 14px;
+  margin: 4px var(--pad-panel);
+  position: relative;
+}
+.wb-axis-today { background: var(--accent); bottom: 0; position: absolute; top: 0; width: 2px; }
+.wb-milestone-row { padding-left: var(--pad-panel); position: relative; }
+.wb-milestone-marker {
+  background: var(--text-2);
+  height: 100%;
+  position: absolute;
+  top: 0;
+  width: 1px;
+}
+
+/* The sketch. Canvas for the boxes, elements for the handles: pixels where there are many, elements
+   where somebody has to click, focus or read. */
+.wb-sketch {
+  background: var(--surface);
+  flex: 1 1 auto;
+  margin: 4px var(--pad-panel);
+  min-height: 14rem;
+  position: relative;
+  touch-action: none;
+}
+.wb-sketch-overlay { inset: 0; pointer-events: none; position: absolute; }
+.wb-sketch-box {
+  background: transparent;
+  border: 0;
+  color: var(--text-2);
+  cursor: move;
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  gap: 1px;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 3px 4px;
+  pointer-events: auto;
+  position: absolute;
+  text-align: left;
+}
+.wb-sketch-box.is-selected { color: var(--text); }
+.wb-sketch-label { font-size: var(--fs-data); font-weight: 600; line-height: 1.15; }
+.wb-sketch-kind {
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.wb-sketch-controls {
+  align-items: center;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 3px var(--pad-panel);
+}
+
+/* The first column of a record row is its name, and a name truncated to "Draft…" identifies nothing.
+   Equal columns are right for a table of measurements and wrong for a list of things with names. */
+.wb-milestone-row > .wb-td:first-of-type,
+.wb-rows-plain > .wb-tr > .wb-td:first-of-type { flex: 2.2 1 0; }
+
+/* --------------------------------------------------------------------------------- the plan banner
+
+   Above the composer, where the completion box already opens upward. It is the only thing on screen
+   that says a typed line can edit a plan — without it the grammar is invisible, and a person has no
+   way to know that "task: …" does something here and nothing anywhere else. */
+
+.plan-banner {
+  align-items: baseline;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.plan-banner[hidden] { display: none; }
+.plan-banner strong { color: var(--accent-text); font-size: 0.8125rem; }
+.plan-banner-detail { color: var(--text-2); font-size: 0.75rem; }
+
+/* 24x24 is what WCAG 2.2 asks for, and this application's own live checks enforce it. These were
+   19px: fine with a mouse, and not something a finger reliably hits. */
+.plan-banner-open, .plan-banner-close {
+  background: none;
+  border: 0;
+  color: var(--accent-text);
+  cursor: pointer;
+  font-size: 0.75rem;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0 0.35rem;
+  text-decoration: underline;
+}
+.plan-banner-close { color: var(--text-2); margin-left: auto; }
+
+/* What the plan said back, in the transcript. Marked as this client's own rather than a model's: no
+   run happened, nothing was asked, and a reply that looked like an answer would be claiming one. */
+.messenger-post.is-plan .post-author { color: var(--accent-text); }
+.messenger-post.is-plan.is-answered .post-body {
+  background: var(--accent-soft);
+  border-left: 2px solid var(--accent);
+}
+
+/* The conversation, docked.
+   It is one subtree that the panel borrows and gives back, so nothing here changes what it is — only
+   how it fills a pane rather than a view. Its own scale stays: the transcript is read, not scanned. */
+.wb-chat { display: flex; flex: 1 1 auto; min-height: 0; }
+.wb-chat > .messenger-main.is-docked {
+  border: 0;
+  flex: 1 1 auto;
+  font-size: 0.8125rem;
+  min-height: 0;
+  padding: 0;
+}
+.messenger-main.is-docked > .messenger-header { display: none; }
+.messenger-main.is-docked .messenger-composer { padding: 0 var(--pad-panel, 8px) 6px; }
+.messenger-main.is-docked .messenger-stream { padding: 0 var(--pad-panel, 8px); }

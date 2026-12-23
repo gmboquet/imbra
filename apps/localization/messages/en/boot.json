@@ -1,0 +1,8 @@
+{
+  "boot.couldNotStart": "Imbra could not start",
+  "boot.entryNotConfigured": "This application entry point is not configured.",
+  "boot.reload": "Reload Imbra",
+  "boot.reloadAdvice": "Reload to try again. If this continues, check the application build and connection.",
+  "boot.technicalDetails": "Technical details",
+  "boot.unknownFailure": "Unknown startup failure"
+}

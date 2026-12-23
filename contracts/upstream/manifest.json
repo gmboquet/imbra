@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "upstream": {
+    "project": "imbra",
+    "revision_kind": "snapshot_sha256",
+    "revision": "fa65fb72b8b239018cec8ab085bc6f05952bc7a81ecf4dc4a7f99b84db19d9fd"
+  },
+  "files": [
+    {
+      "path": "imbra/v1/agent.schema.json",
+      "upstream_path": "protocols/v1/agent.schema.json",
+      "sha256": "f5d241970c62c1495a66773d661d553c8933de3d7f1b9ce33be70cc4fdbd317a"
+    },
+    {
+      "path": "imbra/v1/client.schema.json",
+      "upstream_path": "protocols/v1/client.schema.json",
+      "sha256": "e4552be5be2bb55e4071b853371599b577980bcb50da40c4bc268f3a198ee50b"
+    },
+    {
+      "path": "imbra/v1/common.schema.json",
+      "upstream_path": "protocols/v1/common.schema.json",
+      "sha256": "b8e6e8d7d6b79f4bfa3c825bb22997b24f5bab0588d2cbb441ce0824b7ed8274"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-client-version.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-client-version.invalid.json",
+      "sha256": "391b605b7cac10bc7f793ca6990e3336fd2183ded6a56943583ad6cbda9182b7"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-malformed.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-extension-malformed.invalid.json",
+      "sha256": "f728e492d090bea0b975f75ec80661899a576a2372a9cbdb97e778496bdda8d4"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-nfc-collision.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-extension-nfc-collision.invalid.json",
+      "sha256": "adc62f9bc982851eeb2abde0bdcc6128aeb1381ffa938629a44e105ce84fa9b5"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-roundtrip.valid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-extension-roundtrip.valid.json",
+      "sha256": "6847d2ecc8efda7751f508d2688088805064294009b338059a46f311aac2ec86"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-unicode.valid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-extension-unicode.valid.json",
+      "sha256": "4d19b61ed9e39449f86e7ce934d431cf66e9822f127f9882b99e34797d776a5a"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-unsafe-integer.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-extension-unsafe-integer.invalid.json",
+      "sha256": "62752515802e6501d2e8b2edd9c461e5f5f1355c70f929f3de2bed962bda174a"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.consumer-namespace.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-negotiation.consumer-namespace.invalid.json",
+      "sha256": "bd26715c39a550d7558186e0861abf772846ea6a8c6961473affbd9e477ec5c2"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-negotiation.invalid.json",
+      "sha256": "dbcd4747552be72fe71ff09bd4757e01614e9d944ca7e45a1c7cb36bd84bc20c"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation-internal-newline.valid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-negotiation-internal-newline.valid.json",
+      "sha256": "3e84303799ec8d1e000e4aacec305bfb536f0c1bc5a5a69e1b033febf09d6f4f"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.non-preserving.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-negotiation.non-preserving.invalid.json",
+      "sha256": "bcaa11c795b089da78159a4d2a9ee30e6ab7cafdc774f95be5c907a2dfe95b9b"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.nfc-collision.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-negotiation.nfc-collision.invalid.json",
+      "sha256": "1002083b4c37a69b9d05658b7bc85472abd5037556c9003232efedfeaa53297b"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.unsupported-version.invalid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-negotiation.unsupported-version.invalid.json",
+      "sha256": "435b30b0cb981a038aa638a5d96a9f4af20cc987e7e6d8f9a2327402575c947d"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.valid.json",
+      "upstream_path": "protocols/v1/fixtures/schema-negotiation.valid.json",
+      "sha256": "6c77127a3c921593217b5dbed6f6c024d3e3f883c9e0e8bfdad580f60f4faf8f"
+    },
+    {
+      "path": "imbra/v1/language.schema.json",
+      "upstream_path": "protocols/v1/language.schema.json",
+      "sha256": "704d7dada2afdb1572737963bbdb2dbc06adfd79a20ca3a8c4033f9df0c62296"
+    },
+    {
+      "path": "imbra/v1/result.schema.json",
+      "upstream_path": "protocols/v1/result.schema.json",
+      "sha256": "87a8969c69af3bea8ea020e172c093eb6c588067b3ca573f3e67c91a8d7761c8"
+    },
+    {
+      "path": "imbra/v1/schema-evolution.schema.json",
+      "upstream_path": "protocols/v1/schema-evolution.schema.json",
+      "sha256": "9c65443fd63ea230d1f3781e89e6029e534e2b6d56601fd30fa4b47adea5a76b"
+    },
+    {
+      "path": "imbra/v1/work.schema.json",
+      "upstream_path": "protocols/v1/work.schema.json",
+      "sha256": "9d02dbf88c77b02719a68e81351d8bb6e2d7775bb75f2823bd910eab9a0c0e32"
+    },
+    {
+      "path": "imbra/v1/workspace.schema.json",
+      "upstream_path": "protocols/v1/workspace.schema.json",
+      "sha256": "7b2371bf14b42e6f2cb972acf6617724724a1d509cde88b440b427020b298799"
+    },
+    {
+      "path": "imbra/v1/fixtures/workspace/roundtrip.json",
+      "upstream_path": "protocols/v1/fixtures/workspace/roundtrip.json",
+      "sha256": "125b438fba3ad6c5c971aab47af8c8ad6a8678181bd07ac292e6b3ab95021c74"
+    },
+    {
+      "path": "imbra/v1/fixtures/workspace/library.json",
+      "upstream_path": "protocols/v1/fixtures/workspace/library.json",
+      "sha256": "00c125bd6c0553bd73c1ac9fd2bfea498bf2baa2b7e3c94f1eab811a7215336d"
+    },
+    {
+      "path": "imbra/v1/fixtures/workspace/chat.json",
+      "upstream_path": "protocols/v1/fixtures/workspace/chat.json",
+      "sha256": "223023afb5849339bb776ed50e52fb2ee2740f8e94b40396d38a4bee798e2830"
+    },
+    {
+      "path": "imbra/v1/fixtures/workspace/chat-replies.json",
+      "upstream_path": "protocols/v1/fixtures/workspace/chat-replies.json",
+      "sha256": "2d125a50c4fcd266782fb0d10d075b9f8ec99d6b268a6ab4cdb1c8bb130c7b9c"
+    },
+    {
+      "path": "imbra/v1/meeting.schema.json",
+      "upstream_path": "protocols/v1/meeting.schema.json",
+      "sha256": "b0f6a00639a49b37e7c4f163ab8b252fea0b0e3a6a30018b8c5fa5dbdc6c5d91"
+    },
+    {
+      "path": "imbra/v1/knowledge-graph.schema.json",
+      "upstream_path": "protocols/v1/knowledge-graph.schema.json",
+      "sha256": "399805a3f4c430f758de1563cfbe175cf7f596672a3cb1372cc1c09dd4b9f78b"
+    },
+    {
+      "path": "imbra/v1/fixtures/meeting/roundtrip.json",
+      "upstream_path": "protocols/v1/fixtures/meeting/roundtrip.json",
+      "sha256": "1633167d41d2b253227d4bcada604c2e8b8885ac85132ec5a505bd137e486662"
+    },
+    {
+      "path": "imbra/v1/fixtures/knowledge-graph/workspace-page.json",
+      "upstream_path": "protocols/v1/fixtures/knowledge-graph/workspace-page.json",
+      "sha256": "26d0d151a3a03a9bd81e72ccc488db5d54c51e0765311fc173c80b91532daa86"
+    },
+    {
+      "path": "imbra/v1/fixtures/workspace/chat-execution.json",
+      "upstream_path": "protocols/v1/fixtures/workspace/chat-execution.json",
+      "sha256": "39154d4208292d9f7a209b73138f0f4c00a7a1c8c53705b8b7f68ad75cb9cb64"
+    },
+    {
+      "path": "imbra/v1/fixtures/workspace/chat-sources.valid.json",
+      "upstream_path": "protocols/v1/fixtures/workspace/chat-sources.valid.json",
+      "sha256": "5d1e5426edbdc5c1b9702e7d5352e15098f0225d327be6591ca3e8689185a3a2"
+    },
+    {
+      "path": "imbra/v1/project-dataset.schema.json",
+      "upstream_path": "protocols/v1/project-dataset.schema.json",
+      "sha256": "bae628f610192313f4d49365b3064189594c0f6c5d8f63675073265a9a019885"
+    },
+    {
+      "path": "imbra/v1/fixtures/project-dataset/roundtrip.json",
+      "upstream_path": "protocols/v1/fixtures/project-dataset/roundtrip.json",
+      "sha256": "fadb56d6aa0ed7eb6350c5c09f6c652d0fe42684f111f8032b14edaf7771f9ed"
+    },
+    {
+      "path": "imbra/v1/scientific-assessment.schema.json",
+      "upstream_path": "protocols/v1/scientific-assessment.schema.json",
+      "sha256": "4833975745f6aecb98a09b6e441540664279533e5dfaa8f76e41d86267c01a88"
+    },
+    {
+      "path": "imbra/v1/fixtures/scientific-assessment/roundtrip.json",
+      "upstream_path": "protocols/v1/fixtures/scientific-assessment/roundtrip.json",
+      "sha256": "6d22cfb1b0d30553da40e1ba77149b32e008e8761acdd5926dd937dfdf58b134"
+    },
+    {
+      "path": "imbra/v1/fixtures/project-dataset/connections.json",
+      "upstream_path": "protocols/v1/fixtures/project-dataset/connections.json",
+      "sha256": "7c8e0368a85dff206f1db4fa30fb9482157785c70c6b82a3116d818846c93566"
+    }
+  ]
+}

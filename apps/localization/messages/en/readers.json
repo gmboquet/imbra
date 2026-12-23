@@ -1,0 +1,13 @@
+{
+  "readers.allKinds": "Every kind of file: {readable} of {total} can be read here",
+  "readers.automatic": "Automatic",
+  "readers.automaticNamed": "Automatic · {model}",
+  "readers.failed": "That reader could not be saved.",
+  "readers.heading": "Readers",
+  "readers.lead": "Each kind of file you add is read with the model set here. To read a file again with another model, choose it under Library › Files.",
+  "readers.noPictureReader": "Nothing on this machine can read pictures yet. Pull a vision model to the local runtime, or declare a remote model that takes pictures.",
+  "readers.pictures": "Pictures, video and figures",
+  "readers.remoteModel": "{model} · {provider}, remote",
+  "readers.saved": "Readers saved.",
+  "readers.saving": "Saving…"
+}

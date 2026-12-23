@@ -1,0 +1,53 @@
+.chat-working-folder { display: flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: 12px; min-width: 0; }
+.chat-working-folder[hidden] { display: none; }
+.chat-working-folder span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-working-folder button { flex: none; padding: 3px 8px; font-size: 12px; }
+.chat-folder-dialog { color: var(--text); background: var(--surface, Canvas); border: 1px solid var(--border); border-radius: 12px; padding: 20px; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; box-sizing: border-box; }
+.chat-folder-dialog::backdrop { background: #0005; }
+.chat-folder-dialog h2 { margin: 0 0 8px; font-size: 17px; }
+.chat-folder-dialog p { font-size: 13px; overflow-wrap: anywhere; }
+.chat-folder-dialog .folder-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; width: 100%; margin: 12px 0; padding: 12px; text-align: left; background: transparent; color: inherit; border: 1px solid var(--border); border-radius: 8px; }
+.folder-choice strong { font-size: 14px; }
+.folder-choice span { font-size: 12px; line-height: 1.5; font-weight: normal; }
+.folder-choice:focus-visible { outline: 2px solid var(--accent, #4488aa); outline-offset: 2px; }
+.folder-choice:disabled { opacity: .5; }
+
+#imbra-app .messenger-composer .chat-working-folder button.secondary { background: transparent; color: var(--text-2); border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; min-height: 24px; font-size: 12px; font-weight: 400; box-shadow: none; }
+#imbra-app .messenger-composer .chat-working-folder button.secondary:hover { background: var(--surface-2); color: var(--text); }
+
+/* Keep chat controls to one row. The existing controls move here without changing their behavior. */
+#imbra-app[data-workspace-layout] .messenger-composer[data-compact] .composer-toolbar { flex-wrap: nowrap; align-items: center; }
+#imbra-app[data-workspace-layout] .messenger-composer[data-compact] .messenger-route { flex: 1 1 auto; flex-wrap: nowrap; order: 0; gap: 6px; }
+#imbra-app .composer-menu { position: relative; flex: none; font-size: 12px; }
+/* All three top-level controls use the same button and chevron, including the live permission picker. */
+#imbra-app #messenger-composer[data-compact] :is(#composer-add-trigger, #approval-pick, #composer-options-trigger) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-sizing: border-box; min-height: 32px; margin: 0; padding: 5px 8px;
+  border: 1px solid transparent; border-radius: 6px; background: transparent; box-shadow: none;
+  font-family: inherit; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); font-weight: 400; line-height: 20px;
+  color: var(--text-2); cursor: pointer; white-space: nowrap; text-decoration: none;
+  max-width: none; overflow: visible;
+}
+#imbra-app #messenger-composer[data-compact] :is(#composer-add-trigger, #approval-pick, #composer-options-trigger)::after {
+  content: ""; display: block; flex: 0 0 5px; width: 5px; height: 5px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg);
+  margin: 0 2px 0 0; opacity: .7;
+}
+#imbra-app #messenger-composer[data-compact] :is(#composer-add-trigger, #approval-pick, #composer-options-trigger):is(:hover, [aria-expanded="true"]) { background: var(--surface-2); color: var(--text); border-color: transparent; text-decoration: none; }
+#imbra-app #messenger-composer[data-compact] .composer-menu-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#imbra-app #messenger-composer[data-compact] :is(#composer-add-trigger, #approval-pick, #composer-options-trigger)[hidden],
+#imbra-app .composer-menu-panel[hidden] { display: none; }
+#imbra-app .composer-menu-panel { position: absolute; z-index: 20; bottom: calc(100% + 6px); left: 0; width: min(340px, calc(100vw - 60px)); max-height: min(440px, 60vh); overflow: auto; box-sizing: border-box; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-lg); }
+#imbra-app #composer-add-menu .composer-menu-panel { width: 190px; }
+#imbra-app #composer-add-menu .workspace-tools { display: flex; flex-direction: column; align-items: stretch; gap: 3px; }
+#imbra-app #composer-add-menu .composer-menu-panel button { text-align: left; font-size: 13px; }
+#imbra-app .composer-option-row { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 8px; align-items: center; margin-bottom: 8px; }
+#imbra-app[data-workspace-layout] .composer-menu .composer-option-row .route-pick { width: 100%; max-width: none; text-align: left; }
+#imbra-app .composer-menu .chat-working-folder { display: flex; padding: 8px 0; margin: 0; border-top: 1px solid var(--border); font-size: 12px; }
+#imbra-app .composer-menu .chat-working-folder[hidden] { display: none; }
+#imbra-app .composer-menu #execution-note { font-size: 11px; line-height: 1.5; margin: 6px 0 0; color: var(--text-3); }
+#imbra-app .messenger-composer[data-compact] .messenger-hint:empty { display: none; }
+@media(max-width:620px) {
+  #imbra-app[data-workspace-layout] .messenger-composer[data-compact] .composer-toolbar { gap: 2px; }
+  #imbra-app #composer-options-menu .composer-menu-panel { left: auto; right: -70px; }
+}

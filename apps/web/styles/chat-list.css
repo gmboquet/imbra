@@ -1,0 +1,336 @@
+/* -------------------------------------------------------------------------- chat histories
+
+   Beside the conversation, not above it: a history list is scanned vertically, and stacking it over
+   the transcript would push the composer off the bottom of the panel. */
+
+.messenger { flex-direction: row; gap: 1rem; }
+
+.conversation-panel {
+  border-right: 1px solid var(--border);
+  display: flex;
+  /* Yields before the conversation does: a list of names survives being narrow, a transcript does not. */
+  flex: 0 1 15rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+  min-width: 7rem;
+  overflow-y: auto;
+  padding-right: 0.85rem;
+}
+
+/* `min-height: 0` for the same reason `.app-layout` needs it: a flex child defaults to `min-height:
+   auto` and refuses to shrink below its content, so this grew to 913px inside a 633px parent and pushed
+   the typing box 425px below the fold of the window. The transcript is the thing that must give. */
+.messenger-main {
+  display: flex;
+  /* `0` rather than `auto`: the transcript takes what is left after the two panes that were sized. */
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 16rem;
+}
+
+.conversation-search { display: flex; flex: none; gap: 0.35rem; }
+.conversation-search input { font-size: 0.8125rem; padding: 0.35rem 0.5rem; }
+.conversation-search button { flex: none; font-size: 0.75rem; padding: 0.35rem 0.6rem; }
+
+.project-filter { display: flex; flex: none; flex-wrap: wrap; gap: 0.25rem; }
+.project-filter button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  color: var(--text-2);
+  font-size: 0.6875rem;
+  /* 23.84px tall, which is a fifth of a pixel short of what a finger is entitled to. The padding is
+     what it is for the sake of the row it sits in; the floor is stated separately so shrinking the
+     text later cannot quietly take the target below the line again. */
+  min-height: 24px;
+  padding: 0.15rem 0.55rem;
+}
+.project-filter button:hover { background: var(--surface-2); }
+.project-filter button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); }
+
+.conversation-list { display: flex; flex-direction: column; gap: 0.1rem; list-style: none; margin: 0; padding: 0; }
+
+.conversation-row {
+  align-items: center;
+  border-radius: var(--r-md);
+  column-gap: 0.5rem;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  padding: 0.4rem 0.5rem;
+  transition: background var(--fast);
+}
+
+.conversation-row:hover { background: var(--surface-2); }
+/* The open conversation. `--surface` alone is the same colour the list sits on, so the row was marked
+   and indistinguishable: selecting a conversation changed the transcript and left the list looking
+   untouched, which reads as the click having done nothing. The accent bar is the part you can see. */
+.conversation-row[data-active="true"] {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm), inset 3px 0 0 0 var(--accent);
+}
+
+.conversation-mark {
+  align-items: center;
+  background: var(--surface-3);
+  border-radius: var(--r-full);
+  color: var(--text-2);
+  display: flex;
+  font-size: 0.625rem;
+  font-weight: 650;
+  height: 1.5rem;
+  justify-content: center;
+  width: 1.5rem;
+}
+
+.conversation-title { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-time { color: var(--text-3); font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+
+/*
+ * Disclosure for what this conversation carries (attached files/projects) — a second line below the
+ * title, like `.conversation-tags`/`.conversation-waiting` beside it, not a bare unstyled `<button>`.
+ * Unstyled, it carried its platform's own chrome: a filled box around the glyph.
+ */
+.conversation-expand {
+  background: none;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: 0.625rem;
+  grid-column: 2 / -1;
+  justify-self: start;
+  line-height: 1;
+  /* The glyph is 4px wide; the target is the 24px WCAG 2.2 asks for. Measured at 4x9, it could not
+     be hit with a finger and barely with a mouse. */
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  text-align: center;
+}
+.conversation-expand:hover { background: var(--surface-3); color: var(--text); }
+
+/* Worded rather than numbered: a bare count beside an unread count is two numbers a reader has to
+   learn the difference between, and the difference is the whole point. */
+.conversation-waiting {
+  background: var(--warning-soft);
+  border-radius: var(--r-full);
+  color: var(--warning);
+  font-size: 0.625rem;
+  font-weight: 600;
+  grid-column: 2 / -1;
+  justify-self: start;
+  padding: 0.05rem 0.45rem;
+}
+
+.conversation-unread {
+  background: var(--accent);
+  border-radius: var(--r-full);
+  color: var(--on-accent);
+  font-size: 0.625rem;
+  font-weight: 650;
+  min-width: 1.1rem;
+  padding: 0.05rem 0.35rem;
+  text-align: center;
+}
+
+.conversation-tags {
+  color: var(--text-3);
+  font-size: 0.625rem;
+  grid-column: 2 / -1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Only ever on screen when archived conversations were asked for, and then on every one of them, so
+   the list says which rows are back from the archive rather than leaving that to memory. */
+.conversation-archived {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  color: var(--text-2);
+  font-size: 0.625rem;
+  grid-column: 2 / -1;
+  justify-self: start;
+  padding: 0 0.4rem;
+}
+.conversation-row[data-archived="true"] .conversation-title { color: var(--text-2); }
+.project-filter .project-delete { color: var(--danger); }
+
+@media (max-width: 900px) {
+  /* Below this the two columns fight; the list becomes a strip above the conversation instead. */
+  .messenger { flex-direction: column; }
+  .conversation-panel { border-bottom: 1px solid var(--border); border-right: 0; max-height: 11rem; padding: 0 0 0.6rem; width: auto; }
+}
+
+/* The manifest, folded away. Open by choice rather than by default: it answers a question a reader
+   has occasionally, and printed against every message it would bury the conversation. */
+.post-manifest { grid-column: body; margin-top: 0.25rem; }
+.post-manifest summary {
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: 0.6875rem;
+  list-style: none;
+  padding: 0.1rem 0;
+}
+.post-manifest summary:hover { color: var(--text-2); }
+.post-manifest pre {
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  font-size: 0.6875rem;
+  margin: 0.25rem 0 0;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.5rem 0.65rem;
+  white-space: pre-wrap;
+}
+
+/* The agent-traffic toggle sits above the composer, not inside it.
+   Placed in the composer's grid it took a cell of `1fr auto`, which pushed the textarea into the wrong
+   column: the box people type in rendered 176px wide, outside the card, with its placeholder clipped
+   mid-sentence — while Send stretched to the full 660px. A stray grid child moved the first control
+   anyone sees on the first screen. */
+.agent-traffic-toggle {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 0.8125rem;
+  gap: 0.4rem;
+  padding: 0 0.25rem 0.4rem;
+}
+
+/* Without an explicit size a checkbox in a flex row is told to fill it, and renders as a 660px-wide,
+   13px-tall bar that reads as a broken input rather than a checkbox. */
+.agent-traffic-toggle input[type="checkbox"] {
+  flex: none;
+  height: 0.95rem;
+  margin: 0;
+  width: 0.95rem;
+}
+
+/* Long claims wrap instead of escaping their card.
+   Stored claims include minified JavaScript scraped from documentation — single "words" thousands of
+   characters long, which no normal wrapping breaks. List items rendered 2089px wide inside a 553px
+   panel, ran underneath the panel beside them and off the right edge of the window. `anywhere` is the
+   only rule that will break an unbroken run of characters. */
+.plain-list li {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* Claim text is frequently code. Showing a bounded, scrollable block keeps one pathological entry from
+   setting the height of the whole panel. */
+/* A bounded claim, cut at a line rather than through one.
+   `max-height` in rem sliced the last visible line horizontally, because the box height had nothing to
+   do with the line height. `-webkit-line-clamp` cuts between lines and ends with an ellipsis, so a
+   truncated claim reads as truncated instead of as a rendering fault. */
+.plain-list li strong {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  display: -webkit-box;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+
+/* Files shown where they were said. Bounded, because an image at its natural size sets the height of
+   the whole transcript and pushes the message it belongs to off the screen. */
+.post-media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.post-media img {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  max-height: 14rem;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Whether the daemon is actually there.
+   The app previously looked entirely healthy with its backend down: a full chat history, a stored-item
+   count and an Activity page, all cached, with no indication anywhere. Failures were then selective —
+   deleting knowledge and saving settings worked, sending a message and adding a folder did not — so a
+   reader could not tell which parts of what they saw were real. */
+.connection-state {
+  font-size: 0.75rem;
+  margin: 0 0 0.5rem;
+  padding: 0 0.75rem;
+}
+.connection-state[data-reachable="true"] { color: var(--muted); }
+.connection-state[data-reachable="false"] { color: var(--danger, #b3261e); font-weight: 600; }
+
+
+/* The shell fills the window exactly, so nothing below it can push the page taller. */
+#imbra-app {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+}
+
+#main-content {
+  min-height: 0;
+  /*
+   * `min-width: 0` for the same reason `min-height: 0` is here: a flex child will not shrink below its
+   * own content, and the Artifacts table's four columns have a min-content width wider than a phone.
+   * The table sits in a `.table-scroll` that would absorb that — but a scroll container only scrolls
+   * once its ancestors stop growing to fit it.
+   *
+   * I removed this once after measuring on a workspace whose artifact table was *empty*, concluded it
+   * changed nothing, and put it back the moment a run produced an artifact. An empty table has no
+   * min-content width to speak of; testing a width guard against no content tests nothing.
+   */
+  min-width: 0;
+  overflow-y: auto;
+}
+
+
+/* Stored items in Settings hold whatever was indexed, which includes minified JavaScript scraped from
+   documentation — single tokens thousands of characters long that no ordinary wrapping breaks. They ran
+   off the right edge of the window, cut mid-word, with no horizontal scrollbar: a settings screen that
+   reads as a crash dump. Clamped to a few lines and broken anywhere, so a long entry is visibly a
+   summary rather than a rendering fault. */
+.admin-stored li strong {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.admin-stored li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Panels size to their content instead of stretching to the tallest column.
+   The Gaps card was matched to the Claims column beside it — 4,000 to 8,500 pixels of empty white next
+   to a list of stored text, which reads as a rendering failure rather than as an empty panel. */
+.grid > .panel { align-self: start; }
+
+
+/* Pushes the message list to the bottom of the transcript without taking the scroll with it. */
+.messenger-stream > .space-threads { margin-top: auto; }
+
+/* A message that has been sent but not yet acknowledged. Dimmed rather than animated: it is the message
+   itself waiting, not a separate thing spinning somewhere else on the screen. */
+.space-post[data-pending="true"] .space-post-body { opacity: 0.65; }
+
+/* A failure has to look like one.
+   The folder error rendered at the same colour, size and weight as the ordinary paragraph beneath it —
+   no icon, no colour, no border — so nothing on screen signalled that the action had failed. */
+.report-error {
+  border-left: 3px solid var(--danger, #b3261e);
+  color: var(--danger, #b3261e);
+  font-weight: 500;
+  padding-left: 0.5rem;
+}
+
+/* A conversation whose messages the app can no longer show. Dimmed rather than hidden: it happened, and
+   removing the row would be a quieter lie than a row that opens onto an explanation. */
+.conversation-row[data-unreadable="true"] { opacity: 0.55; }

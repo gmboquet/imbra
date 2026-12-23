@@ -1,0 +1,46 @@
+{
+  "approvals": [
+    {
+      "approval_id": "approval:external:owner-1",
+      "effect": "external"
+    },
+    {
+      "approval_id": "approval:write:owner-1",
+      "effect": "write"
+    }
+  ],
+  "authority": {
+    "allowed_effects": [
+      "external",
+      "write"
+    ],
+    "approvals": [
+      "approval:external:owner-1",
+      "approval:write:owner-1"
+    ],
+    "principals": [
+      "worker:a"
+    ],
+    "readable_scopes": [],
+    "writable_scopes": [
+      "result:project"
+    ]
+  },
+  "budget": {
+    "accelerator_seconds": 0,
+    "child_depth": 0,
+    "cost": 0,
+    "cpu_seconds": 0,
+    "memory_bytes": 0,
+    "network_bytes": 1000,
+    "storage_bytes": 0,
+    "tokens": 0,
+    "wall_seconds": 5
+  },
+  "capability_id": "",
+  "capability_version": "1.0.0",
+  "effects": [
+    "external",
+    "write"
+  ]
+}

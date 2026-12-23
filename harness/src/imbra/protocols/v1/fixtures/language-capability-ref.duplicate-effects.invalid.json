@@ -1,0 +1,11 @@
+{
+  "capability_id": "capability:verified-answer",
+  "effects": [
+    "pure",
+    "pure"
+  ],
+  "input_schema": "schema:question",
+  "output_schema": "schema:answer",
+  "verifier": "capability:answer-verifier@1",
+  "version": "1.2.0"
+}

@@ -1,0 +1,28 @@
+{
+  "case_id": "registry-rejects-a-document-missing-a-required-field-at-its-own-version",
+  "schema_id": "https://imbra.ai/test/versioned-compat-record",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "required_fields": ["record_id", "value"],
+      "optional_fields": [],
+      "extension_field": "extensions",
+      "extension_required": false
+    },
+    {
+      "version": "1.1.0",
+      "required_fields": ["record_id", "value"],
+      "optional_fields": ["confidence"],
+      "extension_field": "extensions",
+      "extension_required": false
+    }
+  ],
+  "document": {
+    "value": {"measurement": 12.5},
+    "extensions": {},
+    "schema_version": "1.0.0"
+  },
+  "expected": {
+    "error": "missing_required_fields"
+  }
+}

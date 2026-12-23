@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "command_id": "command-01",
+  "client_request_id": "ios-install-1:request-7",
+  "idempotency_key": "problem:create:example",
+  "command_type": "problem.submit",
+  "target_id": "project:example",
+  "scope": "project:example",
+  "payload": {
+    "problem_ref": "sha256:example"
+  },
+  "authority": {
+    "principals": ["user:example"],
+    "readable_scopes": ["project:example"],
+    "writable_scopes": ["project:example"],
+    "allowed_effects": ["pure", "read", "write"],
+    "approvals": []
+  },
+  "issued_at": "2026-07-17T08:01:00Z",
+  "deadline": "2026-07-17T08:02:00Z",
+  "expected_revision": null,
+  "extensions": {}
+}

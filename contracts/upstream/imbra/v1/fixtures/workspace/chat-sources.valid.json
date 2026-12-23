@@ -1,0 +1,1018 @@
+{
+  "chat_source_prepare": {
+    "schema_version": "1.0.0",
+    "works": [
+      "imports/file"
+    ],
+    "extensions": {}
+  },
+  "chat_source_request": {
+    "schema_version": "1.0.0",
+    "id": "chat-source:e5468ee48cb4278b321f55ee2b6edde6db63ee256361cc2f85532e96d8bb3746",
+    "extensions": {}
+  },
+  "chat_source_detail": {
+    "schema_version": "1.0.0",
+    "id": "chat-source:e5468ee48cb4278b321f55ee2b6edde6db63ee256361cc2f85532e96d8bb3746",
+    "policy": "imbra.chat-library-projection/1.0.0",
+    "files": [
+      {
+        "issue_count": 1,
+        "omissions": {},
+        "omitted_parts": 0,
+        "parts": [
+          {
+            "artifact": {
+              "artifact_id": "sha256:6c11ead4bc878016bcf360f4245990655ac3ace0eaf456e1ab4aa99424d8c4a1",
+              "content_sha256": "6c11ead4bc878016bcf360f4245990655ac3ace0eaf456e1ab4aa99424d8c4a1",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 26
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 26,
+            "kind": "text",
+            "location": {
+              "paragraph": 1,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 0,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:eb317a2ea2c88571ad3fd597dcd3ae3c90dd5d62863cd13b90c88c933dba6fe8",
+              "content_sha256": "eb317a2ea2c88571ad3fd597dcd3ae3c90dd5d62863cd13b90c88c933dba6fe8",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 61
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 61,
+            "kind": "text",
+            "location": {
+              "paragraph": 2,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 1,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:95a2f1edb08a76120b82cec7c93ca477618639f04beac7d2aeba2dc039d43715",
+              "content_sha256": "95a2f1edb08a76120b82cec7c93ca477618639f04beac7d2aeba2dc039d43715",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 6
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 6,
+            "kind": "text",
+            "location": {
+              "paragraph": 4,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 2,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:1ac3de87dd9e498c06d8daf58a48529e069735d327e6212feeeedbd18a6f023c",
+              "content_sha256": "1ac3de87dd9e498c06d8daf58a48529e069735d327e6212feeeedbd18a6f023c",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 11
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 11,
+            "kind": "text",
+            "location": {
+              "paragraph": 5,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 3,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+              "content_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 1
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 1,
+            "kind": "text",
+            "location": {
+              "paragraph": 6,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 4,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:b902cc4550838229a710bfec4c38cbc7eb11082367a409df9135e7f007a96bda",
+              "content_sha256": "b902cc4550838229a710bfec4c38cbc7eb11082367a409df9135e7f007a96bda",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 4
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 4,
+            "kind": "text",
+            "location": {
+              "paragraph": 7,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 5,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+              "content_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 1
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 1,
+            "kind": "text",
+            "location": {
+              "paragraph": 8,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 6,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:cb9a670166c14503e0ce06aefb01088ae02e8ef802441ffc0f0d38d845762998",
+              "content_sha256": "cb9a670166c14503e0ce06aefb01088ae02e8ef802441ffc0f0d38d845762998",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 4
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 4,
+            "kind": "text",
+            "location": {
+              "paragraph": 9,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 7,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:568c29d8de7f6b1c0a85984696a98148ead7d388b05438de5865e488a2fe0e5f",
+              "content_sha256": "568c29d8de7f6b1c0a85984696a98148ead7d388b05438de5865e488a2fe0e5f",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 52
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 52,
+            "kind": "text",
+            "location": {
+              "paragraph": 10,
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml"
+            },
+            "ordinal": 8,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:bb91a4291fc1c15ea659e9c0098d91310fcc5539d86a6c0c0fd08553a44811fd",
+              "content_sha256": "bb91a4291fc1c15ea659e9c0098d91310fcc5539d86a6c0c0fd08553a44811fd",
+              "media_type": "application/json",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-table",
+              "schema_version": "1.0.0",
+              "size_bytes": 67
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 67,
+            "kind": "table",
+            "location": {
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml",
+              "table": 1
+            },
+            "ordinal": 9,
+            "transform": "word-table-cells"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:bd7dd41313b549b593b2cf1a4117fc5d2347784d2aba5b48b73ba15a0c95bd9c",
+              "content_sha256": "bd7dd41313b549b593b2cf1a4117fc5d2347784d2aba5b48b73ba15a0c95bd9c",
+              "media_type": "image/png",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-image",
+              "schema_version": "1.0.0",
+              "size_bytes": 2354
+            },
+            "complete": true,
+            "fidelity": "byte-exact-part",
+            "included_bytes": 2354,
+            "kind": "image",
+            "location": {
+              "element": 27,
+              "media_part": "word/media/17c8d7e475316192ba3052e699b99ee42a1dd5af.png",
+              "media_part_uri": "word/media/17c8d7e475316192ba3052e699b99ee42a1dd5af.png",
+              "part": "word/document.xml",
+              "part_uri": "word/document.xml",
+              "relationship": "rId9"
+            },
+            "ordinal": 10,
+            "transform": "ooxml-media-copy"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:998c9ff8d104cc6a0713bd50046f3b6ae554e1c2d2091a5089b05a20991a692c",
+              "content_sha256": "998c9ff8d104cc6a0713bd50046f3b6ae554e1c2d2091a5089b05a20991a692c",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 20
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 20,
+            "kind": "text",
+            "location": {
+              "paragraph": 1,
+              "part": "word/header1.xml",
+              "part_uri": "word/header1.xml"
+            },
+            "ordinal": 11,
+            "transform": "word-paragraph-text"
+          },
+          {
+            "artifact": {
+              "artifact_id": "sha256:d3495bc1a01ba63fbfd45415f7147d871d052a86cf782455155bfb0348baa5ff",
+              "content_sha256": "d3495bc1a01ba63fbfd45415f7147d871d052a86cf782455155bfb0348baa5ff",
+              "media_type": "text/plain; charset=utf-8",
+              "revision": 1,
+              "schema_id": "imbra.data.extracted-text",
+              "schema_version": "1.0.0",
+              "size_bytes": 19
+            },
+            "complete": true,
+            "fidelity": "derived",
+            "included_bytes": 19,
+            "kind": "text",
+            "location": {
+              "paragraph": 1,
+              "part": "word/footer1.xml",
+              "part_uri": "word/footer1.xml"
+            },
+            "ordinal": 12,
+            "transform": "word-paragraph-text"
+          }
+        ],
+        "path": "research.docx",
+        "source": {
+          "artifact_id": "sha256:c7890623500106c4f70ca8bb2a7cf3aea63dc489ddf94800fe275c965d00f59e",
+          "content_sha256": "c7890623500106c4f70ca8bb2a7cf3aea63dc489ddf94800fe275c965d00f59e",
+          "media_type": "application/octet-stream",
+          "revision": 1,
+          "schema_id": "imbra.data.source-file",
+          "schema_version": "1.0.0",
+          "size_bytes": 13050
+        },
+        "status": "indexed",
+        "work": "imports/file"
+      }
+    ],
+    "extensions": {}
+  },
+  "chat_send": {
+    "schema_version": "1.1.0",
+    "chat": "chat:8e8be2ba94b2252d77c4bc201d63efde34f2742c622d159920658bb75c27dd00",
+    "request": "fixture-source-question",
+    "text": "Explain the attached scientific figure.",
+    "recipient": null,
+    "reply_to": null,
+    "source": "chat-source:e5468ee48cb4278b321f55ee2b6edde6db63ee256361cc2f85532e96d8bb3746",
+    "extensions": {}
+  },
+  "chat_human_statement": {
+    "author": "alice",
+    "author_kind": "human",
+    "chat": "chat:8e8be2ba94b2252d77c4bc201d63efde34f2742c622d159920658bb75c27dd00",
+    "created_ms": 1788853412934,
+    "id": "message:3458a42fe3ebbc47777ea475bf94481b64a0d4fdc42531d07828559374da5d56",
+    "kind": "statement",
+    "membership_revision": 1,
+    "participants": [
+      {
+        "binding": "fixture",
+        "id": "imbra",
+        "kind": "assistant",
+        "name": "Imbra"
+      }
+    ],
+    "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "recipient": null,
+    "reply_to": null,
+    "schema_version": "1.2.0",
+    "sequence": 1,
+    "source": {
+      "files": [
+        {
+          "issue_count": 1,
+          "omissions": {},
+          "omitted_parts": 0,
+          "parts": [
+            {
+              "artifact": {
+                "artifact_id": "sha256:6c11ead4bc878016bcf360f4245990655ac3ace0eaf456e1ab4aa99424d8c4a1",
+                "content_sha256": "6c11ead4bc878016bcf360f4245990655ac3ace0eaf456e1ab4aa99424d8c4a1",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 26
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 26,
+              "kind": "text",
+              "location": {
+                "paragraph": 1,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 0,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:eb317a2ea2c88571ad3fd597dcd3ae3c90dd5d62863cd13b90c88c933dba6fe8",
+                "content_sha256": "eb317a2ea2c88571ad3fd597dcd3ae3c90dd5d62863cd13b90c88c933dba6fe8",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 61
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 61,
+              "kind": "text",
+              "location": {
+                "paragraph": 2,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 1,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:95a2f1edb08a76120b82cec7c93ca477618639f04beac7d2aeba2dc039d43715",
+                "content_sha256": "95a2f1edb08a76120b82cec7c93ca477618639f04beac7d2aeba2dc039d43715",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 6
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 6,
+              "kind": "text",
+              "location": {
+                "paragraph": 4,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 2,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:1ac3de87dd9e498c06d8daf58a48529e069735d327e6212feeeedbd18a6f023c",
+                "content_sha256": "1ac3de87dd9e498c06d8daf58a48529e069735d327e6212feeeedbd18a6f023c",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 11
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 11,
+              "kind": "text",
+              "location": {
+                "paragraph": 5,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 3,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                "content_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 1
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 1,
+              "kind": "text",
+              "location": {
+                "paragraph": 6,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 4,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:b902cc4550838229a710bfec4c38cbc7eb11082367a409df9135e7f007a96bda",
+                "content_sha256": "b902cc4550838229a710bfec4c38cbc7eb11082367a409df9135e7f007a96bda",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 4
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 4,
+              "kind": "text",
+              "location": {
+                "paragraph": 7,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 5,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+                "content_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 1
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 1,
+              "kind": "text",
+              "location": {
+                "paragraph": 8,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 6,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:cb9a670166c14503e0ce06aefb01088ae02e8ef802441ffc0f0d38d845762998",
+                "content_sha256": "cb9a670166c14503e0ce06aefb01088ae02e8ef802441ffc0f0d38d845762998",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 4
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 4,
+              "kind": "text",
+              "location": {
+                "paragraph": 9,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 7,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:568c29d8de7f6b1c0a85984696a98148ead7d388b05438de5865e488a2fe0e5f",
+                "content_sha256": "568c29d8de7f6b1c0a85984696a98148ead7d388b05438de5865e488a2fe0e5f",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 52
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 52,
+              "kind": "text",
+              "location": {
+                "paragraph": 10,
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml"
+              },
+              "ordinal": 8,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:bb91a4291fc1c15ea659e9c0098d91310fcc5539d86a6c0c0fd08553a44811fd",
+                "content_sha256": "bb91a4291fc1c15ea659e9c0098d91310fcc5539d86a6c0c0fd08553a44811fd",
+                "media_type": "application/json",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-table",
+                "schema_version": "1.0.0",
+                "size_bytes": 67
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 67,
+              "kind": "table",
+              "location": {
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml",
+                "table": 1
+              },
+              "ordinal": 9,
+              "transform": "word-table-cells"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:bd7dd41313b549b593b2cf1a4117fc5d2347784d2aba5b48b73ba15a0c95bd9c",
+                "content_sha256": "bd7dd41313b549b593b2cf1a4117fc5d2347784d2aba5b48b73ba15a0c95bd9c",
+                "media_type": "image/png",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-image",
+                "schema_version": "1.0.0",
+                "size_bytes": 2354
+              },
+              "complete": true,
+              "fidelity": "byte-exact-part",
+              "included_bytes": 2354,
+              "kind": "image",
+              "location": {
+                "element": 27,
+                "media_part": "word/media/17c8d7e475316192ba3052e699b99ee42a1dd5af.png",
+                "media_part_uri": "word/media/17c8d7e475316192ba3052e699b99ee42a1dd5af.png",
+                "part": "word/document.xml",
+                "part_uri": "word/document.xml",
+                "relationship": "rId9"
+              },
+              "ordinal": 10,
+              "transform": "ooxml-media-copy"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:998c9ff8d104cc6a0713bd50046f3b6ae554e1c2d2091a5089b05a20991a692c",
+                "content_sha256": "998c9ff8d104cc6a0713bd50046f3b6ae554e1c2d2091a5089b05a20991a692c",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 20
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 20,
+              "kind": "text",
+              "location": {
+                "paragraph": 1,
+                "part": "word/header1.xml",
+                "part_uri": "word/header1.xml"
+              },
+              "ordinal": 11,
+              "transform": "word-paragraph-text"
+            },
+            {
+              "artifact": {
+                "artifact_id": "sha256:d3495bc1a01ba63fbfd45415f7147d871d052a86cf782455155bfb0348baa5ff",
+                "content_sha256": "d3495bc1a01ba63fbfd45415f7147d871d052a86cf782455155bfb0348baa5ff",
+                "media_type": "text/plain; charset=utf-8",
+                "revision": 1,
+                "schema_id": "imbra.data.extracted-text",
+                "schema_version": "1.0.0",
+                "size_bytes": 19
+              },
+              "complete": true,
+              "fidelity": "derived",
+              "included_bytes": 19,
+              "kind": "text",
+              "location": {
+                "paragraph": 1,
+                "part": "word/footer1.xml",
+                "part_uri": "word/footer1.xml"
+              },
+              "ordinal": 12,
+              "transform": "word-paragraph-text"
+            }
+          ],
+          "path": "research.docx",
+          "source": {
+            "artifact_id": "sha256:c7890623500106c4f70ca8bb2a7cf3aea63dc489ddf94800fe275c965d00f59e",
+            "content_sha256": "c7890623500106c4f70ca8bb2a7cf3aea63dc489ddf94800fe275c965d00f59e",
+            "media_type": "application/octet-stream",
+            "revision": 1,
+            "schema_id": "imbra.data.source-file",
+            "schema_version": "1.0.0",
+            "size_bytes": 13050
+          },
+          "status": "indexed",
+          "work": "imports/file"
+        }
+      ],
+      "id": "chat-source:e5468ee48cb4278b321f55ee2b6edde6db63ee256361cc2f85532e96d8bb3746",
+      "policy": "imbra.chat-library-projection/1.0.0"
+    },
+    "text": "Explain the attached scientific figure."
+  },
+  "chat_message_result": {
+    "schema_version": "1.0.0",
+    "message": {
+      "author": "alice",
+      "author_kind": "human",
+      "chat": "chat:8e8be2ba94b2252d77c4bc201d63efde34f2742c622d159920658bb75c27dd00",
+      "created_ms": 1788853412934,
+      "id": "message:3458a42fe3ebbc47777ea475bf94481b64a0d4fdc42531d07828559374da5d56",
+      "kind": "statement",
+      "membership_revision": 1,
+      "participants": [
+        {
+          "binding": "fixture",
+          "id": "imbra",
+          "kind": "assistant",
+          "name": "Imbra"
+        }
+      ],
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "recipient": null,
+      "reply_to": null,
+      "schema_version": "1.2.0",
+      "sequence": 1,
+      "source": {
+        "files": [
+          {
+            "issue_count": 1,
+            "omissions": {},
+            "omitted_parts": 0,
+            "parts": [
+              {
+                "artifact": {
+                  "artifact_id": "sha256:6c11ead4bc878016bcf360f4245990655ac3ace0eaf456e1ab4aa99424d8c4a1",
+                  "content_sha256": "6c11ead4bc878016bcf360f4245990655ac3ace0eaf456e1ab4aa99424d8c4a1",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 26
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 26,
+                "kind": "text",
+                "location": {
+                  "paragraph": 1,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 0,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:eb317a2ea2c88571ad3fd597dcd3ae3c90dd5d62863cd13b90c88c933dba6fe8",
+                  "content_sha256": "eb317a2ea2c88571ad3fd597dcd3ae3c90dd5d62863cd13b90c88c933dba6fe8",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 61
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 61,
+                "kind": "text",
+                "location": {
+                  "paragraph": 2,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 1,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:95a2f1edb08a76120b82cec7c93ca477618639f04beac7d2aeba2dc039d43715",
+                  "content_sha256": "95a2f1edb08a76120b82cec7c93ca477618639f04beac7d2aeba2dc039d43715",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 6
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 6,
+                "kind": "text",
+                "location": {
+                  "paragraph": 4,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 2,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:1ac3de87dd9e498c06d8daf58a48529e069735d327e6212feeeedbd18a6f023c",
+                  "content_sha256": "1ac3de87dd9e498c06d8daf58a48529e069735d327e6212feeeedbd18a6f023c",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 11
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 11,
+                "kind": "text",
+                "location": {
+                  "paragraph": 5,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 3,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                  "content_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 1
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 1,
+                "kind": "text",
+                "location": {
+                  "paragraph": 6,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 4,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:b902cc4550838229a710bfec4c38cbc7eb11082367a409df9135e7f007a96bda",
+                  "content_sha256": "b902cc4550838229a710bfec4c38cbc7eb11082367a409df9135e7f007a96bda",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 4
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 4,
+                "kind": "text",
+                "location": {
+                  "paragraph": 7,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 5,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+                  "content_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 1
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 1,
+                "kind": "text",
+                "location": {
+                  "paragraph": 8,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 6,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:cb9a670166c14503e0ce06aefb01088ae02e8ef802441ffc0f0d38d845762998",
+                  "content_sha256": "cb9a670166c14503e0ce06aefb01088ae02e8ef802441ffc0f0d38d845762998",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 4
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 4,
+                "kind": "text",
+                "location": {
+                  "paragraph": 9,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 7,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:568c29d8de7f6b1c0a85984696a98148ead7d388b05438de5865e488a2fe0e5f",
+                  "content_sha256": "568c29d8de7f6b1c0a85984696a98148ead7d388b05438de5865e488a2fe0e5f",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 52
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 52,
+                "kind": "text",
+                "location": {
+                  "paragraph": 10,
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml"
+                },
+                "ordinal": 8,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:bb91a4291fc1c15ea659e9c0098d91310fcc5539d86a6c0c0fd08553a44811fd",
+                  "content_sha256": "bb91a4291fc1c15ea659e9c0098d91310fcc5539d86a6c0c0fd08553a44811fd",
+                  "media_type": "application/json",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-table",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 67
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 67,
+                "kind": "table",
+                "location": {
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml",
+                  "table": 1
+                },
+                "ordinal": 9,
+                "transform": "word-table-cells"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:bd7dd41313b549b593b2cf1a4117fc5d2347784d2aba5b48b73ba15a0c95bd9c",
+                  "content_sha256": "bd7dd41313b549b593b2cf1a4117fc5d2347784d2aba5b48b73ba15a0c95bd9c",
+                  "media_type": "image/png",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-image",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 2354
+                },
+                "complete": true,
+                "fidelity": "byte-exact-part",
+                "included_bytes": 2354,
+                "kind": "image",
+                "location": {
+                  "element": 27,
+                  "media_part": "word/media/17c8d7e475316192ba3052e699b99ee42a1dd5af.png",
+                  "media_part_uri": "word/media/17c8d7e475316192ba3052e699b99ee42a1dd5af.png",
+                  "part": "word/document.xml",
+                  "part_uri": "word/document.xml",
+                  "relationship": "rId9"
+                },
+                "ordinal": 10,
+                "transform": "ooxml-media-copy"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:998c9ff8d104cc6a0713bd50046f3b6ae554e1c2d2091a5089b05a20991a692c",
+                  "content_sha256": "998c9ff8d104cc6a0713bd50046f3b6ae554e1c2d2091a5089b05a20991a692c",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 20
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 20,
+                "kind": "text",
+                "location": {
+                  "paragraph": 1,
+                  "part": "word/header1.xml",
+                  "part_uri": "word/header1.xml"
+                },
+                "ordinal": 11,
+                "transform": "word-paragraph-text"
+              },
+              {
+                "artifact": {
+                  "artifact_id": "sha256:d3495bc1a01ba63fbfd45415f7147d871d052a86cf782455155bfb0348baa5ff",
+                  "content_sha256": "d3495bc1a01ba63fbfd45415f7147d871d052a86cf782455155bfb0348baa5ff",
+                  "media_type": "text/plain; charset=utf-8",
+                  "revision": 1,
+                  "schema_id": "imbra.data.extracted-text",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 19
+                },
+                "complete": true,
+                "fidelity": "derived",
+                "included_bytes": 19,
+                "kind": "text",
+                "location": {
+                  "paragraph": 1,
+                  "part": "word/footer1.xml",
+                  "part_uri": "word/footer1.xml"
+                },
+                "ordinal": 12,
+                "transform": "word-paragraph-text"
+              }
+            ],
+            "path": "research.docx",
+            "source": {
+              "artifact_id": "sha256:c7890623500106c4f70ca8bb2a7cf3aea63dc489ddf94800fe275c965d00f59e",
+              "content_sha256": "c7890623500106c4f70ca8bb2a7cf3aea63dc489ddf94800fe275c965d00f59e",
+              "media_type": "application/octet-stream",
+              "revision": 1,
+              "schema_id": "imbra.data.source-file",
+              "schema_version": "1.0.0",
+              "size_bytes": 13050
+            },
+            "status": "indexed",
+            "work": "imports/file"
+          }
+        ],
+        "id": "chat-source:e5468ee48cb4278b321f55ee2b6edde6db63ee256361cc2f85532e96d8bb3746",
+        "policy": "imbra.chat-library-projection/1.0.0"
+      },
+      "text": "Explain the attached scientific figure."
+    },
+    "extensions": {}
+  }
+}

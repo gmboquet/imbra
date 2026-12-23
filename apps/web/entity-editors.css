@@ -1,0 +1,99 @@
+/* Shared entity editors: compact controls, visible labels and contained actions. */
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) {
+  box-sizing:border-box; width:100%; max-width:44rem; margin:10px 0 16px; padding:14px;
+  border:1px solid var(--border); border-radius:12px; background:var(--surface,var(--bg));
+  box-shadow:0 3px 12px rgb(0 0 0 / 4%); font-size:13px; line-height:1.45;
+}
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) :is(input,select,textarea) {
+  box-sizing:border-box; width:100%; min-width:0; max-width:100%; min-height:34px; margin:0;
+  padding:7px 10px; border:1px solid var(--border); border-radius:6px;
+  background:var(--bg); color:var(--text); font:inherit; line-height:1.4;
+}
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) :is(input,select,textarea):focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) label {
+  display:grid; align-content:start; gap:6px; margin:0; color:var(--text-2,var(--text)); font-size:12px; font-weight:550;
+}
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) textarea { min-height:34px; resize:vertical; font-weight:400; }
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) :is(input,select):disabled { opacity:.6; }
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) input[type=checkbox] { width:16px; min-height:16px; padding:0; flex:none; accent-color:var(--accent); }
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) label:has(input[type=checkbox]) { display:flex; flex-direction:row; align-items:center; gap:8px; grid-column:1/-1; font-weight:400; }
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) :is(h4,legend) { font-size:14px; font-weight:650; color:var(--text); margin:0 0 14px; padding:0; }
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) details { grid-column:1/-1; padding:10px 12px; border:1px solid var(--border); border-radius:7px; margin:2px 0; }
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) summary { cursor:pointer; font-size:12px; font-weight:550; }
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) details[open] > :not(summary) { margin-top:12px; }
+:is(.connection-form, .team-skill-editor form, .team-people-add, .kx-relationships form) :is(.muted,.dataset-caption,.dataset-status,.connection-form-status) { font-size:12px; line-height:1.5; overflow-wrap:anywhere; font-weight:400; }
+.connection-fields,.entity-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px; }
+/* A field with its own action beside it: Find models next to the model's name. */
+.connection-inline-field { display:flex; align-items:flex-end; gap:8px; min-width:0; }.connection-inline-field > label { flex:1; min-width:0; }
+.connection-inline-field > button { min-height:34px; white-space:nowrap; }
+.connection-model-pick, .connection-found { grid-column:1/-1; }.connection-found:empty { display:none; }.connection-found { margin:0; font-size:12px; }
+.entity-fields { border:0; padding:0; margin:0; min-width:0; }
+.entity-fields > :is(legend,p,details,.entity-actions),.entity-fields > label:has(textarea) { grid-column:1/-1; }
+.entity-actions,.connection-actions,.team-skill-editor .workspace-hub-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; grid-column:1/-1; padding-top:14px; margin-top:4px; border-top:1px solid var(--border); }
+:is(.entity-actions,.connection-actions,.team-skill-editor .workspace-hub-actions) button { margin:0; border-radius:6px; }
+:is(.entity-actions,.connection-actions,.team-skill-editor .workspace-hub-actions) button[type=submit] { background:var(--accent); color:var(--bg); border-color:var(--accent); font-weight:600; }
+.connection-form .connection-actions .connection-remove { margin-left:auto; }
+.team-skill-editor form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px; }
+.team-skill-editor form > :is(fieldset,details,p,.workspace-hub-actions),.team-skill-editor form > .field:has(textarea) { grid-column:1/-1; }
+.team-skill-editor form > .field { margin:0; }
+.team-skill-editor fieldset { border:1px solid var(--border); border-radius:8px; padding:14px; margin:0; }
+.team-skill-editor fieldset .field { margin-top:12px; }
+.team-people-add { display:grid; grid-template-columns:1fr; gap:10px; }
+.team-people-add > .team-person-fields { width:auto; }.team-people-add > p { margin:0; }
+.dataset-connections > details { margin:12px 0; border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+.dataset-connections > details > summary { cursor:pointer; font-size:12px; font-weight:600; }
+.dataset-connections > details > div { padding-top:14px; }.dataset-connections .connection-card { margin:10px 0; }.dataset-connections .connection-card button { margin:6px 6px 0 0; font-size:12px; }
+#resource-inventory .workspace-person-row { gap:12px; padding:12px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }#resource-inventory .workspace-person-row > div { flex:1 1 220px; min-width:0; }#resource-inventory .workspace-person-row p { margin:4px 0; }
+.kx-relationships > details { margin:14px 0; padding:12px; border:1px solid var(--border); border-radius:8px; }.kx-relationships summary { cursor:pointer; }.kx-relationships button { margin:4px 6px 4px 0; font-size:12px; }.kx-relationships form fieldset { display:grid; gap:12px; border:0; padding:0; min-width:0; }
+.rules-rule { min-width:0; margin:12px 0; padding:12px; border:1px solid var(--border); border-radius:8px; }.rules-rule legend { font-size:12px; }.rules-rule > .rules-row { margin-bottom:10px; }.rules-rule > input { width:100%; box-sizing:border-box; }
+:is(.connection-form,.team-skill-editor,.team-people-add,.kx-relationships,.entity-fields) [hidden] { display:none!important; }
+@media(max-width:650px) {
+ :is(.connection-form,.team-skill-editor form,.team-people-add,.kx-relationships form) { padding:14px; border-radius:9px; }
+ .connection-fields,.entity-fields,.team-skill-editor form,.connection-secret-fields { grid-template-columns:minmax(0,1fr); }
+ .team-skill-editor form > * { grid-column:1; }
+}
+
+.team-people-toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.team-people-toolbar button { width:auto; }
+.team-people-add[hidden] { display:none; }
+.team-people-add .team-person-field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; }
+.team-people-add .team-person-field-grid > label:last-child { grid-column:1/-1; }
+.team-people-add .team-person-field-grid > label { margin-top:0; }
+.team-people-add .team-person-fields textarea { min-height:34px; padding:6px 8px; }
+.team-people-add .entity-actions { padding-top:10px; margin-top:0; }
+.team-people-add > p:empty { display:none; }
+.plan-fields textarea { min-height:0; padding:6px 8px; line-height:1.45; }
+@media(max-width:650px) { .team-people-add .team-person-field-grid { grid-template-columns:minmax(0,1fr); } }
+
+.model-directory-filters { display:flex; align-items:center; gap:8px; margin:10px 0 14px; }
+.model-directory-filters input { flex:1; min-width:0; }.model-directory-filters :is(input,select) { min-height:34px; padding:6px 9px; font-size:13px; }
+/*
+ * One line per model, 32-40px: its name (which opens its details), whether it answers, where it runs,
+ * and its actions at the right. Each group opens on its heading; only Text chat starts open.
+ */
+.model-directory-group { margin:0; }
+.model-directory-group > summary { cursor:pointer; padding:6px 0; border-bottom:1px solid var(--border); }
+.model-directory-group > summary h4 { display:inline; margin:0; font-size:13px; font-weight:600; }
+.model-directory-group[open] { margin-bottom:12px; }
+.model-directory-silent { margin:4px 0 0; }
+.model-directory-silent > summary { padding:6px 0; color:var(--text-2); font-size:0.8125rem; font-weight:500; }
+.model-directory-row { border-bottom:1px solid var(--border); font-size:13px; }
+.model-directory-line { display:flex; align-items:center; gap:10px; min-height:36px; padding:2px 0; }
+.model-directory-row .model-directory-name { flex:1 1 auto; min-width:0; min-height:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; background:none; border:0; border-radius:0; box-shadow:none; padding:0; color:inherit; font:inherit; font-weight:600; cursor:pointer; }
+.model-directory-row .model-directory-name:hover { text-decoration:underline; }
+.model-directory-state { flex:none; color:var(--text-3); font-size:11px; }.model-directory-state.available { color:var(--accent); }
+.model-directory-where { flex:none; color:var(--text-3); font-size:12px; }
+.model-directory-actions { flex:none; display:flex; align-items:center; gap:6px; }
+.model-directory-fixed { font-size:11px; white-space:nowrap; cursor:help; }
+.model-directory-editor:empty { display:none; }.model-directory-editor .connection-form { margin:10px 0 4px; }
+.model-directory-details { padding:0 0 8px; color:var(--text-3); font-size:12px; }.model-directory-details p { margin:2px 0; overflow-wrap:anywhere; }
+.model-directory-sources { font-size:12px; }#imbra-app[data-unified-models="true"] #resource-model-fallback { display:none; }
+@media(max-width:650px) { .model-directory-line { flex-wrap:wrap; padding:6px 0; }.model-directory-row .model-directory-name { flex-basis:100%; }.model-directory-filters { flex-wrap:wrap; }.model-directory-filters input { flex-basis:100%; } }
+
+:is(.connection-form,.team-skill-editor form,.team-people-add,.kx-relationships form) > p:empty { display:none; }
+.team-skill-editor fieldset > p { margin:8px 0; font-size:12px; }
+
+.model-directory-filters select { width:210px; max-width:100%; flex:0 0 210px; }
+@media(max-width:650px) { .model-directory-filters select { width:100%; flex-basis:100%; } }

@@ -1,0 +1,54 @@
+{
+  "architecture_epoch": "imbra-architecture-v1",
+  "nodes": [
+    {
+      "capability": {
+        "capability_id": "capability:verified-answer",
+        "effects": [
+          "pure",
+          "read"
+        ],
+        "input_schema": "schema:question",
+        "output_schema": "schema:answer",
+        "verifier": "capability:answer-verifier@1",
+        "version": "1.2.0"
+      },
+      "child_problem": null,
+      "dependencies": [],
+      "input_refs": [
+        "artifact:answer"
+      ],
+      "node_id": "node:call",
+      "operation": "call",
+      "terminal": false
+    },
+    {
+      "capability": null,
+      "child_problem": null,
+      "dependencies": [
+        "node:call"
+      ],
+      "input_refs": [],
+      "node_id": "node:delegate",
+      "operation": "delegate",
+      "terminal": false
+    },
+    {
+      "capability": null,
+      "child_problem": null,
+      "dependencies": [
+        "node:call",
+        "node:delegate"
+      ],
+      "input_refs": [],
+      "node_id": "node:return",
+      "operation": "return",
+      "terminal": true
+    }
+  ],
+  "parent_program_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "problem_id": "problem:root",
+  "program_id": "program:root",
+  "revision": 2,
+  "schema_version": "1.0.0"
+}

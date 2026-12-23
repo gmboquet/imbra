@@ -1,0 +1,231 @@
+{
+  "meeting_policy": {
+    "ambiguity_margin": 0.05,
+    "available": true,
+    "chunk_bytes": 1048576,
+    "detail": "Audio stays in this workspace. Voice similarities need your confirmation.",
+    "embedding_model": "synthetic-voice-v1",
+    "extensions": {},
+    "match_threshold": 0.85,
+    "max_audio_bytes": 62914560,
+    "model": "synthetic-asr-v1",
+    "schema_version": "1.0.0",
+    "voice_available": true
+  },
+  "meeting_create": {
+    "schema_version": "1.0.0",
+    "request": "http",
+    "title": "Synthetic meeting",
+    "started_at": "2026-09-08T12:00:00Z",
+    "duration_ms": 10000,
+    "media_type": "audio/wav",
+    "size_bytes": 21,
+    "sha256": "e8d189ab6b044488bea1e8dbacef40c6015559cf4bffdb9c4bba6934debfdb6b",
+    "extensions": {}
+  },
+  "meeting_read": {
+    "schema_version": "1.0.0",
+    "meeting": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+    "extensions": {}
+  },
+  "meeting_chunk": {
+    "schema_version": "1.0.0",
+    "meeting": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+    "offset": 0,
+    "sha256": "e8d189ab6b044488bea1e8dbacef40c6015559cf4bffdb9c4bba6934debfdb6b",
+    "content": "c3ludGhldGljIGF1ZGlvIGJ5dGVz",
+    "extensions": {}
+  },
+  "meeting_chunk_read": {
+    "schema_version": "1.0.0",
+    "meeting": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+    "offset": 0,
+    "extensions": {}
+  },
+  "meeting_chunk_result": {
+    "content": "c3ludGhldGljIGF1ZGlvIGJ5dGVz",
+    "extensions": {},
+    "meeting": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+    "offset": 0,
+    "schema_version": "1.0.0",
+    "sha256": "e8d189ab6b044488bea1e8dbacef40c6015559cf4bffdb9c4bba6934debfdb6b"
+  },
+  "meeting_upload_result": {
+    "extensions": {},
+    "meeting": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+    "received_bytes": 21,
+    "revision": 6,
+    "schema_version": "1.0.0"
+  },
+  "meeting_transcribe": {
+    "schema_version": "1.0.0",
+    "meeting": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+    "request": "speech",
+    "expected_revision": 3,
+    "extensions": {}
+  },
+  "meeting_speaker_confirm": {
+    "schema_version": "1.0.0",
+    "meeting": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+    "request": "person",
+    "expected_revision": 5,
+    "speaker": "v0",
+    "person_id": null,
+    "name": "Alex",
+    "extensions": {}
+  },
+  "meeting_activity_confirm": {
+    "schema_version": "1.0.0",
+    "meeting": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+    "request": "activity",
+    "expected_revision": 6,
+    "activity": "activity:1",
+    "status": "confirmed",
+    "extensions": {}
+  },
+  "meeting_result": {
+    "extensions": {},
+    "meeting": {
+      "activities": [
+        {
+          "id": "activity:1",
+          "kind": "action",
+          "segment_ids": [
+            "s0"
+          ],
+          "speaker": "v0",
+          "status": "proposed",
+          "text": "I will send the measurement report."
+        }
+      ],
+      "audio": {
+        "media_type": "audio/wav",
+        "received_bytes": 21,
+        "sha256": "e8d189ab6b044488bea1e8dbacef40c6015559cf4bffdb9c4bba6934debfdb6b",
+        "size_bytes": 21
+      },
+      "chunk_receipts": [
+        {
+          "offset": 0,
+          "sha256": "e8d189ab6b044488bea1e8dbacef40c6015559cf4bffdb9c4bba6934debfdb6b",
+          "size_bytes": 21
+        }
+      ],
+      "duration_ms": 10000,
+      "embedding_model": "synthetic-voice-v1",
+      "error": null,
+      "id": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+      "model": "synthetic-asr-v1",
+      "revision": 6,
+      "segments": [
+        {
+          "end_ms": 1000,
+          "id": "s0",
+          "speaker": "v0",
+          "start_ms": 0,
+          "text": "I will send the measurement report."
+        }
+      ],
+      "speakers": [
+        {
+          "candidates": [],
+          "id": "v0",
+          "match_state": "confirmed",
+          "name": "Alex",
+          "person_id": "person:616e674b67b61f30af2bc4e6e7c6c3fc98ec398a8e0c897f4e89a6269a323c7c"
+        }
+      ],
+      "started_at": "2026-09-08T12:00:00Z",
+      "state": "transcribed",
+      "title": "Synthetic meeting"
+    },
+    "schema_version": "1.0.0"
+  },
+  "meeting_page": {
+    "extensions": {},
+    "items": [
+      {
+        "audio": {
+          "media_type": "audio/wav",
+          "received_bytes": 21,
+          "sha256": "e8d189ab6b044488bea1e8dbacef40c6015559cf4bffdb9c4bba6934debfdb6b",
+          "size_bytes": 21
+        },
+        "duration_ms": 10000,
+        "error": null,
+        "id": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+        "revision": 6,
+        "started_at": "2026-09-08T12:00:00Z",
+        "state": "transcribed",
+        "title": "Synthetic meeting"
+      }
+    ],
+    "next": null,
+    "schema_version": "1.0.0"
+  },
+  "meeting_people": {
+    "extensions": {},
+    "items": [
+      {
+        "id": "person:616e674b67b61f30af2bc4e6e7c6c3fc98ec398a8e0c897f4e89a6269a323c7c",
+        "name": "Alex",
+        "revision": 1
+      }
+    ],
+    "next": null,
+    "schema_version": "1.0.0"
+  },
+  "meeting_person_request": {
+    "schema_version": "1.0.0",
+    "person": "person:616e674b67b61f30af2bc4e6e7c6c3fc98ec398a8e0c897f4e89a6269a323c7c",
+    "after": "",
+    "limit": 20,
+    "snapshot": null,
+    "extensions": {}
+  },
+  "meeting_person_result": {
+    "extensions": {},
+    "items": [
+      {
+        "activities": [
+          {
+            "id": "activity:1",
+            "kind": "action",
+            "segment_ids": [
+              "s0"
+            ],
+            "speaker": "v0",
+            "status": "proposed",
+            "text": "I will send the measurement report."
+          }
+        ],
+        "meeting": {
+          "audio": {
+            "media_type": "audio/wav",
+            "received_bytes": 21,
+            "sha256": "e8d189ab6b044488bea1e8dbacef40c6015559cf4bffdb9c4bba6934debfdb6b",
+            "size_bytes": 21
+          },
+          "duration_ms": 10000,
+          "error": null,
+          "id": "meeting:04bcea9c65284ea90a75dd0ceb8b795ac0b0460003c77684a30e3a3d0f340b40",
+          "revision": 6,
+          "started_at": "2026-09-08T12:00:00Z",
+          "state": "transcribed",
+          "title": "Synthetic meeting"
+        },
+        "speaker_ids": [
+          "v0"
+        ]
+      }
+    ],
+    "next": null,
+    "person": {
+      "id": "person:616e674b67b61f30af2bc4e6e7c6c3fc98ec398a8e0c897f4e89a6269a323c7c",
+      "name": "Alex",
+      "revision": 1
+    },
+    "schema_version": "1.0.0",
+    "snapshot": "e63bfdffcab121110350cd83325f41577eff49a9fe00e934c5f4dd40719c6827"
+  }
+}

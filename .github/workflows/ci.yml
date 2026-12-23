@@ -1,0 +1,189 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A superseded run tells you about code nobody is going to merge.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22.13.0"
+
+jobs:
+  repository:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # tools/validate.py shells out to node for the browser-asset test, so this job needs both
+      # runtimes even though its commands are Python.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Reject tracked files covered by repository ignore rules
+        run: |
+          git ls-files --cached --ignored --exclude-per-directory=.gitignore > "$RUNNER_TEMP/tracked-ignored"
+          if test -s "$RUNNER_TEMP/tracked-ignored"; then
+            echo "Tracked files match repository ignore rules."
+            exit 1
+          fi
+
+      - name: Dependency-free repository check
+        run: python3 tools/validate.py
+
+      - name: Pinned upstream contracts still match their digests
+        run: python3 tools/sync_upstream_contracts.py
+
+      - name: Every version declaration agrees
+        run: python3 tools/check_versions.py
+
+  workspaces:
+    name: TypeScript workspaces
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build workspaces and generated bindings
+        run: npm run build
+
+      - name: Typecheck every workspace
+        run: npm run check:types
+
+      - name: Check translation coverage and message arguments
+        run: npm run check:localization
+
+      # Runs after the build because the generated host documents are produced by the web build, and
+      # checking them first would compare against whatever happened to be committed.
+      - name: Generated host documents match index.html
+        run: node tools/local-host.mjs --check
+
+      - name: Served browser assets match their compiled sources
+        run: node tools/local-host.mjs --check-assets
+
+      - name: Verify and package both web entry points
+        run: python3 tools/package_web.py
+
+      - name: Test the gateway and extract its standalone distribution
+        run: |
+          npm run test:gateway
+          python3 tools/package_gateway.py
+          IMBRA_TEST_GATEWAY_ZIP=$(echo dist/*/Imbra-*-gateway.zip) python3 -IB tests/test_package_gateway.py -v
+
+      - name: Web tests
+        run: node --test apps/web/tests/*.test.mjs
+
+      - name: CLI tests
+        run: node --test apps/cli/tests/*.test.mjs
+
+      - name: Desktop host tests
+        run: node --test apps/desktop/tests/*.test.mjs
+
+      - name: Client contract tests
+        run: node --test apps/client-contracts/typescript/tests/*.test.mjs
+
+  unified:
+    name: Unified release and clean install
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-build.txt
+      - run: npm ci
+      - run: npm run package:app -- --mac
+      - name: Verify both app layouts and the standalone harness
+        run: |
+          python -IB tools/package_unified.py
+          python -IB harness/tools/package_rsi.py
+          (cd harness/dist/0.1.0a8 && shasum -a 256 -c SHA256SUMS)
+          (cd dist/0.2.1 && shasum -a 256 -c *.sha256)
+          for archive in dist/0.2.1/Imbra-0.2.1-{macOS-arm64,local}.zip harness/dist/0.1.0a8/Imbra-RSI-0.1.0a8.zip; do
+            name=$(basename "$archive" .zip)
+            unzip -q "$archive" -d "$RUNNER_TEMP"
+            (cd "$RUNNER_TEMP/$name" && shasum -a 256 -c SHA256SUMS)
+            test "$(find "$RUNNER_TEMP/$name" -name '*.whl' | wc -l)" -eq 1
+            cmp harness/dist/0.1.0a8/*.whl "$(find "$RUNNER_TEMP/$name" -name 'imbra_harness-*.whl')"
+          done
+          codesign --verify --strict "$RUNNER_TEMP/Imbra-0.2.1-macOS-arm64/Imbra.app"
+          git diff --exit-code
+      - name: Exercise both launchers with a private model-free profile
+        run: |
+          export HOME="$(mktemp -d "$RUNNER_TEMP/imbra-home.XXXXXXXX")"
+          python -IB "$RUNNER_TEMP/Imbra-0.2.1-macOS-arm64/install.py"
+          python -IB tools/smoke_unified.py "$RUNNER_TEMP/Imbra-0.2.1-macOS-arm64"
+          python -IB tools/smoke_unified.py "$RUNNER_TEMP/Imbra-0.2.1-local"
+
+  host:
+    name: Desktop host (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace @imbra/web
+      - run: node tools/desktop.mjs stage
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Host tests
+        run: cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
+
+      # Here rather than in the repository job because it resolves the crate graph, which needs the
+      # Rust toolchain and a warm registry.
+      - name: Third-party notices are current
+        run: python3 tools/third_party_notices.py --check
+
+  mobile:
+    name: Swift and iOS device build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path apps/client-contracts/swift
+      - run: swift test --package-path apps/ios
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Exercise the Swift client against a local TLS gateway
+        run: |
+          npm ci
+          npm run build:gateway
+          IMBRA_TEST_IOS=1 node --test gateway/tests/mobile.test.mjs
+      - name: Build the unsigned iOS application
+        run: |
+          xcodebuild -project apps/ios/App/Imbra.xcodeproj -scheme Imbra \
+            -configuration Release -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build

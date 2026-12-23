@@ -1,0 +1,11 @@
+{
+  "accelerator_seconds": 30,
+  "child_depth": 3,
+  "cost": 10,
+  "cpu_seconds": 120,
+  "memory_bytes": 1000000,
+  "network_bytes": 10000,
+  "storage_bytes": 100000,
+  "tokens": 5000,
+  "wall_seconds": -1
+}

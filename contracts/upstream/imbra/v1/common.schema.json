@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imbra.ai/protocols/v1/common.schema.json",
+  "$defs": {
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principals",
+        "readable_scopes",
+        "writable_scopes",
+        "allowed_effects",
+        "approvals"
+      ],
+      "properties": {
+        "principals": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "readable_scopes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "writable_scopes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "allowed_effects": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["pure", "read", "write", "external", "privileged"]}
+        },
+        "approvals": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_seconds",
+        "cpu_seconds",
+        "accelerator_seconds",
+        "memory_bytes",
+        "storage_bytes",
+        "network_bytes",
+        "tokens",
+        "cost",
+        "child_depth"
+      ],
+      "properties": {
+        "wall_seconds": {"type": "number", "minimum": 0},
+        "cpu_seconds": {"type": "number", "minimum": 0},
+        "accelerator_seconds": {"type": "number", "minimum": 0},
+        "memory_bytes": {"type": "integer", "minimum": 0},
+        "storage_bytes": {"type": "integer", "minimum": 0},
+        "network_bytes": {"type": "integer", "minimum": 0},
+        "tokens": {"type": "integer", "minimum": 0},
+        "cost": {"type": "number", "minimum": 0},
+        "child_depth": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

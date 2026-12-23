@@ -1,0 +1,602 @@
+{
+  "scenario": "failed-then-retried",
+  "describes": "Synthetic gateway scenario for failed-then-retried.",
+  "client": {
+    "message": "Read the synthetic survey."
+  },
+  "command": {
+    "command_type": "problem.submit",
+    "payload": {
+      "objective": "Read the synthetic survey.",
+      "acceptance": {
+        "confidence_target": 0.9,
+        "requires_evidence": false
+      },
+      "execution_environment": {
+        "protocol": "imbra.execution/1",
+        "profile": "native",
+        "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+        "approval": "manual"
+      }
+    }
+  },
+  "outcome": {
+    "refused": null,
+    "ran_on": [
+      [
+        "alpha-provider",
+        "alpha"
+      ]
+    ],
+    "execution": "done",
+    "result": "satisfied"
+  },
+  "signature": [
+    "problem.submitted:execution_environment,idempotency_key,objective,persona,problem_id",
+    "context_manifest:budget_tokens,compiled_at,conversation_run_ids,excluded,included,over_budget_by,preamble_basis,preamble_tokens_estimate,receiving_model,reserve_tokens,retrieval_scope,total_tokens,window_basis,window_tokens",
+    "context_change:entered,left,retreated,tokens_after,tokens_before,unchanged_count",
+    "model_selected:because,model,provider",
+    "step:step,type",
+    "usage:type,usage",
+    "tool_call(read_instrument):id,input,name,type",
+    "tool_result(read_instrument):id,isError,name,output,type",
+    "step:step,type",
+    "usage:type,usage",
+    "tool_call(read_instrument):id,input,name,type",
+    "tool_result(read_instrument):id,name,output,type",
+    "step:step,type",
+    "assistant_text:text,type",
+    "usage:type,usage",
+    "done:reason,type",
+    "assistant.completed:artifact_labels,text",
+    "run.finished:limitations,status,terminal"
+  ],
+  "events": [
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-0",
+      "stream_id": "daemon",
+      "sequence": 0,
+      "event_type": "problem.submitted",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 1,
+      "occurred_at": "2030-01-01T00:00:00.000Z",
+      "payload": {
+        "execution_environment": {
+          "protocol": "imbra.execution/1",
+          "profile": "native",
+          "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+          "approval": "manual",
+          "kind": "native",
+          "label": "Native sandbox"
+        },
+        "idempotency_key": "problem.submit:failed-then-retried",
+        "objective": "Read the synthetic survey.",
+        "persona": null,
+        "problem_id": "problem-failed-then-retried"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-1",
+      "stream_id": "daemon",
+      "sequence": 1,
+      "event_type": "context_manifest",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 2,
+      "occurred_at": "2030-01-01T00:00:01.000Z",
+      "payload": {
+        "budget_tokens": 8192,
+        "compiled_at": "2030-01-01T00:00:01.000Z",
+        "conversation_run_ids": [],
+        "excluded": [],
+        "included": [
+          {
+            "kind": "instruction",
+            "label": "your message",
+            "tokens": 7,
+            "transformation": "passed whole",
+            "content_hash": "0fe0e64bac09baca4b47a2c881a882caeefeaa05915ac34a2d26bde8f4ea9009"
+          }
+        ],
+        "over_budget_by": 0,
+        "preamble_basis": "default",
+        "preamble_tokens_estimate": 1024,
+        "receiving_model": "alpha",
+        "reserve_tokens": 1024,
+        "retrieval_scope": {
+          "mode": "workspace"
+        },
+        "total_tokens": 7,
+        "window_basis": "class",
+        "window_tokens": 10240
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-2",
+      "stream_id": "daemon",
+      "sequence": 2,
+      "event_type": "context_change",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 3,
+      "occurred_at": "2030-01-01T00:00:02.000Z",
+      "payload": {
+        "entered": [
+          {
+            "kind": "instruction",
+            "label": "your message",
+            "tokens": 7,
+            "transformation": "passed whole",
+            "contentHash": "0fe0e64bac09baca4b47a2c881a882caeefeaa05915ac34a2d26bde8f4ea9009"
+          }
+        ],
+        "left": [],
+        "retreated": [],
+        "tokens_after": 7,
+        "tokens_before": 0,
+        "unchanged_count": 0
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-3",
+      "stream_id": "daemon",
+      "sequence": 3,
+      "event_type": "model_selected",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 4,
+      "occurred_at": "2030-01-01T00:00:03.000Z",
+      "payload": {
+        "because": "the configured default",
+        "model": "alpha",
+        "provider": "alpha-provider"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-4",
+      "stream_id": "daemon",
+      "sequence": 4,
+      "event_type": "step",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 5,
+      "occurred_at": "2030-01-01T00:00:04.000Z",
+      "payload": {
+        "step": 1,
+        "type": "step"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-5",
+      "stream_id": "daemon",
+      "sequence": 5,
+      "event_type": "usage",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 6,
+      "occurred_at": "2030-01-01T00:00:05.000Z",
+      "payload": {
+        "type": "usage",
+        "usage": {}
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-6",
+      "stream_id": "daemon",
+      "sequence": 6,
+      "event_type": "tool_call",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 7,
+      "occurred_at": "2030-01-01T00:00:06.000Z",
+      "payload": {
+        "id": "alpha-call-1-1",
+        "input": {
+          "path": "synthetic/missing.sgy"
+        },
+        "name": "read_instrument",
+        "type": "tool_call"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-7",
+      "stream_id": "daemon",
+      "sequence": 7,
+      "event_type": "tool_result",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 8,
+      "occurred_at": "2030-01-01T00:00:07.000Z",
+      "payload": {
+        "id": "alpha-call-1-1",
+        "name": "read_instrument",
+        "output": "ENOENT: synthetic/missing.sgy",
+        "type": "tool_result",
+        "isError": true
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-8",
+      "stream_id": "daemon",
+      "sequence": 8,
+      "event_type": "step",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 9,
+      "occurred_at": "2030-01-01T00:00:08.000Z",
+      "payload": {
+        "step": 2,
+        "type": "step"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-9",
+      "stream_id": "daemon",
+      "sequence": 9,
+      "event_type": "usage",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 10,
+      "occurred_at": "2030-01-01T00:00:09.000Z",
+      "payload": {
+        "type": "usage",
+        "usage": {}
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-10",
+      "stream_id": "daemon",
+      "sequence": 10,
+      "event_type": "tool_call",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 11,
+      "occurred_at": "2030-01-01T00:00:10.000Z",
+      "payload": {
+        "id": "alpha-call-2-1",
+        "input": {
+          "path": "synthetic/survey-a.sgy"
+        },
+        "name": "read_instrument",
+        "type": "tool_call"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-11",
+      "stream_id": "daemon",
+      "sequence": 11,
+      "event_type": "tool_result",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 12,
+      "occurred_at": "2030-01-01T00:00:11.000Z",
+      "payload": {
+        "id": "alpha-call-2-1",
+        "name": "read_instrument",
+        "output": "synthetic/survey-a.sgy — SEG-Y (seismic)\n\nSynthetic header:\n  line: SYN-A\n  samples_per_trace: 512\n  sample_interval_us: 500\n  record_length_ms: 256\n  sample_bytes: 4\n\nOnly the trace layout is defined.",
+        "type": "tool_result"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-12",
+      "stream_id": "daemon",
+      "sequence": 12,
+      "event_type": "step",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 13,
+      "occurred_at": "2030-01-01T00:00:12.000Z",
+      "payload": {
+        "step": 3,
+        "type": "step"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-13",
+      "stream_id": "daemon",
+      "sequence": 13,
+      "event_type": "assistant_text",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 14,
+      "occurred_at": "2030-01-01T00:00:13.000Z",
+      "payload": {
+        "text": "The initial path failed. The second file has 512 samples per trace.",
+        "type": "assistant_text"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-14",
+      "stream_id": "daemon",
+      "sequence": 14,
+      "event_type": "usage",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 15,
+      "occurred_at": "2030-01-01T00:00:14.000Z",
+      "payload": {
+        "type": "usage",
+        "usage": {}
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-15",
+      "stream_id": "daemon",
+      "sequence": 15,
+      "event_type": "done",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 16,
+      "occurred_at": "2030-01-01T00:00:15.000Z",
+      "payload": {
+        "reason": "end",
+        "type": "done"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-16",
+      "stream_id": "daemon",
+      "sequence": 16,
+      "event_type": "assistant.completed",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 17,
+      "occurred_at": "2030-01-01T00:00:16.000Z",
+      "payload": {
+        "artifact_labels": {
+          "cf513a2d1b81b8c4d3f5272ab8e4183a73937808d00f684080f1202b66e3ef5d": "response.txt"
+        },
+        "text": "The initial path failed. The second file has 512 samples per trace."
+      },
+      "artifacts": [
+        {
+          "artifact_id": "cf513a2d1b81b8c4d3f5272ab8e4183a73937808d00f684080f1202b66e3ef5d",
+          "schema_id": "mixle-agent://result/text/1",
+          "schema_version": "1.0.0",
+          "content_sha256": "cf513a2d1b81b8c4d3f5272ab8e4183a73937808d00f684080f1202b66e3ef5d",
+          "media_type": "text/plain",
+          "revision": 1,
+          "size_bytes": 67
+        }
+      ],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-failed-then-retried-17",
+      "stream_id": "daemon",
+      "sequence": 17,
+      "event_type": "run.finished",
+      "subject_id": "run-failed-then-retried",
+      "subject_revision": 18,
+      "occurred_at": "2030-01-01T00:00:17.000Z",
+      "payload": {
+        "limitations": [],
+        "status": "satisfied",
+        "terminal": "done"
+      },
+      "artifacts": [],
+      "causation_id": "command-failed-then-retried",
+      "correlation_id": null,
+      "extensions": {}
+    }
+  ],
+  "workbench": {
+    "schema_version": "1.0.0",
+    "session": {
+      "schema_version": "1.0.0",
+      "session_id": "session-failed-then-retried",
+      "principal_id": "user:person",
+      "created_at": "2030-01-01T00:00:00.000Z",
+      "expires_at": "2030-01-01T01:00:00.000Z",
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [
+          "workspace:synthetic-failed-then-retried"
+        ],
+        "writable_scopes": [
+          "workspace:synthetic-failed-then-retried"
+        ],
+        "allowed_effects": [
+          "pure",
+          "read",
+          "write",
+          "external"
+        ],
+        "approvals": []
+      },
+      "event_cursor": "daemon:17",
+      "extensions": {
+        "imbra.app:credentials": [
+          {
+            "provider": "alpha-provider",
+            "default_model": "alpha",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          },
+          {
+            "provider": "beta-provider",
+            "default_model": "beta",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          }
+        ],
+        "imbra.app:default_binding": {
+          "provider": "alpha-provider",
+          "model": "alpha",
+          "usable": true,
+          "because": null
+        },
+        "imbra.app:execution_environments": {
+          "automatic_host_approval": true,
+          "default_profile": "native",
+          "live_approval": true,
+          "profiles": [
+            {
+              "available": true,
+              "id": "native",
+              "kind": "native",
+              "label": "Native sandbox",
+              "reason": "Synthetic test profile.",
+              "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2"
+            }
+          ],
+          "protocol": "imbra.execution/1",
+          "working_directory": true
+        }
+      }
+    },
+    "problem": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-failed-then-retried",
+      "objective": "Read the synthetic survey.",
+      "output_schema": "mixle-agent://result/text/1",
+      "acceptance": {
+        "terminal": "done"
+      },
+      "evidence": [],
+      "inputs": [],
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [],
+        "writable_scopes": [],
+        "allowed_effects": [
+          "pure"
+        ],
+        "approvals": []
+      },
+      "budget": {
+        "wall_seconds": 0,
+        "cpu_seconds": 0,
+        "accelerator_seconds": 0,
+        "memory_bytes": 0,
+        "storage_bytes": 0,
+        "network_bytes": 0,
+        "tokens": 0,
+        "cost": 0,
+        "child_depth": 2
+      },
+      "parent_problem_id": null,
+      "extensions": {}
+    },
+    "program": {
+      "schema_version": "1.0.0",
+      "program_id": "program-run-failed-then-retried",
+      "problem_id": "problem-failed-then-retried",
+      "nodes": [
+        {
+          "node_id": "respond",
+          "operation": "respond",
+          "capability": null,
+          "dependencies": [],
+          "input_refs": [],
+          "child_problem": null,
+          "terminal": true
+        }
+      ],
+      "architecture_epoch": "synthetic",
+      "revision": 1,
+      "parent_program_sha256": null
+    },
+    "execution": {
+      "run_id": "run-failed-then-retried",
+      "revision": 0,
+      "status": "done",
+      "work": []
+    },
+    "result": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-failed-then-retried",
+      "status": "satisfied",
+      "output": {
+        "artifact_id": "cf513a2d1b81b8c4d3f5272ab8e4183a73937808d00f684080f1202b66e3ef5d",
+        "schema_id": "mixle-agent://result/text/1",
+        "schema_version": "1.0.0",
+        "content_sha256": "cf513a2d1b81b8c4d3f5272ab8e4183a73937808d00f684080f1202b66e3ef5d",
+        "media_type": "text/plain",
+        "revision": 1,
+        "size_bytes": 67
+      },
+      "evidence": [],
+      "limitations": [],
+      "unresolved": [],
+      "run_id": "run-failed-then-retried"
+    },
+    "approvals": []
+  }
+}

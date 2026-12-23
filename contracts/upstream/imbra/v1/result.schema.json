@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imbra.ai/protocols/v1/result.schema.json",
+  "title": "Imbra work result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "work_id",
+    "lease_id",
+    "agent_id",
+    "status",
+    "artifacts",
+    "evidence",
+    "limitations",
+    "receipts"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "work_id": {"type": "string", "minLength": 1},
+    "lease_id": {"type": "string", "minLength": 1},
+    "agent_id": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "satisfied",
+        "partial",
+        "unsupported",
+        "insufficient",
+        "conflicted",
+        "not_identifiable",
+        "budget_exhausted",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "artifacts": {"type": "array", "items": {"type": "object"}},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "receipts": {"type": "array", "items": {"type": "object"}}
+  }
+}

@@ -1,0 +1,215 @@
+/* ============================================================ the knowledge explorer (kx-)
+ *
+ * One pane over claims, the bytes behind them, and conversations. Laid out as a list beside a detail
+ * pane rather than as a grid of cards: almost every row here is a sentence, and a sentence in a card
+ * is a sentence with its width thrown away.
+ */
+.kx { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+
+/*
+ * The banner states how concentrated the store is. It is the most useful thing on the screen and it
+ * is not a warning, so it is quiet by default and only takes a colour when one source dominates.
+ */
+.kx-banner {
+  margin: 0; padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-radius: var(--r-md);
+  background: var(--bg); color: var(--text-2); font-size: 0.85rem; line-height: 1.5;
+}
+.kx-banner[data-heavy="true"] { border-color: var(--warning-border); background: var(--warning-soft); color: var(--warning); }
+.kx-banner strong { color: var(--text); }
+
+.kx-views { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.kx-view {
+  background: transparent; border: 1px solid transparent; border-radius: var(--r-full);
+  color: var(--text-2); font-size: 0.85rem; padding: 0.3rem 0.8rem; cursor: pointer;
+}
+.kx-view:hover { background: var(--accent-soft); }
+.kx-view[data-active="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+
+.kx-search { width: 100%; }
+
+.kx-facets { display: flex; flex-direction: column; gap: 0.35rem; }
+.kx-facet-row { display: flex; gap: 0.3rem; align-items: center; flex-wrap: wrap; min-width: 0; }
+.kx-facet-label { min-width: 4.5rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.kx-chip {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-full);
+  color: var(--text-2); cursor: pointer; font-size: 0.75rem; padding: 0.15rem 0.6rem;
+}
+.kx-chip[data-active="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+/* The set a reader should look hardest at: nothing outside the model produced it. */
+.kx-chip[data-warn="true"] { border-color: var(--warning-border); color: var(--warning); }
+
+/* `min-width: 0` throughout: flex items default to min-width auto, and a long claim then pushes the
+ * detail pane off the side instead of wrapping. This pane has been bitten by that before. */
+.kx-body { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(260px, min(var(--kx-detail-width, 40%), calc(100% - 320px))); gap: 0 0.4rem; min-width: 0; }
+@media (max-width: 60rem) { .kx-body { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } .kx-body > .sash { display: none; } }
+/* Nothing chosen: the list takes the width, and neither the pane nor its sash is drawn. */
+.kx-body[data-detail="none"] { grid-template-columns: minmax(0, 1fr); }
+.kx-body[data-detail="none"] > .kx-detail, .kx-body[data-detail="none"] > .sash { display: none; }
+
+.kx-list {
+  min-width: 0; max-height: 30rem; overflow-y: auto; overflow-x: hidden;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); padding: 0.25rem;
+}
+.kx-folder {
+  display: flex; align-items: center; gap: 0.4rem; width: 100%; text-align: left;
+  background: transparent; border: 0; border-radius: var(--r-sm); color: var(--text);
+  cursor: pointer; font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.25rem; min-width: 0;
+}
+.kx-folder:hover { background: var(--bg); }
+.kx-folder[data-unsourced="true"] { color: var(--text-2); font-style: italic; }
+.kx-count { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 400; flex: none; }
+
+.kx-row { display: flex; align-items: flex-start; gap: 0.4rem; min-width: 0; border-radius: var(--r-sm); }
+.kx-row[data-focused="true"] { background: var(--accent-soft); }
+/*
+ * `width: auto` is load-bearing.
+ *
+ * This stylesheet sets `width: 100%` on inputs so form fields fill their field. `flex: none` leaves
+ * the basis at `auto`, which then reads that 100% — so the checkbox took 496px of a 512px row and
+ * the claim beside it was squeezed into seven pixels, wrapping one character per line. The list
+ * looked empty rather than broken, which is why it survived a screenshot.
+ */
+.kx-tick { margin-top: 0.45rem; flex: none; width: auto; }
+/*
+ * `flex: 1 1 0`, not `width: 100%`.
+ *
+ * A flex item defaults to `flex: 0 1 auto`, so its basis is its content and `width: 100%` is only a
+ * ceiling it is free to shrink below. The grid inside can shrink to nothing — `minmax(0, 1fr)` says
+ * so — and the button collapsed to seven pixels, which wrapped every claim one character per line
+ * and made the list look empty. A zero basis makes it take the space that is left instead.
+ */
+.kx-open {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.1rem 0.5rem;
+  flex: 1 1 0; min-width: 0;
+  text-align: left; background: transparent; border: 0; color: var(--text); cursor: pointer;
+  font-size: 0.8rem; padding: 0.25rem;
+}
+.kx-kind {
+  grid-row: span 2; align-self: start; margin-top: 0.15rem; flex: none;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 0.65rem; padding: 0.05rem 0.35rem; text-transform: uppercase; letter-spacing: 0.03em;
+}
+/* Two lines, then an ellipsis. A 400-character claim rendered whole turns the list into a wall. */
+/*
+ * `-webkit-line-clamp` only. The standard `line-clamp` shorthand is also implemented in current
+ * Chrome, and setting it alongside this one takes the element off `-webkit-box` — the computed
+ * display came back `flow-root` and the clamp silently stopped applying.
+ */
+.kx-label {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; min-width: 0; overflow-wrap: anywhere;
+}
+.kx-meta { font-size: 0.7rem; min-width: 0; overflow-wrap: anywhere; }
+
+.kx-group { display: flex; align-items: center; gap: 0.4rem; margin: 0.6rem 0.25rem 0.3rem; font-size: 0.8rem; }
+.kx-pictures { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0.25rem; }
+.kx-pictures .artifact-picture { width: 7rem; margin: 0; }
+.kx-pictures .artifact-picture img { width: 100%; height: 5rem; object-fit: cover; border-radius: var(--r-sm); }
+/* The picture a claim was read from, fitted to the detail pane rather than cropped by it. */
+.kx-viewer .artifact-picture > button { max-width: 100%; }
+.kx-viewer .artifact-picture img { display: block; max-width: 100%; height: auto; max-height: 60vh; border-radius: var(--r-sm); }
+
+/* A workbook in the Library: its cells as a grid, edited in place and saved back to the file. */
+.sheet { display: grid; gap: 0.5rem; min-width: 0; }
+.sheet-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.sheet-tab { font-size: 0.8125rem; padding: 0.2rem 0.6rem; border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface); color: var(--text-2); }
+.sheet-tab[aria-selected="true"] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+.sheet-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.sheet-status { margin: 0; flex: 1 1 16rem; }
+.sheet-scroll { overflow: auto; max-height: 60vh; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); }
+.sheet-grid { border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.sheet-grid th, .sheet-grid td { border: 1px solid var(--border); padding: 0.2rem 0.45rem; white-space: pre; max-width: 22rem; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.sheet-grid thead th { position: sticky; top: 0; z-index: 1; background: var(--surface-2); color: var(--text-2); font-weight: 500; }
+.sheet-grid tbody th { position: sticky; left: 0; background: var(--surface-2); color: var(--text-2); font-weight: 500; text-align: right; }
+.sheet-grid .sheet-corner { left: 0; z-index: 2; }
+.sheet-grid td { cursor: cell; min-width: 3rem; }
+.sheet-grid td:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sheet-grid td.is-number { text-align: right; }
+.sheet-grid td.is-formula { color: var(--text-2); font-style: italic; cursor: not-allowed; }
+.sheet-grid td.is-edited { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.sheet-input { width: 100%; min-width: 6rem; font: inherit; padding: 0; border: 0; outline: none; background: transparent; }
+.sheet-more { justify-self: start; }
+
+.kx-detail {
+  min-width: 0; max-height: 30rem; overflow-y: auto;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); padding: 0.75rem;
+}
+.kx-detail-title { margin: 0 0 0.5rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+.kx-detail-body { font-size: 0.8rem; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.kx-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.15rem 0.6rem; margin: 0.75rem 0; font-size: 0.75rem; }
+.kx-facts dt { color: var(--text-3); }
+.kx-facts dd { margin: 0; overflow-wrap: anywhere; }
+.kx-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.kx-secondary {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm);
+  color: var(--text); cursor: pointer; font-size: 0.75rem; padding: 0.25rem 0.6rem;
+}
+.kx-secondary:hover { background: var(--bg); }
+/* Pressable, but it changes nothing — it says why the thing it names cannot be done here. */
+.kx-secondary[data-explains="true"] { color: var(--text-3); border-style: dashed; }
+.kx-why { font-size: 0.72rem; line-height: 1.5; margin: 0.5rem 0 0; }
+
+.kx-selection { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; min-width: 0; }
+.kx-selected { font-size: 0.78rem; min-width: 0; overflow-wrap: anywhere; }
+
+/* The whole pane is the drop target, so the cue has to be the pane. */
+.kx[data-dropping="true"] { outline: 2px dashed var(--accent); outline-offset: 4px; border-radius: var(--r-md); }
+/* Said in the place a picture would have been, so an empty strip is never mistaken for a broken one. */
+.kx-none { font-size: 0.75rem; padding: 0.35rem 0.25rem 0.5rem; margin: 0; }
+
+/* What the store found by meaning, kept visibly apart from what the words matched on this page. */
+.kx-meaning {
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface);
+  padding: 0.25rem 0.5rem 0.5rem; max-height: 22rem; overflow-y: auto; min-width: 0;
+}
+.kx-meaning-note { font-size: 0.72rem; line-height: 1.5; margin: 0.4rem 0.25rem 0; }
+
+/* ---------------------------------------------------------------- the data viewers (dv-) */
+.dv { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; margin-top: 0.5rem; }
+.dv-kind { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 0; }
+.dv-note { font-size: 0.72rem; line-height: 1.5; margin: 0; }
+.dv-canvas { width: 100%; max-width: 100%; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); }
+.dv-media { width: 100%; border-radius: var(--r-sm); background: #000; }
+.dv-frame { width: 100%; height: 24rem; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); }
+.dv-text {
+  margin: 0; padding: 0.5rem; max-height: 18rem; overflow: auto;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 0.72rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+/* Wide tables scroll inside their own box; the pane itself must never scroll sideways. */
+.dv-scroll { overflow-x: auto; max-height: 18rem; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--r-sm); }
+.dv-table { border-collapse: collapse; font-size: 0.7rem; }
+.dv-table th, .dv-table td { border-bottom: 1px solid var(--border); padding: 0.2rem 0.45rem; text-align: left; white-space: nowrap; }
+.dv-table th { position: sticky; top: 0; background: var(--surface); font-weight: 600; }
+.dv-controls { display: flex; gap: 0.5rem; align-items: center; }
+.dv-slider { width: 100%; }
+.dv-list { margin: 0; padding-left: 1.1rem; font-size: 0.72rem; max-height: 12rem; overflow-y: auto; }
+.kx-viewer { min-width: 0; }
+.kx-link { font-size: 0.72rem; margin: 0 0 0.1rem 2.2rem; line-height: 1.45; overflow-wrap: anywhere; }
+.kx-link[data-warn="true"], .kx-meaning-note[data-warn="true"] { color: var(--warning); }
+.kx-summary { flex-basis: 100%; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); padding: 0.6rem 0.75rem; min-width: 0; }
+.kx-summary-text { font-size: 0.8rem; line-height: 1.6; margin: 0 0 0.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Whether a timeline row is dated by when it was true or by when it was recorded. On the row,
+ * because a reader scanning a timeline is reading the dates. */
+.kx-when { flex: none; font-size: 0.68rem; align-self: center; }
+.kx-links-head { margin: 0.9rem 0 0.25rem; font-size: 0.8rem; }
+/* What points at an item. Confidence is a border, not a word, so a hundred rows stay scannable —
+ * and the unsure ones are visibly unsure rather than a footnote. */
+.kx-link-row {
+  display: block; width: 100%; text-align: left; background: transparent; cursor: pointer;
+  border: 0; border-left: 3px solid var(--border); color: var(--text);
+  font-size: 0.75rem; padding: 0.2rem 0.5rem; margin: 0.1rem 0; min-width: 0; overflow-wrap: anywhere;
+}
+.kx-link-row:hover { background: var(--bg); }
+.kx-link-row[data-confidence="confirmed"] { border-left-color: var(--accent); }
+.kx-link-row[data-confidence="suggested"] { border-left-color: var(--warning); }
+.kx-link-row[data-confidence="inferred"] { border-left-color: var(--warning); border-left-style: dashed; }
+.kx-link-row[data-confidence="ambiguous"] { border-left-color: var(--text-3); border-left-style: dotted; }
+/* A link whose target this store does not hold. Named, not hidden: "the evidence for this is
+ * somewhere else" is a fact worth seeing on a claim. */
+.kx-link-row[data-missing="true"] { color: var(--text-3); font-style: italic; }
+.kx-period { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; min-width: 0; }
+.kx-period-field { display: flex; gap: 0.25rem; align-items: center; font-size: 0.75rem; }
+.kx-period-field input { width: 4.5rem; }
+.kx-period-note { font-size: 0.7rem; flex: 1 1 14rem; min-width: 0; line-height: 1.4; }

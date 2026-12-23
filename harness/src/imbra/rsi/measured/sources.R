@@ -1,0 +1,32 @@
+options(digits=16)
+series<-list()
+add<-function(src,id,x,y){
+  series[[length(series)+1]]<<-data.frame(src=src,id=as.character(id),x=as.numeric(x),y=as.numeric(y))
+}
+idx<-function(n,y)add(n,'all',seq_along(y),y)
+idx("sunspot",sunspot.month)
+idx("Nile",Nile)
+idx("Huron",LakeHuron)
+idx("Manaus",boot::manaus)
+idx("NYTemp",airquality$Temp)
+idx("NYOzone",airquality$Ozone)
+idx("Nottingham",nottem)
+add("Mercury","all",pressure$temperature,pressure$pressure)
+add("Steam","all",MASS::steam$Temp,MASS::steam$Press)
+add("Forbes","all",MASS::forbes$bp,MASS::forbes$pres)
+add("Cars","all",cars$speed,cars$dist)
+by_key<-function(n,v,id,x,y){
+ for(k in sort(unique(as.character(id)))){
+  rows<-as.character(id)==k
+  add(n,k,v[[x]][rows],v[[y]][rows])
+ }
+}
+by_key("Ethanol",lattice::ethanol,lattice::ethanol$C,"E","NOx")
+by_key("House",MASS::whiteside,MASS::whiteside$Insul,"Temp","Gas")
+by_key("Fatigue",nlme::Fatigue,nlme::Fatigue$Path,"cycles","relLength")
+by_key("Wafer",nlme::Wafer,interaction(nlme::Wafer$Wafer,nlme::Wafer$Site),"voltage","current")
+by_key("Lightspeed",morley,morley$Expt,"Run","Speed")
+idx("Newcomb",MASS::newcomb)
+g<-boot::gravity
+for(i in unique(g$series)) {u<-g$g[g$series==i];add("Gravimeter",i,seq_along(u),u)}
+write.csv(do.call(rbind,series),file="",row.names=FALSE,na="")

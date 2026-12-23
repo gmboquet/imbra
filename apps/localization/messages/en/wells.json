@@ -1,0 +1,5 @@
+{
+  "wells.topDepth": "MD, raw value",
+  "wells.topName": "Formation top (as written)",
+  "wells.topsNote": "Raw MD values; the unit and depth datum were not recorded."
+}

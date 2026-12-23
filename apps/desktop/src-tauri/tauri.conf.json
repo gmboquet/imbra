@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Imbra",
+  "version": "0.2.1",
+  "identifier": "ai.imbra.desktop",
+  "build": {
+    "frontendDist": "../dist/production",
+    "beforeBuildCommand": "node ../../tools/desktop.mjs stage"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Imbra",
+        "hiddenTitle": true,
+        "width": 1200,
+        "height": 820,
+        "url": "production.html"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' http://127.0.0.1:8732 http://127.0.0.1:8733; connect-src 'self' http://127.0.0.1:8732 http://127.0.0.1:8733; frame-src https://zero2xlab.zero2x.org.cn https://auth-cn.zero2x.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "Imbra",
+    "copyright": "Copyright \u00a9 2026 Imbra contributors. Released under the MIT License.",
+    "category": "Productivity",
+    "shortDescription": "A scientific workbench for typed problems, inspectable programs and evidence-backed results.",
+    "longDescription": "Imbra is a least-privilege desktop host for the Imbra scientific workbench. State a typed problem, watch the program that answers it, approve the steps that have consequences, and inspect every result against the evidence and the stated limits behind it.\n\nThe host runs no platform server of its own and exposes no shell, process or arbitrary-path operation to the page it loads. It talks to a workbench daemon on this machine over loopback.",
+    "license": "MIT",
+    "licenseFile": "../../../LICENSE",
+    "macOS": {
+      "minimumSystemVersion": "10.15",
+      "files": {
+        "Resources/LICENSE": "../../../LICENSE",
+        "Resources/THIRD-PARTY-NOTICES.md": "../../../THIRD-PARTY-NOTICES.md",
+        "Resources/en.lproj/InfoPlist.strings": "./gen/lproj/en.lproj/InfoPlist.strings",
+        "Resources/zh-Hans.lproj/InfoPlist.strings": "./gen/lproj/zh-Hans.lproj/InfoPlist.strings",
+        "Resources/zh-Hant.lproj/InfoPlist.strings": "./gen/lproj/zh-Hant.lproj/InfoPlist.strings"
+      }
+    }
+  }
+}

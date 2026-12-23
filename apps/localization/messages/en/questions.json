@@ -1,0 +1,21 @@
+{
+  "questions.ask": "Ask",
+  "questions.askPlaceholder": "What is this trying to establish?",
+  "questions.assess": "Record what is believed",
+  "questions.assessPlaceholder": "What is believed now, and on what",
+  "questions.challenges": "argues against it: {refs}",
+  "questions.count": "{count} questions · {open} open",
+  "questions.failed": "The questions could not be read: {why}",
+  "questions.history": "What was believed before",
+  "questions.loading": "Reading the questions this workspace is pursuing…",
+  "questions.name": "Questions",
+  "questions.noRoute": "This workspace cannot record questions: the connection it is on has no question route. That is different from none having been asked.",
+  "questions.nothingYet": "No questions recorded. A case carries one question; this is where an investigation keeps the several it is actually pursuing.",
+  "questions.onOldEvidence": "assessed on evidence the workspace has moved past",
+  "questions.stateAnswered": "answered",
+  "questions.stateOpen": "open",
+  "questions.stateWithdrawn": "withdrawn",
+  "questions.supersededCount": "{count} earlier assessments kept",
+  "questions.supports": "rests on {refs}",
+  "questions.unassessed": "Nobody has assessed this. That is not the same as the answer being unknown."
+}

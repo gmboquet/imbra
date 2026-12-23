@@ -1,0 +1,18 @@
+ {
+  "case_id": "extension-strings-and-keys-use-nfc",
+  "extension_field": "extensions",
+  "document": {
+    "schema_version": "1.0.0",
+    "record_id": "record:one",
+    "extensions": {
+      "future:café": "é"
+    }
+  },
+  "expected": {
+    "schema_version": "1.0.0",
+    "record_id": "record:one",
+    "extensions": {
+      "future:café": "é"
+    }
+  }
+}

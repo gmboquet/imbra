@@ -1,0 +1,57 @@
+/* ------------------------------------------------------------------------------------ narrow */
+
+@media (max-width: 760px) {
+  /*
+   * The controls go under the box, not beside it.
+   *
+   * Send alone fits next to the textarea at any width. Send *and* Stop do not: on a 375px window they
+   * left the typing box 148px wide, which is about four words. The box is the thing being used and the
+   * buttons are what happens afterwards, so on a narrow window they take their own row and give it
+   * back.
+   */
+  .messenger-composer { grid-template-columns: 1fr; }
+  .composer-actions { justify-content: flex-end; }
+
+  /*
+   * A column that fills the window, rather than a block that adds up to more than it.
+   *
+   * The narrow layout reserved a fixed 12rem for the header and tab strip and gave the rest to the
+   * transcript. The strip is 25px taller than that guess, so the document ran past the window and the
+   * whole page scrolled — the failure the wide layout is carefully built to avoid. A measured remainder
+   * cannot drift the way a guessed one does.
+   */
+  /* `min-width: 0` alongside `min-height: 0`, and for the same reason: a grid item will not shrink
+     below its own content. The Artifacts table's width travels all the way up this chain, and every
+     link in it needs the guard — fixing one leaves the next one doing the same thing. */
+  .app-layout { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .sidebar { border-bottom: 1px solid var(--border); border-right: 0; padding: 0.5rem; }
+  .sidebar nav { display: flex; gap: 0.25rem; overflow-x: auto; }
+  /*
+   * Sharing the row rather than each claiming it.
+   *
+   * `width: 100%` from the wide layout survived into this one, so all four tabs were 359px wide in a
+   * 375px window: only "Chat" was visible and the other three sat behind a horizontal scroll whose
+   * scrollbar was hidden. Three quarters of the app was unreachable without discovering a gesture
+   * nothing on screen suggested.
+   */
+  .sidebar button {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.5rem 0.4rem;
+    white-space: nowrap;
+    width: auto;
+  }
+  .sidebar-settings { border: 0; margin: 0.4rem 0 0; padding: 0; }
+  .panel { grid-column: 1 / -1; }
+  main { padding: 1rem; }
+  /* A column, so the transcript can be told to take what is left. `flex` on a child of a block parent
+     does nothing, and the messenger grew to its content instead: the typing box ended up 425px below
+     the fold of an 812px window, which is the one thing a chat must never do. */
+  main { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .messenger { flex: 1 1 auto; height: auto; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}

@@ -1,0 +1,9 @@
+{
+  "artifact_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "id": "u-meas",
+  "kind": "measurement",
+  "measure": "stddev",
+  "schema_version": "1.0.0",
+  "unit": "kg/s",
+  "value": 0.1
+}

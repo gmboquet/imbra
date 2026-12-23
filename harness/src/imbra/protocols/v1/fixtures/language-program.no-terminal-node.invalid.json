@@ -1,0 +1,91 @@
+{
+  "architecture_epoch": "imbra-architecture-v1",
+  "nodes": [
+    {
+      "capability": {
+        "capability_id": "capability:verified-answer",
+        "effects": [
+          "pure",
+          "read"
+        ],
+        "input_schema": "schema:question",
+        "output_schema": "schema:answer",
+        "verifier": "capability:answer-verifier@1",
+        "version": "1.2.0"
+      },
+      "child_problem": null,
+      "dependencies": [],
+      "input_refs": [
+        "artifact:answer"
+      ],
+      "node_id": "node:call",
+      "operation": "call",
+      "terminal": false
+    },
+    {
+      "capability": null,
+      "child_problem": {
+        "acceptance": {
+          "verified": true
+        },
+        "authority": {
+          "allowed_effects": [
+            "pure",
+            "read"
+          ],
+          "approvals": [],
+          "principals": [
+            "principal:operator"
+          ],
+          "readable_scopes": [
+            "scope:public"
+          ],
+          "writable_scopes": []
+        },
+        "budget": {
+          "accelerator_seconds": 0,
+          "child_depth": 0,
+          "cost": 0,
+          "cpu_seconds": 5,
+          "memory_bytes": 0,
+          "network_bytes": 0,
+          "storage_bytes": 0,
+          "tokens": 0,
+          "wall_seconds": 10
+        },
+        "evidence": [],
+        "extensions": {},
+        "inputs": [],
+        "objective": "Resolve a sub-question.",
+        "output_schema": "schema:answer",
+        "parent_problem_id": "problem:root",
+        "problem_id": "problem:child",
+        "schema_version": "1.0.0"
+      },
+      "dependencies": [
+        "node:call"
+      ],
+      "input_refs": [],
+      "node_id": "node:delegate",
+      "operation": "delegate",
+      "terminal": false
+    },
+    {
+      "capability": null,
+      "child_problem": null,
+      "dependencies": [
+        "node:call",
+        "node:delegate"
+      ],
+      "input_refs": [],
+      "node_id": "node:return",
+      "operation": "return",
+      "terminal": false
+    }
+  ],
+  "parent_program_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "problem_id": "problem:root",
+  "program_id": "program:root",
+  "revision": 2,
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,61 @@
+/* ===================================================================== the timeline (gantt-)
+ *
+ * SVG because this chart gets printed and pasted into documents. The one rule the styling carries:
+ * a guessed bar must not look like a measured one, in the fill rather than in a legend, because a
+ * legend is what nobody reads while scanning bars.
+ */
+.gantt { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.gantt-summary { margin: 0; font-size: 0.8rem; }
+.gantt-summary[data-shaky="true"] { color: var(--warning); }
+.gantt-problems:empty { display: none; }
+.gantt-problem {
+  margin: 0 0 0.3rem; padding: 0.4rem 0.6rem; font-size: 0.78rem; line-height: 1.45;
+  border: 1px solid var(--warning-border); background: var(--warning-soft); color: var(--warning);
+  border-radius: var(--r-sm);
+}
+.gantt-scroll { overflow-x: auto; overflow-y: hidden; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.gantt-chart { display: block; }
+.gantt-grid { stroke: var(--border); stroke-width: 1; }
+.gantt-axis { fill: var(--text-3); font-size: 10px; text-anchor: middle; }
+.gantt-lane { fill: var(--text-2); font-size: 11px; font-weight: 600; }
+.gantt-label { fill: var(--text-2); font-size: 11px; }
+.gantt-band { fill: var(--border-strong); opacity: 0.55; }
+
+.gantt-bar { cursor: pointer; stroke: var(--accent-text); stroke-width: 0.5; }
+.gantt-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gantt-measured { fill: var(--accent); }
+.gantt-estimated { fill: var(--accent-soft); stroke: var(--accent); }
+/* Hatched, so a pile of guesses cannot pass for a plan. */
+.gantt-hatch-bg { fill: var(--warning-soft); }
+.gantt-hatch-line { fill: var(--warning); opacity: 0.5; }
+.gantt-guessed { stroke: var(--warning); stroke-dasharray: 3 2; }
+.gantt-critical { stroke: var(--error); stroke-width: 1.5; }
+/* Dependency arrows, elbowed: a diagonal across four lanes cannot be followed back to its source,
+ * and following it back is the whole reason it is drawn. */
+.gantt-dep { fill: none; stroke: var(--border-strong); stroke-width: 1.2; }
+.gantt-dep-critical { stroke: var(--error); stroke-width: 1.6; }
+.gantt-arrowhead { fill: var(--border-strong); }
+.kx-curve { margin: 0; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); min-width: 0; }
+.kx-curve-canvas { display: block; width: 100%; }
+.kx-curve-ends { display: flex; justify-content: space-between; font-size: 0.68rem; font-variant-numeric: tabular-nums; }
+
+/* The voice signature, on a person. An unverified print is the ordinary state and says so. */
+.kx-voice-state {
+  font-size: 0.75rem; line-height: 1.5; margin: 0.3rem 0 0.5rem;
+  padding: 0.4rem 0.6rem; border-radius: var(--r-sm);
+  border: 1px solid var(--warning-border); background: var(--warning-soft); color: var(--warning);
+}
+.kx-voice-state[data-verified="true"] { border-color: var(--border); background: var(--success-soft); color: var(--success-text); }
+.kx-voice-sample { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.5rem; min-width: 0; }
+.kx-voice-sample audio { width: 100%; max-width: 20rem; height: 32px; }
+.kx-voice-sample small { overflow-wrap: anywhere; font-size: 0.68rem; }
+/* A recording's voices: who each is, a stretch to listen to, and whose to say it is. */
+.kx-heard-voice { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.4rem 0; border-top: 1px solid var(--border); min-width: 0; }
+.kx-heard-voice:first-of-type { border-top: 0; }
+.kx-heard-who { margin: 0; overflow-wrap: anywhere; }
+.kx-heard-voice audio { width: 100%; max-width: 20rem; height: 32px; }
+.kx-heard-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.kx-heard-controls select { width: auto; flex: 1 1 10rem; min-width: 0; max-width: 100%; }
+.kx-heard-controls input { width: auto; flex: 1 1 8rem; min-width: 0; }
+/* Rejecting deletes the enrolment. It should not look like the other button. */
+.kx-secondary[data-destructive="true"] { border-color: var(--error); color: var(--error); }

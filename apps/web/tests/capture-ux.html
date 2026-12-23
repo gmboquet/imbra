@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imbra capture UX verification</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../experience.css"><script type="importmap">
+{"imports":{"@imbra/client-contracts":"../dist/vendor/client-contracts/index.js"}}
+</script></head>
+<body style="padding:2rem;max-width:70rem;margin:auto">
+<h1>Capture and context verification</h1><p>Synthetic audio and source receipts. This page never opens a microphone or calls a model.</p>
+<button id="record" disabled>Record meeting</button><button id="storage" disabled>Verify recording recovery</button><p id="startup" role="status">Starting the synthetic capture fixture…</p><p id="check" role="status"></p>
+<div id="context" style="max-width:42rem;margin-top:2rem"></div><section id="recorder"></section>
+<script data-capture-startup>
+(() => {
+  const status = document.querySelector('#startup');
+  const controls = [document.querySelector('#record'), document.querySelector('#storage')];
+  // This standalone fixture has no app-level intent delegation. Acknowledge the generated
+  // context question locally so the control is exercised without retrieval or a model call.
+  document.querySelector('#context').addEventListener('click', event => {
+    const question = event.target?.closest?.('[data-context-question]')?.dataset?.contextQuestion;
+    if (typeof question !== 'string' || question.trim() === '') return;
+    document.querySelector('#check').textContent = `Synthetic evidence request acknowledged. No retrieval or model was called. Request: ${question}`;
+  });
+  const fail = error => {
+    for (const control of controls) control.disabled = true;
+    status.setAttribute('role', 'alert');
+    status.textContent = `Capture fixture could not start: ${error?.message || String(error)}. Check that the web assets were built and are served over HTTP, then reload this page.`;
+  };
+  window.captureFixtureStartup = {
+    fail,
+    ready() {
+      for (const control of controls) control.disabled = false;
+      status.setAttribute('role', 'status');
+      status.textContent = 'Ready: synthetic audio only. No microphone or model is used.';
+    }
+  };
+  window.addEventListener('error', event => fail(event.error || event.message || 'A fixture module failed to load.'));
+  window.addEventListener('unhandledrejection', event => fail(event.reason));
+})();
+</script>
+<script type="module">
+try {
+const [{ mountMeetingCapture }, { meetingStore, browserCapture }, { renderContextReceipt }] = await Promise.all([
+  import('../dist/src/meeting-view.js'),
+  import('../dist/src/meeting-capture.js'),
+  import('../dist/src/context-view.js'),
+]);
+const store = meetingStore('synthetic-ui-verification');
+mountMeetingCapture(document.querySelector('#recorder'), document.querySelector('#record'), {
+  workspace: 'synthetic-ui-verification', store,
+  captureHost: { now: ()=>Date.now(), stream: async()=>{
+    const context=new AudioContext(), oscillator=context.createOscillator(), destination=context.createMediaStreamDestination();
+    oscillator.frequency.value=220; oscillator.connect(destination); oscillator.start(); await context.resume();
+    for(const track of destination.stream.getTracks()) { const stop=track.stop.bind(track); track.stop=()=>{stop(); oscillator.stop(); void context.close();}; }
+    return destination.stream;
+  }, recorder:browserCapture.recorder },
+  transcriber: ()=>({available:true,detail:'Synthetic test transcriber; no network or microphone access.'}),
+  transcribe:async file=>`Synthetic transcript returned for ${file.name}.\nDecision: review the draft on Friday.\nSpeaker identity has not been established.`,
+  addFiles(){ document.querySelector('#check').textContent='Add recording action reached.'; }, settings(){ document.querySelector('#check').textContent='Audio settings action reached.'; }
+});
+document.querySelector('#context').append(renderContextReceipt({type:'snapshot',payload:{receiving_model:'Fixture model',included:[
+  {kind:'text',label:'Meeting notes',transformation:'passed whole'},{kind:'table',label:'Quarterly results',transformation:'selected rows'}],
+  excluded:[{kind:'image',label:'Source slide',because:'Image not supported by the receiving model'}],total_tokens:1400,budget_tokens:8000}}));
+document.querySelector('#storage').addEventListener('click',async()=>{
+  const status=document.querySelector('#check');
+  try {
+    const scope=`verification-${crypto.randomUUID()}`, first=meetingStore(scope), second=meetingStore(`${scope}-other`);
+    const draft={id:'a',title:'Meeting A',startedAt:new Date().toISOString(),mimeType:'audio/webm',durationMs:1000,state:'saved',chunks:[new Blob(['saved audio'])],notes:[{atMs:500,text:'A decision'}]};
+    await first.save(draft); await first.save({...draft,id:'b',title:'Meeting B'});
+    const recovered=await first.load('a'), latest=await first.load(), list=await first.list();
+    if(await recovered.chunks[0].text()!=='saved audio'||recovered.notes[0].text!=='A decision'||latest.id!=='b'||list.length!==2||(await second.load())!==null) throw new Error('Recovery or isolation failed');
+    status.textContent='PASS: original audio and notes recover; earlier meetings survive new recordings; workspace isolation holds.';
+  } catch(error){status.textContent=`FAIL: ${error.message}`;}
+});
+window.captureFixtureStartup.ready();
+} catch (error) { window.captureFixtureStartup.fail(error); }
+</script></body></html>

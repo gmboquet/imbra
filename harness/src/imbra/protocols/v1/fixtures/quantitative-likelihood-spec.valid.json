@@ -1,0 +1,12 @@
+{
+  "discrepancy_ref": "knowledge://claim/sensor-discrepancy",
+  "family": "normal",
+  "id": "sensor-rate-likelihood",
+  "observation_ids": [
+    "sensor-rate-obs"
+  ],
+  "parameters": {
+    "sigma": 0.2
+  },
+  "schema_version": "1.0.0"
+}

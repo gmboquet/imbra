@@ -1,0 +1,12 @@
+{
+  "evidence": [],
+  "limitations": [
+    "insufficient-evidence"
+  ],
+  "output": null,
+  "problem_id": "problem:root",
+  "run_id": null,
+  "schema_version": "1.0.0",
+  "status": "partial",
+  "unresolved": []
+}

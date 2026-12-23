@@ -1,0 +1,25 @@
+/*
+ * Settings › Web search: the engines in the order they are tried, a small form to add one, and each
+ * model's choice. Engine cards borrow the connection cards' look (workspace-layout.css), and a model's
+ * row the readers' (admin.css), so the section reads as part of Settings rather than beside it.
+ */
+.websearch-settings { max-width: 720px; }
+.websearch-settings .websearch-heading { margin: 16px 0 8px; font-size: 0.875rem; }
+.websearch-status:empty { display: none; }
+.websearch-status.error { color: var(--warning, #a56a12); }
+.websearch-engines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.websearch-engine .websearch-sends { overflow-wrap: anywhere; }
+.websearch-engine .websearch-move { min-width: 2rem; }
+.websearch-add { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 10px 0 4px; }
+.websearch-add .websearch-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; }
+.websearch-add .websearch-field[hidden] { display: none; }
+.websearch-add input, .websearch-add select { min-width: 12rem; max-width: 100%; }
+/* One column for the model's name and one for its choice, so every choice lines up under the first. */
+.websearch-models { display: grid; grid-template-columns: minmax(10rem, 18rem) minmax(0, 16rem); gap: 6px 12px; align-items: center; }
+.websearch-models .websearch-model { display: contents; }
+.websearch-models .reader-kind { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.websearch-models .websearch-model[data-model-key=""] .reader-kind { font-weight: 650; }
+.websearch-models .reader-choice { width: 100%; }
+.websearch-picks { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 4px; }
+.websearch-pick-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; }
+@media (max-width: 650px) { .websearch-models { grid-template-columns: minmax(0, 1fr); } .websearch-picks { grid-column: 1; } .websearch-add input, .websearch-add select { min-width: 0; width: 100%; } .websearch-add .websearch-field { flex-basis: 100%; } }

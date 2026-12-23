@@ -1,0 +1,81 @@
+/* ------------------------------------------------------------------ the Library: reading in the background */
+
+/* One column that may shrink: a report line held to one line sized the column to its whole length. */
+.index-jobs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.index-jobs:empty { display: none; }
+.index-job { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.index-job-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.index-job-line strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.index-job-line .muted { font-size: 12px; }
+.index-job-state { margin-left: auto; font-size: 12px; color: var(--text-2); white-space: nowrap; }
+/* Its Stop button is sized by the small button scale in controls.css. */
+.index-job progress { display: block; width: 100%; height: 6px; margin-top: 6px; accent-color: var(--accent); }
+.index-job-detail { margin: 4px 0 0; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.index-job-failed .index-job-state { color: var(--error); }
+.index-job-done, .index-job-stopped { opacity: .75; }
+.index-job-unread { margin: 4px 0 0; padding-left: 18px; font-size: 12px; color: var(--text-2); }
+
+/* ------------------------------------------------------------------ the Library: folders kept up to date */
+
+/* The files the store holds, one line each: name, where it came from and how much of it, then Open. */
+#library-stored-files { margin: 8px 0 12px; }
+.stored-files-summary { margin: 0 0 6px; }
+.stored-files-filter { width: min(100%, 320px); margin: 0 0 6px; }
+.stored-files { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.stored-files:empty { display: none; }
+.stored-files li { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 10px; min-height: 36px; }
+.stored-files li + li { border-top: 1px solid var(--border); }
+.stored-file-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1 auto; }
+.stored-file-meta { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
+.stored-files-more { margin-top: 6px; }
+/*
+ * A file is chosen by the box at the start of its row; what can be done to the chosen ones sits above the list.
+ *
+ * `width: auto` because base.css gives every input `width: 100%`: found on 2026-09-29, the box took 705px
+ * of a 725px row and pushed every file name past the right edge of the list, clipped at 1024px wide.
+ * The explorer's tick (`.kx-tick`) was bitten the same way before.
+ */
+.stored-files li .stored-file-choose { flex: none; margin: 0; width: auto; }
+.stored-files li[data-chosen] { background: var(--accent-soft, var(--surface-2)); }
+.stored-files-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2, var(--surface)); }
+.stored-files-actions[hidden] { display: none; }
+.stored-files-chosen { font-weight: 600; }
+.stored-files-actions label { margin: 0; }
+.stored-files-model { max-width: min(100%, 22rem); }
+/* On a phone the name is what a row is recognised by: the details go under it. */
+@media (max-width: 600px) {
+  .stored-files li { flex-wrap: wrap; row-gap: 0; padding-block: 6px; }
+  .stored-file-name { flex: 1 1 0; }
+  .stored-file-meta { order: 3; flex-basis: 100%; }
+}
+
+/*
+ * One column that may shrink, as `.index-jobs` has. Found on 2026-09-29: a folder's path, held to one line,
+ * sized the column to its whole length, so every card ran 265px past the page and the line saying where
+ * the folder stands was drawn off-screen.
+ */
+.added-folders { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.added-folders:empty { display: none; }
+.added-folder { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.added-folder-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.added-folder-line strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.added-folder-state { margin-left: auto; font-size: 12px; white-space: nowrap; }
+.added-folder-missing .added-folder-state { color: var(--warning); }
+.added-folder-path { margin: 2px 0 0; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.added-folder-unread { margin: 4px 0 0; font-size: 12px; color: var(--warning); }
+.added-folder-unread summary { cursor: pointer; }
+.added-folder-unread ul { margin: 4px 0 0; padding-left: 18px; color: var(--text-2); }
+/* Nothing is pending for these, so they are not a warning: somebody may want to fix or remove the file. */
+.added-folder-unreadable { color: var(--text-2); }
+.added-folder-actions { margin-top: 6px; }
+.added-folder-actions button { min-height: 24px; padding: 2px 10px; font-size: 12px; }
+/* Apart, so Read now and Remove read as two controls rather than one. */
+.added-folder-actions button + button { margin-left: 6px; }
+.added-folder-confirm p { margin: 0 0 6px; }
+.added-folder-confirm button + button { margin-left: 6px; }
+/* Said only when there is something to say: empty, the status line and the results list left a blank
+   band under the drop zone. */
+#folder-report:empty, #folder-file-results:empty { display: none; }
+/* The name opens the file's facts; drawn as the name it is, not as a button. */
+button.stored-file-name { background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; min-height: 0; }
+button.stored-file-name:hover { color: var(--accent-text, var(--accent)); text-decoration: underline; }

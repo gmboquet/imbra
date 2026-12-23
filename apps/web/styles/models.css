@@ -1,0 +1,58 @@
+/*
+ * Adding a model and removing one, in Resources › Models (model-sources-view.ts): the downloads under
+ * the heading, the Add dialog, a row's Remove, and the models folder in Settings. Laid out like the
+ * directory rows beside them -- one line each, the action at the end.
+ */
+.model-downloads:empty, .model-jobs[hidden] { display: none; }
+.model-jobs { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.model-job { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: 13px; }
+.model-job-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.model-job-line strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.model-job-state { margin-left: auto; font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.model-job-failed .model-job-state { color: var(--error); white-space: normal; }
+.model-job-line button { flex: none; font-size: 12px; padding: 4px 9px; }
+.model-job progress { display: block; width: 100%; height: 6px; margin-top: 6px; accent-color: var(--accent); }
+
+.model-add { margin: 10px 0 12px; padding: 10px 12px; border: 1px solid var(--border-strong, var(--border)); border-radius: 10px; background: var(--surface, var(--bg)); }
+.model-add-head { display: flex; align-items: center; gap: 8px; }
+.model-add-head label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.model-add-head select { min-height: 32px; font-size: 13px; }
+.model-add-head .icon-button { margin-left: auto; }
+.model-add-find { display: flex; gap: 8px; margin: 10px 0 6px; }
+.model-add-find input { flex: 1; min-width: 0; min-height: 32px; padding: 5px 9px; font-size: 13px; }
+.model-add-link { font-size: 12px; }
+.model-add-status:empty { display: none; }
+.model-add-status { margin: 6px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+.model-add-results { list-style: none; margin: 6px 0 0; padding: 0; }
+.model-add-repo { border-bottom: 1px solid var(--border); font-size: 13px; }
+.model-add-repo-line { display: flex; align-items: center; gap: 10px; min-height: 34px; }
+.model-add-repo-line .muted { flex: none; font-size: 12px; }
+.model-add-repo .model-add-repo-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.model-add-repo .model-add-repo-name:hover { text-decoration: underline; }
+.model-add-quants { padding: 0 0 8px 12px; }
+.model-add-quants p { margin: 4px 0; font-size: 12px; }
+.model-add-quant { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 13px; }
+.model-add-quant .muted { font-size: 12px; }
+.model-add-quant-name { font-weight: 600; min-width: 7.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.model-add-quant button { margin-left: auto; flex: none; font-size: 12px; padding: 4px 10px; }
+.model-add-more > summary { cursor: pointer; padding: 4px 0; color: var(--text-2); font-size: 12px; }
+
+.model-remove { margin: 6px 0 10px; padding: 10px 12px; border: 1px solid var(--border-strong, var(--border)); border-radius: 10px; background: var(--surface, var(--bg)); font-size: 13px; }
+.model-remove-choice { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 8px; font-weight: 400; }
+.model-remove-choice strong { font-weight: 600; }
+.model-remove-choice input[type=radio] { flex: 0 0 auto; width: auto; min-width: 0; min-height: 0; margin: 3px 0 0; padding: 0; }
+.model-remove-choice span { display: block; }
+.model-remove-choice .muted { font-size: 12px; overflow-wrap: anywhere; }
+.model-remove .connection-actions { margin: 4px 0 0; }
+
+.model-files-setting { margin-top: 14px; }
+.model-files-setting h3 { margin: 0 0 4px; }
+.model-folder { display: flex; flex-wrap: wrap; gap: 8px; }
+.model-folder input { flex: 1 1 18em; min-width: 0; }
+.model-folder [hidden] { display: none; }
+
+@media (max-width: 650px) {
+  .model-job-line, .model-add-quant, .model-add-repo-line { flex-wrap: wrap; }
+  .model-job-state { margin-left: 0; white-space: normal; flex-basis: 100%; }
+  .model-add-repo .model-add-repo-name { flex-basis: 100%; }
+}

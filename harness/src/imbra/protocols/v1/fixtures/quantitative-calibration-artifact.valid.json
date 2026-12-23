@@ -1,0 +1,12 @@
+{
+  "id": "calibration-01",
+  "method": "coverage-check",
+  "metrics": {
+    "coverage_90": 0.91
+  },
+  "schema_version": "1.0.0",
+  "slice": {
+    "region": "north"
+  },
+  "target_identity": "ebaf43209fd953c7677d9456e25fa32147475e68ced5597b4ac9c10447eb5eae"
+}

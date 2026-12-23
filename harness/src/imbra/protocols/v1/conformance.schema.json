@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imbra.ai/protocols/v1/conformance.schema.json",
+  "title": "Imbra protocol conformance kit and result report",
+  "$defs": {
+    "route": {
+      "type": "object",
+      "required": ["schema_file"],
+      "properties": {
+        "prefix": {"type": "string", "minLength": 1},
+        "fixture": {"type": "string", "minLength": 1},
+        "schema_file": {"type": "string", "minLength": 1},
+        "schema_pointer": {"type": "string", "minLength": 1},
+        "schema_pointer_by_suffix": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "minLength": 1}
+        },
+        "contract": {"type": ["string", "null"]},
+        "behavior": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "$schema",
+        "schema_version",
+        "protocol_version",
+        "report_schema",
+        "artifact_set",
+        "raw_expectations",
+        "raw_families",
+        "raw_files",
+        "case_families",
+        "reference_files"
+      ],
+      "properties": {
+        "$schema": {"const": "conformance.schema.json#/$defs/manifest"},
+        "schema_version": {"const": "1.0.0"},
+        "protocol_version": {"const": "v1"},
+        "report_schema": {"const": "conformance.schema.json#/$defs/report"},
+        "artifact_set": {
+          "type": "object",
+          "required": ["algorithm", "patterns", "sha256"],
+          "properties": {
+            "algorithm": {"const": "sha256-path-nul-content-sha256-lf-v1"},
+            "patterns": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {"type": "string", "minLength": 1}
+            },
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "additionalProperties": false
+        },
+        "raw_expectations": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["schema", "contract"],
+            "properties": {
+              "schema": {"$ref": "#/$defs/outcome"},
+              "contract": {"$ref": "#/$defs/outcome"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "raw_families": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/route"}
+        },
+        "raw_files": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/route"}
+        },
+        "case_families": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/route"}
+        },
+        "reference_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/route"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["accept", "reject", "not_run"]
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["language", "implementation_id", "implementation_version"],
+      "properties": {
+        "language": {"type": "string", "minLength": 1},
+        "implementation_id": {"type": "string", "minLength": 1},
+        "implementation_version": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "case_result": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "fixture",
+        "fixture_sha256",
+        "expected_schema",
+        "actual_schema",
+        "expected_contract",
+        "actual_contract",
+        "expected_behavior",
+        "actual_behavior",
+        "passed",
+        "diagnostics"
+      ],
+      "properties": {
+        "case_id": {"type": "string", "minLength": 1},
+        "fixture": {"type": "string", "minLength": 1},
+        "fixture_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "expected_schema": {"$ref": "#/$defs/outcome"},
+        "actual_schema": {"$ref": "#/$defs/outcome"},
+        "expected_contract": {"$ref": "#/$defs/outcome"},
+        "actual_contract": {"$ref": "#/$defs/outcome"},
+        "expected_behavior": {"$ref": "#/$defs/outcome"},
+        "actual_behavior": {"$ref": "#/$defs/outcome"},
+        "passed": {"type": "boolean"},
+        "diagnostics": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "protocol_version",
+        "kit_sha256",
+        "manifest_sha256",
+        "implementation",
+        "passed",
+        "case_count",
+        "passed_count",
+        "failed_count",
+        "cases"
+      ],
+      "properties": {
+        "schema_version": {"const": "1.0.0"},
+        "protocol_version": {"const": "v1"},
+        "kit_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "implementation": {"$ref": "#/$defs/implementation"},
+        "passed": {"type": "boolean"},
+        "case_count": {"type": "integer", "minimum": 1},
+        "passed_count": {"type": "integer", "minimum": 0},
+        "failed_count": {"type": "integer", "minimum": 0},
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/case_result"}
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

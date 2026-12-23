@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imbra.ai/protocols/v1/authority.schema.json",
+  "title": "Imbra capability authorization contracts",
+  "description": "Wire shapes for imbra.language.authority: the disclosure a caller makes before invoking a capability, and the deterministic receipt authorize_capability() returns when every check passes. AuthorizationReceipt itself performs no independent post-init validation in the reference implementation -- it is only ever constructed after authorize_capability() has already checked disclosure against parent authority and budget -- so this schema describes the wire contract every receipt that function produces satisfies, not a standalone constructor guard. Cross-field invariants that JSON Schema cannot express (an EffectApproval's approval_id embeds and must match its own effect; ExecutionDisclosure.approvals must contain at most one approval per effect and no reused approval_id) remain enforced only by imbra.language.authority and are demonstrated by protocols/v1/fixtures/authority-*.contract-invalid.json fixtures rather than by this schema.",
+  "$defs": {
+    "effect_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effect", "approval_id"],
+      "properties": {
+        "effect": {"enum": ["pure", "read", "write", "external", "privileged"]},
+        "approval_id": {
+          "type": "string",
+          "pattern": "^approval:(pure|read|write|external|privileged):.+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"effect": {"const": "pure"}}},
+          "then": {"properties": {"approval_id": {"pattern": "^approval:pure:.+$"}}}
+        },
+        {
+          "if": {"properties": {"effect": {"const": "read"}}},
+          "then": {"properties": {"approval_id": {"pattern": "^approval:read:.+$"}}}
+        },
+        {
+          "if": {"properties": {"effect": {"const": "write"}}},
+          "then": {"properties": {"approval_id": {"pattern": "^approval:write:.+$"}}}
+        },
+        {
+          "if": {"properties": {"effect": {"const": "external"}}},
+          "then": {"properties": {"approval_id": {"pattern": "^approval:external:.+$"}}}
+        },
+        {
+          "if": {"properties": {"effect": {"const": "privileged"}}},
+          "then": {"properties": {"approval_id": {"pattern": "^approval:privileged:.+$"}}}
+        }
+      ]
+    },
+    "execution_disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authority", "budget", "effects", "approvals"],
+      "properties": {
+        "authority": {"$ref": "common.schema.json#/$defs/authority"},
+        "budget": {"$ref": "common.schema.json#/$defs/budget"},
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"enum": ["pure", "read", "write", "external", "privileged"]}
+        },
+        "approvals": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/effect_approval"}
+        }
+      }
+    },
+    "authorization_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability_id",
+        "capability_version",
+        "authority",
+        "budget",
+        "effects",
+        "approvals"
+      ],
+      "properties": {
+        "capability_id": {"type": "string", "minLength": 1},
+        "capability_version": {"type": "string", "minLength": 1},
+        "authority": {"$ref": "common.schema.json#/$defs/authority"},
+        "budget": {"$ref": "common.schema.json#/$defs/budget"},
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"enum": ["pure", "read", "write", "external", "privileged"]}
+        },
+        "approvals": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/effect_approval"}
+        }
+      }
+    }
+  }
+}

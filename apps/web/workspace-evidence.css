@@ -1,0 +1,45 @@
+.workspace-graph { margin: 1rem 0; }
+.workspace-graph-toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1rem 0; }
+.workspace-graph-toolbar input[type=search] { flex: 1 1 16rem; }
+.workspace-graph-toolbar select { width: auto; }
+.workspace-graph-layout { display: grid; grid-template-columns: minmax(180px, 28%) minmax(0, 1fr); gap: 1rem; }
+.workspace-graph-list { max-height: 38rem; overflow: auto; display: flex; flex-direction: column; gap: .45rem; }
+.workspace-graph-node { width: 100%; display: grid; text-align: left; gap: .25rem; padding: .7rem; white-space: normal; overflow-wrap: anywhere; border: 1px solid var(--line, #ccc); border-radius: .65rem; background: var(--surface, #fff); color: inherit; }
+.workspace-graph-node[aria-pressed=true] { border-color: var(--accent, #526f79); box-shadow: inset 3px 0 var(--accent, #526f79); }
+.workspace-graph-node[data-gap=true] .graph-kind { color: #99612c; }
+.graph-kind { font-size: .76rem; text-transform: capitalize; opacity: .85; }
+.workspace-graph-detail { min-width: 0; padding: 1rem; border: 1px solid var(--line, #ddd); border-radius: .8rem; overflow-wrap: anywhere; }
+.workspace-graph-detail h4 { margin-top: 0; }
+.workspace-graph-detail dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .7rem; font-size: .85rem; }
+.workspace-graph-detail dd { margin: 0; }
+.graph-neighborhood { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 1fr) minmax(0, 1fr); gap: .7rem; align-items: start; margin: 1rem 0; }
+.graph-neighbors h5 { margin: .4rem 0; }
+.graph-neighbors { max-height: 27rem; overflow: auto; }
+.graph-link { padding: .65rem; border: 1px solid var(--line, #ddd); border-radius: .6rem; margin-bottom: .5rem; display: grid; gap: .35rem; }
+.graph-link small { color: var(--muted, #626976); }
+.graph-related { border: 0; padding: 0; text-align: left; color: inherit; background: transparent; text-decoration: underline; white-space: normal; overflow-wrap: anywhere; }
+.graph-focus { display: grid; align-self: center; gap: .4rem; padding: 1rem .65rem; text-align: center; background: var(--surface-alt, #eef2f0); border-radius: .65rem; }
+.graph-focus span { font-size: .75rem; text-transform: capitalize; }
+.meeting-workspace { border-top: 1px solid var(--line, #ddd); margin-top: 1rem; padding-top: .5rem; }
+.meeting-workspace-detail details { margin: .75rem 0; }
+.meeting-workspace-detail { overflow-wrap: anywhere; }
+.meeting-workspace-detail audio { display: block; width: 100%; margin: .7rem 0; }
+.meeting-workspace-detail audio[hidden], .meeting-import[hidden] { display: none; }
+.meeting-import { display: grid; gap: .5rem; margin: .75rem 0; }
+.meeting-speaker, .meeting-activity { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; border: 1px solid var(--line, #ddd); border-radius: .6rem; padding: .7rem; margin-top: .5rem; }
+.meeting-speaker strong, .meeting-activity strong { flex-basis: 100%; }
+.meeting-speaker input, .meeting-speaker select { min-width: 0; flex: 1 1 10rem; }
+.meeting-segment { padding: .65rem 0; border-bottom: 1px solid var(--line, #ddd); }
+.meeting-segment button { margin-right: .6rem; }
+.meeting-segment p { margin: .4rem 0 0; white-space: pre-wrap; }
+.meeting-segment:focus { outline: 2px solid var(--accent, #526f79); outline-offset: 3px; }
+.meeting-workspace-detail a { display: inline-block; margin: .4rem; }
+.meeting-history-row { text-align: left; white-space: normal; }
+.meeting-person-profile { border: 1px solid var(--line, #ddd); border-radius: .6rem; padding: .75rem; margin: .75rem 0; }
+@media (max-width: 760px) {
+  .workspace-graph-layout { grid-template-columns: minmax(0, 1fr); }
+  .workspace-graph-list { max-height: 15rem; }
+  .graph-neighborhood { grid-template-columns: minmax(0, 1fr); }
+  .graph-focus { grid-row: 1; }
+  .workspace-graph-toolbar > * { max-width: 100%; }
+}

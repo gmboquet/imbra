@@ -1,0 +1,46 @@
+:root { color-scheme: light; }
+body { margin: 0; }
+#imbra-app[data-harness] { padding: 0; margin: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+#imbra-app[data-harness] > .app-layout {
+  display: grid; grid-template-columns: 98px minmax(0,1fr); grid-template-rows: minmax(0,1fr);
+  height: 100%; width: 100%; max-width: none; margin: 0; gap: 0; padding: 0;
+}
+#imbra-app[data-harness] .sidebar {
+  position: static; display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+  padding: 16px 8px; border-right: 1px solid #dfe5df; background: #fffefa; overflow: auto; color: #15231e;
+}
+#imbra-app[data-harness] .sidebar nav { display: flex; flex-direction: column; gap: 6px; }
+#imbra-app[data-harness] .sidebar button {
+  display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; width: 100%;
+  font: 550 12px/1.25 system-ui; min-height: 60px; height:auto; padding: 8px 3px; border-radius: 10px;
+  color:#42564d; background:transparent; border:1px solid transparent; box-shadow:none; white-space:normal;
+}
+#imbra-app[data-harness] .sidebar button .nav-label { display:block; position:static; width:auto; height:auto; clip-path:none; }
+#imbra-app[data-harness] .sidebar button:hover { background: #f4f6f2; }
+#imbra-app[data-harness] .sidebar button[aria-selected=true] { background: #e4f2ea; color: #085d45; }
+#imbra-app[data-harness] .sidebar .task-ribbon { display:flex; flex-direction:column; margin:0; padding:0; gap:6px; }
+#imbra-app[data-harness] .sidebar .task-ribbon .muted { white-space:normal; overflow-wrap:anywhere; text-align:center; font-size:11px; }
+#imbra-app[data-harness] .sidebar #local-tasks { border-color:#dfe5df; min-height:38px; }
+#imbra-app[data-harness] #main-content { display:block; min-width:0; min-height:0; height:100%; margin:0; padding:0; overflow:hidden; position:relative; }
+#imbra-app[data-harness] #main-content > [hidden] { display: none !important; }
+#imbra-app[data-harness] #panel-messenger { display:block; height:100%; width:100%; margin:0; padding:0; }
+#verified-chat { display:block; border:0; height:100%; width:100%; }
+#imbra-app[data-harness] #panel-research { display:flex; flex-direction:column; padding:clamp(12px,2vw,28px); gap:12px; height:100%; overflow:auto; min-width:0; }
+#imbra-app[data-harness] #panel-research #research-workspace { flex:1; min-height:0; display:flex; flex-direction:column; overflow:auto; }
+#imbra-app[data-harness] #panel-research .research-record-toolbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+#imbra-app[data-harness] #panel-admin { display:block; padding:clamp(16px,4vw,60px); height:100%; overflow:auto; }
+#imbra-app[data-harness] :is(#panel-research,#panel-admin) > h2 { display:block; font-size:22px; margin:0; }
+#imbra-app[data-harness] .local-settings { display:grid; gap:20px; max-width:640px; padding:24px; margin-top:22px; }
+#imbra-app[data-harness] .local-settings > * { margin:0; }
+#imbra-app[data-harness] .local-settings label { display:grid; gap:8px; }
+#local-model { min-height:38px; max-width:100%; }
+#local-status:empty,#research-note:empty { display:none; }
+#local-status:not(:empty) { position:absolute; left:10%; bottom:10px; background:var(--surface); color:var(--text); padding:10px; border-radius:8px; }
+@media(max-width:720px) {
+  #imbra-app[data-harness] > .app-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+  #imbra-app[data-harness] .sidebar { flex-direction:row; width:100%; padding:4px 8px; gap:5px; border-right:none; border-bottom:1px solid #dfe5df; }
+  #imbra-app[data-harness] .sidebar nav { flex-direction:row; flex:1; gap:2px; }
+  #imbra-app[data-harness] .sidebar button { min-height:42px; font-size:11px; }
+  #imbra-app[data-harness] .sidebar button .nav-icon, #imbra-app[data-harness] .sidebar .task-ribbon .muted { display:none; }
+  #imbra-app[data-harness] .sidebar #local-tasks { min-height:42px; padding-inline:8px; }
+}

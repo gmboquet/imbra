@@ -1,0 +1,21 @@
+{
+  "name": "@imbra/desktop",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "Least-privilege desktop host for the Imbra web workbench (Tauri).",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test tests/*.test.mjs",
+    "prehost:check": "node ../../tools/desktop.mjs stage",
+    "host:check": "cargo test --locked --manifest-path src-tauri/Cargo.toml",
+    "prehost:build": "node ../../tools/desktop.mjs stage",
+    "host:build": "cargo build --release --locked --manifest-path src-tauri/Cargo.toml",
+    "host:bundle": "tauri build --bundles app --no-sign"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "constraint": {
+    "allowed_values": [],
+    "lower": 0.0,
+    "lower_inclusive": false,
+    "schema_version": "1.0.0",
+    "upper": 1000.0,
+    "upper_inclusive": true
+  },
+  "dependencies": [],
+  "description": "Unknown positive source release rate",
+  "dtype": "float64",
+  "expression": null,
+  "id": "source-rate",
+  "prior": {
+    "family": "lognormal",
+    "id": "source-rate-prior",
+    "parameters": {
+      "log_mean": 2.0,
+      "log_std": 0.5
+    },
+    "schema_version": "1.0.0",
+    "source_ref": "knowledge://claim/source-rate-prior",
+    "unit": "kg/s"
+  },
+  "role": "latent",
+  "schema_version": "1.0.0",
+  "shape": [
+    0
+  ],
+  "transform": {
+    "kind": "log",
+    "lower": 0.0,
+    "offset": 0.0,
+    "scale": 1.0,
+    "schema_version": "1.0.0",
+    "upper": 1.0
+  },
+  "unit": "kg/s",
+  "value": null
+}

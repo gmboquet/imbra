@@ -1,0 +1,290 @@
+/* ===================================================================== the space, as a messenger
+
+   A conversation, laid out as one: the transcript takes the height, the composer is pinned beneath
+   it, and a message is a bubble with an author rather than a row in a list.
+
+   Everything here is layout and colour. What may be said, who may say it, and what is shown are
+   decided in space-model.ts and messenger-view.ts, which this does not touch. */
+
+/* Hidden from sight, and out of the layout entirely.
+   Without `top`/`left` an absolutely positioned element stays at its *static* position, and it still
+   extends the scrollable overflow of its containing block from there. Several of these labels sat at
+   y≈1840, which made the document 1841px tall inside a 900px window — so clicking the checkbox at the
+   bottom of the sidebar scrolled the whole shell away: the top half of the window went white and all
+   four navigation tabs left the screen, with nothing to say they were still there.
+   Pinned to the origin, it can extend nothing. */
+.visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  left: 0;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.messenger {
+  display: flex;
+  flex-direction: column;
+  /* The panel owns the viewport height so the transcript scrolls rather than the page: a composer
+     that walks off the bottom of a long conversation is the worst thing a chat can do. */
+  height: calc(100vh - 8rem);
+  min-height: 24rem;
+}
+
+.messenger-header { border-bottom: 1px solid var(--border); flex: none; padding-bottom: 0.7rem; }
+.messenger-header h2 { margin: 0 0 0.1rem; }
+.messenger-header p { font-size: 0.8125rem; margin: 0; }
+
+.messenger-stream {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.1rem;
+  /* Content sits at the bottom, against the composer, and grows upward — a short conversation otherwise
+     clings to the top of a tall empty panel with the composer stranded far below it, which is the one
+     layout no messenger has.
+     Achieved with an auto margin on the last child rather than `justify-content: flex-end`. On a
+     scrollable flex column that property makes overflow at the *top* unreachable: the box reports
+     `scrollHeight === clientHeight`, no scrollbar appears, the wheel does nothing, and roughly a
+     thousand pixels of conversation sit above the viewport with no way to get to them. */
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 0.25rem 0.75rem;
+  scrollbar-width: thin;
+}
+
+/* Roster and anything waiting stay at the top of the stream even when the messages are pushed down,
+   because both are context for the conversation rather than part of it. */
+.messenger-stream > .space-roster,
+.messenger-stream > .space-waiting { margin-bottom: auto; }
+.messenger-stream > .space-waiting { margin-top: 0.85rem; }
+
+.space-roster {
+  align-items: center;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0;
+}
+
+.space-roster li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  color: var(--text-2);
+  cursor: default;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  transition: border-color var(--fast);
+}
+
+.space-roster li:hover { border-color: var(--border-strong); }
+.space-roster li[data-kind="agent"] { color: var(--accent-text); }
+
+.space-threads,
+.space-thread { display: flex; flex-direction: column; gap: 0.1rem; list-style: none; margin: 0; padding: 0; }
+.space-threads { gap: 0.75rem; }
+
+.space-post {
+  column-gap: 0.6rem;
+  display: grid;
+  grid-template-areas: "avatar header" "avatar body";
+  grid-template-columns: 1.75rem 1fr;
+  padding: 0.08rem 0;
+}
+
+.space-post-avatar {
+  align-items: center;
+  align-self: start;
+  background: var(--surface-3);
+  border-radius: var(--r-full);
+  color: var(--text-2);
+  display: flex;
+  font-size: 0.6875rem;
+  font-weight: 650;
+  grid-area: avatar;
+  height: 1.75rem;
+  justify-content: center;
+  width: 1.75rem;
+}
+
+.space-post-header {
+  align-items: baseline;
+  display: flex;
+  gap: 0.45rem;
+  grid-area: header;
+  margin-bottom: 0.1rem;
+}
+
+.space-post-author { font-size: 0.8125rem; font-weight: 600; }
+.space-post-time { color: var(--text-3); font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+
+.space-post-body {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  /* Squared at the top left only, where the bubble meets its author. */
+  border-radius: 0.25rem var(--r-lg) var(--r-lg) var(--r-lg);
+  grid-area: body;
+  margin: 0;
+  max-width: min(46rem, 100%);
+  overflow-wrap: anywhere;
+  padding: 0.45rem 0.7rem;
+  white-space: pre-wrap;
+  width: fit-content;
+}
+
+/* A fenced code block inside a message.
+ *
+ * The bubble is `pre-wrap` and `width: fit-content`, so an unstyled `<pre>` — which defaults to
+ * `white-space: pre` — sizes the bubble to its longest line and pushes a one-line shell command out
+ * past the card. The block scrolls inside itself instead, which is the only arrangement where a long
+ * line costs a horizontal scrollbar in one element rather than a stretched conversation. `min-width:
+ * 0` on the bubble is what lets it: without it a grid item refuses to shrink below its content. */
+.space-post-body pre {
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  font-size: 0.8125rem;
+  margin: 0.4rem 0;
+  max-height: 24rem;
+  max-width: 100%;
+  overflow: auto;
+  padding: 0.5rem 0.65rem;
+  /* Code, so a line break is a line break and two spaces are two spaces. */
+  white-space: pre;
+}
+.space-post-body pre:first-child { margin-top: 0; }
+.space-post-body pre:last-child { margin-bottom: 0; }
+.space-post-body pre code { font-size: inherit; }
+/* The language, where it does not compete with the code. */
+.space-post-body pre code[data-language]::before {
+  color: var(--text-3);
+  content: attr(data-language);
+  display: block;
+  font-size: 0.6875rem;
+  margin-bottom: 0.25rem;
+}
+
+/* A command, shown as the exact characters it is. Monospaced because that is what it is, and because
+   the difference between `'*.ts'` and `'.ts'` has to be visible to somebody approving it. */
+.space-post-literal {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.space-post[data-grouped="true"] .space-post-avatar { visibility: hidden; }
+
+.space-post[data-mine="true"] .space-post-body {
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.space-post[data-mine="true"] .space-post-avatar { background: var(--accent-soft); color: var(--accent-text); }
+
+.space-waiting {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--r-md);
+  flex: none;
+  margin: 0 0 0.85rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.space-waiting h3 {
+  color: var(--warning);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.4rem;
+  text-transform: uppercase;
+}
+
+.space-waiting ul { display: flex; flex-direction: column; gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
+
+.messenger-composer {
+  align-items: end;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  flex: none;
+  gap: 0.5rem;
+  grid-template-columns: 1fr auto;
+  padding: 0.4rem 0.4rem 0.4rem 0.75rem;
+  transition: border-color var(--fast), box-shadow var(--fast);
+}
+
+.messenger-composer:focus-within { border-color: var(--accent); box-shadow: var(--ring); }
+
+.messenger-composer textarea {
+  background: none;
+  border: none;
+  /* Grows with what is typed, then scrolls. A fixed one-line box hides a long message from the
+     person writing it; an unbounded one pushes the conversation off the screen. */
+  max-height: 9rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0;
+  resize: none;
+}
+
+.messenger-composer textarea:focus { box-shadow: none; outline: none; }
+
+/*
+ * Room for the placeholder to be read on a narrow screen.
+ *
+ * `min-height: 2.25rem` is one line, which is right for a box that grows with what is typed -- but
+ * before anything is typed the box holds the instruction, and at 375px that instruction wraps to two
+ * lines and was clipped mid-sentence behind a scrollbar: "Ask for something, or @name someone --"
+ * and then nothing. On the smallest screen, where the placeholder is the whole of what tells somebody
+ * what to do, it was the half that got cut.
+ *
+ * Only while it is empty. Once there is a message the box is doing its own job again and the one-line
+ * start is what keeps the conversation on screen.
+ */
+@media (max-width: 620px) {
+  .messenger-composer textarea:placeholder-shown { min-height: 4rem; }
+}
+
+.messenger-composer button {
+  background: var(--accent);
+  border-color: var(--accent);
+  border-radius: var(--r-full);
+  color: var(--on-accent);
+  padding: 0.4rem 1rem;
+}
+
+.messenger-composer button:hover { background: var(--accent-text); border-color: var(--accent-text); }
+/* A chosen skill's cross: small and quiet, where every other button here is Send's green. */
+.messenger-composer .skill-remove { background: transparent; border-color: transparent; color: var(--text-2); padding: 0 .3rem; min-height: 0; line-height: 1.2; }
+.messenger-composer .skill-remove:hover { background: transparent; border-color: var(--line, #d7dce3); color: var(--text); }
+/* An attached file is a file, not Send: its name opens it and its corner cross takes it off. Both were
+   filled with Send's green, the name a pill and the cross lost in it (2026-10-01). */
+.messenger-composer .attachment-preview, .messenger-composer .attachment-preview:hover { background: transparent; border: 0; border-radius: 0; color: inherit; padding: 0; }
+.messenger-composer .attachment-remove { background: var(--surface); border-color: var(--border); border-radius: 50%; color: var(--text-3); padding: 0; }
+.messenger-composer .attachment-remove:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
+
+.messenger-hint { font-size: 0.75rem; grid-column: 1 / -1; margin: 0; padding: 0 0 0.15rem; }
+.messenger-hint:empty { display: none; }
+
+/* A file the answer names and the run read: pressing the name opens it. */
+.file-link { display:inline; padding:0; margin:0; border:0; background:none; font:inherit; color:var(--accent); text-decoration:underline; text-decoration-style:dotted; text-underline-offset:2px; cursor:pointer; }
+.file-link:hover { text-decoration-style:solid; }
+.file-link:focus-visible { outline:2px solid var(--accent); outline-offset:1px; border-radius:2px; }
+/* A cited passage's id, kept as a title rather than printed in the prose. */
+.cited-passage { font-size:0.85em; color:var(--text-3); border-bottom:1px dotted currentColor; cursor:help; }
+code .file-link { font-family:inherit; }
+/* What the model wrote before its tool calls, folded above its answer. */
+.working-notes { list-style:none; padding:0 12px; color:var(--text-3); font-size:12px; }
+.working-notes summary { cursor:pointer; width:max-content; }
+.working-notes p { margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }

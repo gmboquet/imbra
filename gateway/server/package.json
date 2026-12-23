@@ -1,0 +1,17 @@
+{
+  "name": "@imbra/gateway-server",
+  "private": true,
+  "version": "0.2.1",
+  "type": "module",
+  "main": "./dist/daemon.js",
+  "types": "./dist/daemon.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@imbra/gateway-core": "*",
+    "@imbra/gateway-smartgis": "*"
+  },
+  "license": "MIT"
+}

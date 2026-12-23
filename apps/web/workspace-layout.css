@@ -1,0 +1,482 @@
+/* Flexible shell. Existing research views, chat actions and data stay mounted. */
+html[data-workspace-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f6; --surface: #fff; --surface-2: #f1f3f1; --surface-3: #e8ebe9;
+  --text: #15201c; --text-2: #5b6a65; --text-3: #5f6c67; --border: #e2e6e3; --border-strong: #cdd4d0;
+  --accent: #0d7a5a; --accent-soft: #e7f3ee; --accent-text: #085c43;
+  --warning: #9a6100; --warning-soft: #fdf3e0; --warning-border: #efdcb6;
+  --error: #b3261e; --error-soft: #fdeceb; --danger: #b3261e; --success-soft: #e6f4ed; --success-text: #14634a;
+}
+html[data-workspace-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151b18; --surface: #1b2420; --surface-2: #222e28; --surface-3: #2c3932;
+  --text: #e5eee8; --text-2: #b0c2b7; --text-3: #9cb4a5; --border: #33463b; --border-strong: #506758;
+  --accent: #70cba7; --accent-soft: #244536; --accent-text: #9bdfc1;
+  --warning: #efc778; --warning-soft: #453820; --warning-border: #75603b;
+  --error: #ffa49c; --error-soft: #482927; --danger: #ffa49c; --success-soft: #244536; --success-text: #9bdfc1;
+  /* Everything the operating system's dark block sets, not only the surfaces: this palette is what a
+     reader who chose Dark gets on a light machine, where that block never runs. Without these the Send
+     button kept white ink on this light accent, 1.95:1. */
+  --on-accent: #08110d;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 25%), 0 8px 20px rgb(0 0 0 / 30%);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 45%);
+  --ring: 0 0 0 3px rgb(112 203 167 / 25%);
+}
+#imbra-app[data-workspace-layout] { grid-template-rows: minmax(0, 1fr) 24px; height: 100dvh; }
+#imbra-app[data-workspace-layout] .session-summary { display: none; }
+button.workspace-command-button { flex: none; margin: 0 0 0 auto; color: var(--text-2); background: transparent; border: 0; border-radius: 3px; display: inline-flex; gap: 10px; align-items: center; padding: 0 5px; min-height: 22px; font-size: inherit; box-shadow: none; white-space: nowrap; }
+button.workspace-command-button:hover { color: var(--text); background: var(--surface-2); }
+.workspace-command-button kbd { font: inherit; color: var(--text-3); }
+.workspace-statusbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--border); padding: 0 12px; background: var(--bg); min-width: 0; font-size: calc(var(--workspace-ui-size, 14px) * 10 / 14); }
+.workspace-statusbar .connection-state { position: static; flex: 1; min-width: 0; max-width: 75%; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(var(--workspace-ui-size, 14px) * 10 / 14); }
+.workspace-statusbar .connection-state[data-reachable="false"] { max-width: none; }
+.workspace-statusbar > strong { white-space: nowrap; }
+@media (max-width: 520px) {
+  .workspace-statusbar { gap: 6px; padding-inline: 6px; }
+}
+#imbra-app[data-workspace-layout] .app-layout { grid-template-columns: calc(var(--workspace-ui-size, 14px) * 64 / 14) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#imbra-app[data-workspace-layout] .sidebar { padding: 6px 4px; border-right: 1px solid var(--border); border-bottom: 0; background: var(--bg); overflow: auto; }
+#imbra-app[data-workspace-layout] .sidebar nav { display: flex; flex-direction: column; gap: 3px; min-height: 100%; overflow: visible; }
+#imbra-app[data-workspace-layout] .sidebar nav > button { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; flex-direction: column; gap: 3px; width: 100%; min-width: 0; min-height: 49px; padding: 6px 2px; position: relative; border-radius: 5px; box-shadow: none; font-size: calc(var(--workspace-ui-size, 14px) * 10 / 14); }
+#imbra-app[data-workspace-layout] .sidebar .nav-icon { width: 20px; height: 20px; flex: none; }
+#imbra-app[data-workspace-layout] .sidebar button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-text); }
+#imbra-app[data-workspace-layout] .sidebar button[aria-selected="true"]::before { content: ""; position: absolute; inset: 9px auto 9px -4px; width: 2px; background: var(--accent); }
+#imbra-app[data-workspace-layout] #tab-admin { margin-top: auto; }
+#imbra-app[data-workspace-layout] .sidebar-settings { display: none; }
+#imbra-app[data-workspace-layout][data-nav-labels="false"] .app-layout { grid-template-columns: 48px minmax(0, 1fr); }
+#imbra-app[data-workspace-layout][data-nav-labels="false"] .nav-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#imbra-app[data-workspace-layout] #approval-count { position: absolute; right: 3px; top: 2px; font-size: calc(var(--workspace-ui-size, 14px) * 9 / 14); padding: 0 3px; min-width: 0; }
+#imbra-app[data-workspace-layout] #approval-count:empty { display: none; }
+/* How many conversations in Chat need attention, on the tab: unread replies and decisions waiting. */
+#imbra-app[data-workspace-layout] #tab-messenger .nav-badge { position: absolute; right: 3px; top: 2px; min-width: 14px; padding: 0 3px; border-radius: 7px; background: var(--accent); color: var(--on-accent); font-size: calc(var(--workspace-ui-size, 14px) * 9 / 14); line-height: 14px; text-align: center; }
+#imbra-app[data-workspace-layout] #main-content { max-width: none; width: 100%; box-sizing: border-box; margin: 0; padding: 22px 28px; }
+#imbra-app[data-workspace-layout] #main-content:has(#panel-messenger:not([hidden])) { padding: 0; overflow: hidden; display: block; }
+#imbra-app[data-workspace-layout] #panel-messenger { height: 100%; min-width: 0; min-height: 0; gap: 0; flex-direction: row; flex-wrap: nowrap; }
+#imbra-app[data-workspace-layout] .conversation-panel { flex: 0 0 min(var(--history-width), 35%); width: min(var(--history-width), 35%); min-width: 0; max-height: none; border-right: 0; gap: 8px; padding: 12px 9px; background: var(--bg); box-sizing: border-box; }
+#imbra-app[data-workspace-layout] .conversation-search input { padding: 6px 8px; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); }
+#imbra-app[data-workspace-layout] .conversation-heading-title { font-size: calc(var(--workspace-ui-size, 14px) * 13 / 14); }
+/*
+ * A chat row is its title and when it was, on one line. The initials mark printed the same two letters
+ * on every row, and the unread count and the file toggle, which this grid never placed, fell onto a
+ * third line of their own and read as stray marks under the time. The controls appear on hover, over
+ * the time, the way a mail list does it.
+ */
+#imbra-app[data-workspace-layout] .conversation-row { position: relative; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; padding: 7px 10px; }
+#imbra-app[data-workspace-layout] .conversation-mark { display: none; }
+#imbra-app[data-workspace-layout] .conversation-title { grid-column: 1; grid-row: 1; }
+#imbra-app[data-workspace-layout] .conversation-time { grid-column: 2; grid-row: 1; white-space: nowrap; }
+#imbra-app[data-workspace-layout] .conversation-unread { grid-column: 2; grid-row: 1; justify-self: end; }
+#imbra-app[data-workspace-layout] .conversation-row:has(.conversation-unread) .conversation-time { display: none; }
+#imbra-app[data-workspace-layout] .conversation-row:has(.conversation-unread) .conversation-title { font-weight: 600; }
+#imbra-app[data-workspace-layout] .conversation-waiting,
+#imbra-app[data-workspace-layout] .conversation-tags,
+#imbra-app[data-workspace-layout] .conversation-archived { grid-column: 1 / -1; }
+#imbra-app[data-workspace-layout] .conversation-more,
+#imbra-app[data-workspace-layout] .conversation-expand { position: absolute; top: 50%; transform: translateY(-50%); }
+#imbra-app[data-workspace-layout] .conversation-more { right: 6px; min-width: 24px; min-height: 24px; }
+#imbra-app[data-workspace-layout] .conversation-expand { right: 32px; width: 24px; height: 24px; opacity: 0; }
+#imbra-app[data-workspace-layout] .conversation-row:hover .conversation-expand,
+#imbra-app[data-workspace-layout] .conversation-expand:focus-visible,
+#imbra-app[data-workspace-layout] .conversation-expand[aria-expanded="true"] { opacity: 1; }
+#imbra-app[data-workspace-layout] .conversation-row:hover > .conversation-time,
+#imbra-app[data-workspace-layout] .conversation-row:hover > .conversation-unread,
+#imbra-app[data-workspace-layout] .conversation-row:focus-within > .conversation-time { visibility: hidden; }
+/*
+ * The topic bar only when the chat is filed somewhere. With nothing in it, it was a second row of
+ * chrome holding one dashed "Group into a topic" control over every conversation; filing is in the
+ * chat's own menu (⋯ → Topics).
+ */
+#imbra-app .conversation-header:not(:has(.conversation-header-chip)) { display: none; }
+#imbra-app[data-workspace-layout] .messenger-main { flex: 1 1 0; min-width: 0; min-height: 0; }
+#imbra-app[data-workspace-layout] .messenger-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; min-height: 43px; box-sizing: border-box; }
+#imbra-app[data-workspace-layout] .messenger-header h2 { flex: 1 1 160px; margin: 0; font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); line-height: 1.35; overflow-wrap: anywhere; }
+#imbra-app[data-workspace-layout] .messenger-header > p { display: none; }
+.workspace-chat-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+#imbra-app[data-workspace-layout] .conversation-heading { gap: 3px; }
+#imbra-app[data-workspace-layout] .conversation-heading-title { margin-right: auto; }
+#imbra-app[data-workspace-layout] .conversation-header:not([hidden]) { padding: 5px 16px; margin: 0; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); }
+#imbra-app[data-workspace-layout] .messenger-stream { padding: 18px clamp(14px, 3vw, 32px); }
+#imbra-app[data-workspace-layout] .space-threads { max-width: 800px; width: 100%; margin-inline: auto; gap: 15px; }
+#imbra-app[data-workspace-layout] .space-post-body,
+#imbra-app[data-workspace-layout] .durable-chat-message { font-size: var(--chat-font-size); line-height: 1.6; }
+#imbra-app[data-workspace-layout] .space-post-body { padding: 8px 11px; }
+#imbra-app[data-workspace-layout][data-wide-messages="true"] .space-threads,
+#imbra-app[data-workspace-layout][data-wide-messages="true"] .space-post-body { max-width: 100%; }
+#imbra-app[data-workspace-layout] .messenger-composer { grid-template-columns: minmax(0, 1fr) auto; margin: 0 16px 12px; padding: 8px 10px; gap: 5px 8px; border-radius: 8px; }
+#imbra-app[data-workspace-layout] .messenger-composer textarea { box-sizing:border-box; grid-column: 1 / -1; width: 100%; min-height:44px; max-height:140px; line-height:1.5; font-size: var(--chat-font-size); padding: 7px 2px; }
+#imbra-app[data-workspace-layout] .messenger-composer textarea:placeholder-shown { min-height:44px; }
+#imbra-app[data-workspace-layout] .composer-utilities { grid-column: 1; grid-row: auto; align-self: end; }
+#imbra-app[data-workspace-layout] .composer-actions { grid-column: 2; grid-row: auto; align-self: end; }
+#imbra-app[data-workspace-layout] .composer-actions button { font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); padding: 4px 12px; }
+#imbra-app[data-workspace-layout] .composer-actions .run-control { min-height: 0; width: 28px; height: 28px; padding: 0; }
+#imbra-app[data-workspace-layout] .composer-utilities .workspace-tools { margin: 0; gap: 4px; flex-basis: auto; }
+#imbra-app[data-workspace-layout] .composer-utilities button { background: transparent; border: 1px solid transparent; color: var(--text-2); box-shadow: none; padding: 4px 7px; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); }
+.composer-utilities button::before { content: "+"; margin-right: 7px; font-size: calc(var(--workspace-ui-size, 14px) * 16 / 14); line-height: 1; }
+#imbra-app[data-workspace-layout][data-history-visible="false"] .conversation-panel { display: none; }
+#imbra-app[data-workspace-layout][data-research-split="true"] #main-content:has(#panel-messenger:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(320px, min(var(--research-width), calc(100% - 360px))); grid-template-rows: minmax(0, 1fr); gap: 0; }
+#imbra-app[data-research-split="true"] #panel-messenger { grid-column: 1; grid-row: 1; }
+#imbra-app[data-research-split="true"] #workspace-research-divider { grid-column: 2; grid-row: 1; }
+#imbra-app[data-research-split="true"] #panel-research { display: flex; flex-direction: column; grid-column: 3; grid-row: 1; min-width: 0; min-height: 0; overflow: hidden; padding: 0; background: var(--bg); }
+#imbra-app[data-research-split="true"] #workbench-column,
+#imbra-app[data-research-split="true"] #workbench-divider { display: none; }
+#imbra-app[data-workspace-focus="true"] .sidebar { display: none; }
+#imbra-app[data-workspace-layout][data-workspace-focus="true"] .app-layout { grid-template-columns: minmax(0, 1fr); }
+#imbra-app[data-workspace-focus="true"] #workbench-column,
+#imbra-app[data-workspace-focus="true"] #workbench-divider { display: none; }
+#imbra-app[data-workspace-layout] .conversation-toggle { display: none; }
+.workspace-appearance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; max-width: 740px; padding: 16px 0 24px; }
+.workspace-appearance > h3, .workspace-appearance > p { grid-column: 1 / -1; margin: 0; }
+.layout-setting, .workspace-appearance .experience-picker { display: flex; flex-direction: column; align-items: stretch; gap: 7px; font-size: calc(var(--workspace-ui-size, 14px) * 13 / 14); margin: 0; }
+.layout-setting select, .workspace-appearance .experience-picker select { min-width: 0; width: 100%; max-width: none; font-size: calc(var(--workspace-ui-size, 14px) * 13 / 14); border: 1px solid var(--border-strong); border-radius: 5px; padding: 7px; background: var(--surface); color: var(--text); }
+.layout-check { display: flex; align-items: center; gap: 9px; font-size: calc(var(--workspace-ui-size, 14px) * 13 / 14); }
+.layout-check input[type="checkbox"] { width: 16px; height: 16px; flex: none; margin: 0; min-width: 0; }
+.workspace-appearance > button { justify-self: start; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); }
+.layout-save-state { font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); color: var(--text-2); }
+.workspace-setting-section { border-top: 1px solid var(--border); padding: 14px 0; max-width: 880px; }
+.workspace-setting-section > summary { cursor: pointer; font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); font-weight: 600; }
+/* Open, the summary keeps its distance from what follows; a section's first paragraph had been that space. */
+.workspace-setting-section[open] > summary { margin-bottom: 12px; }
+.workspace-setting-section > h3 { font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); }
+.workspace-setting-section > p { max-width: 62ch; font-size: calc(var(--workspace-ui-size, 14px) * 13 / 14); }
+.workspace-intro { color: var(--text-2); margin-bottom: 18px; max-width: 65ch; }
+.workspace-hub-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-block: 14px; }
+.workspace-hub-actions > p { flex-basis: 100%; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); margin: 3px 0; }
+.workspace-hub-section { border-top: 1px solid var(--border); padding-block: 16px; max-width: 960px; }
+.workspace-hub-section > summary { cursor: pointer; font-weight: 600; font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); }
+.workspace-hub-section h3 { margin: 0 0 8px; font-size: calc(var(--workspace-ui-size, 14px) * 15 / 14); }
+.workspace-hub-section p { font-size: calc(var(--workspace-ui-size, 14px) * 13 / 14); }
+.workspace-person-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.workspace-person-row > div { min-width: 0; overflow-wrap: anywhere; }
+/* A row's buttons keep their size; the words beside them wrap instead. */
+.workspace-person-row > .workspace-hub-actions { flex-shrink: 0; }
+.workspace-person-row strong { font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); }
+.workspace-person-row p { margin: 5px 0 0; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); }
+.workspace-person-row button { flex: none; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); }
+.model-roster { margin-top: 22px; }
+.model-roster > h4 { margin: 0 0 4px; font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); }
+.model-roster-role > h5 { margin: 18px 0 0; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); color: var(--text-2); }
+.model-availability { display: inline-block; margin-inline-start: 8px; padding: 0 6px; border-radius: 4px; font-size: calc(var(--workspace-ui-size, 14px) * 11 / 14); line-height: 1.6; vertical-align: 1px; }
+.model-availability.filled { background: var(--success-soft); color: var(--success-text); }
+.model-availability.empty { background: var(--error-soft); color: var(--error); }
+.model-availability.unknown { background: var(--warning-soft); color: var(--warning); }
+.resource-balance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; max-width: 1100px; margin: 18px 0 28px; }
+.resource-balance { display: flex; flex-direction: column; gap: 10px; padding: 15px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); min-width: 0; overflow-wrap: anywhere; }
+.resource-balance h4 { margin: 0; font-size: calc(var(--workspace-ui-size, 14px) * 13 / 14); }
+.resource-balance strong { font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); font-variant-numeric: tabular-nums; }
+.resource-balance small { color: var(--text-2); line-height: 1.5; font-size: calc(var(--workspace-ui-size, 14px) * 11 / 14); }
+.resource-balance meter { width: 100%; }
+.workspace-command-dialog { padding: 12px; width: min(520px, calc(100vw - 32px)); box-sizing: border-box; margin: 12vh auto auto; max-height: 70dvh; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); }
+.workspace-command-dialog::backdrop { background: #0005; }
+.workspace-command-dialog > input { width: 100%; max-width: none; box-sizing: border-box; margin-bottom: 8px; font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); padding: 10px; }
+#workspace-command-results { max-height: 47dvh; overflow: auto; }
+button.workspace-command-result { width: 100%; text-align: left; display: flex; flex-direction: row; align-items: baseline; gap: 12px; border: 0; box-shadow: none; background: transparent; color: var(--text); padding: 7px 10px; font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); border-radius: 5px; }
+.workspace-command-label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-command-result small { margin-left: auto; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(var(--workspace-ui-size, 14px) * 11 / 14); color: var(--text-2); }
+.workspace-command-result[aria-selected="true"] { background: var(--accent-soft); }
+.workspace-command-dialog > button { display: block; margin: 8px 0 0 auto; font-size: calc(var(--workspace-ui-size, 14px) * 12 / 14); padding: 4px 9px; }
+#imbra-app[data-density="comfortable"] .sidebar nav > button { min-height: 58px; }
+#imbra-app[data-density="comfortable"] .conversation-panel { padding: 16px 12px; gap: 12px; }
+#imbra-app[data-density="comfortable"] .messenger-header { padding: 16px 20px; }
+#imbra-app[data-density="comfortable"] .space-threads { gap: 24px; }
+#imbra-app[data-density="comfortable"] .space-post-body { padding: 12px 15px; }
+#imbra-app[data-density="comfortable"] .workspace-person-row { padding-block: 18px; }
+@media (max-width: 760px) {
+  .workspace-command-button kbd { display: none; }
+  #imbra-app[data-workspace-layout] .app-layout { grid-template-columns: calc(var(--workspace-ui-size, 14px) * 48 / 14) minmax(0, 1fr); }
+  #imbra-app[data-workspace-layout][data-nav-labels="false"] .app-layout { grid-template-columns: 48px minmax(0, 1fr); }
+  #imbra-app[data-workspace-layout] .sidebar { padding: 3px 2px; }
+  #imbra-app[data-workspace-layout] .sidebar nav > button { min-height: 48px; padding: 5px 0; font-size: calc(var(--workspace-ui-size, 14px) * 8 / 14); }
+  #imbra-app[data-workspace-layout] .sidebar .nav-icon { width: 19px; height: 19px; }
+  #imbra-app[data-workspace-layout] #main-content { padding: 15px 12px; }
+  #imbra-app[data-workspace-layout] #panel-messenger { position: relative; }
+  #imbra-app[data-workspace-layout] .conversation-panel { display: none; }
+  #imbra-app[data-workspace-layout][data-mobile-history="open"] .conversation-panel { display: flex; position: absolute; z-index: 4; inset: 0; width: 100%; flex-basis: auto; padding: 12px; border: 0; }
+  #imbra-app[data-workspace-layout] .messenger-header { padding: 10px 12px; gap: 7px; }
+  #imbra-app[data-workspace-layout] .messenger-header h2 { font-size: calc(var(--workspace-ui-size, 14px) * 14 / 14); }
+  #imbra-app button#workspace-research-toggle { display: none; }
+  #imbra-app[data-workspace-layout] .messenger-stream { padding: 12px; }
+  #imbra-app[data-workspace-layout] .messenger-composer { margin: 0 9px 9px; padding: 6px 8px; }
+  #imbra-app[data-workspace-layout] .messenger-composer textarea { font-size: max(16px, var(--chat-font-size)); }
+  #imbra-app[data-workspace-layout] .composer-actions button, #imbra-app[data-workspace-layout] .composer-utilities button { min-height: 36px; }
+  #imbra-app[data-workspace-layout] .composer-actions .run-control { width: 36px; height: 36px; }
+  .workspace-appearance { grid-template-columns: minmax(0, 1fr); }
+  .workspace-appearance > h3, .workspace-appearance > p { grid-column: 1; }
+  .workspace-statusbar .connection-state { max-width: 100%; font-size: calc(var(--workspace-ui-size, 14px) * 9 / 14); }
+  #imbra-app[data-workspace-layout][data-workspace-focus="true"] .app-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Connection identity stays compact; detailed service readiness belongs in Settings. */
+#imbra-app #open-connection-details{flex:none;min-height:0;line-height:1.2;margin:0 0 0 6px;padding:2px 4px;border:0;background:transparent;box-shadow:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+#imbra-app .workspace-connection-health{min-width:0;padding:12px;border:1px solid var(--border);border-radius:5px;background:var(--surface-2);font-size:var(--workspace-ui-size,14px);overflow-wrap:anywhere}
+#imbra-app .workspace-connection-health p{margin:6px 0}
+#imbra-app .workspace-connection-health dl{display:grid;grid-template-columns:minmax(100px,auto) minmax(0,1fr);gap:5px 12px}
+#imbra-app .workspace-connection-health dd{margin:0;min-width:0}
+#imbra-app #application-diagnostics{font-size:12px;max-width:100%;overflow-wrap:anywhere}
+#imbra-app #application-diagnostics summary{cursor:pointer;padding:5px 0;color:var(--text-2)}
+#imbra-app #application-diagnostics pre{max-height:160px;max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 var(--font-mono,monospace)}
+#imbra-app #open-connection-details:focus-visible,#imbra-app #application-diagnostics summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:480px){#imbra-app .workspace-connection-health dl{grid-template-columns:1fr;gap:2px}#imbra-app .workspace-connection-health dd{margin-bottom:6px}}
+
+/* These project toolbar actions have single-word source labels and retain their existing keys. */
+.wb-project-head .wb-bar-button{text-transform:capitalize;letter-spacing:normal}
+
+/* Agent configuration and versioned skill attachments. */
+.team-skill-editor:empty { display: none; }
+.team-skill-editor form { max-width: 48rem; padding: 1rem; margin-block: .6rem 1rem; border: 1px solid var(--line, #d7dce3); border-radius: .6rem; }
+.team-skill-editor .field { display: grid; gap: .3rem; margin-block: .65rem; }
+.team-skill-editor textarea { min-height: 5rem; resize: vertical; width: 100%; }
+.team-skill-editor fieldset { margin-block: .8rem; padding: .8rem; min-width: 0; }
+.team-skill-check { display: flex; gap: .5rem; align-items: center; margin-block: .45rem; }
+.team-skill-check input { width: auto; }
+.team-skill-badge { font-size: .75rem; margin-inline-start: .6rem; color: var(--muted, #687184); }
+.composer-skills { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; grid-column: 1 / -1; padding: 0; margin: 0; }
+.composer-skills[hidden] { display: none; }
+.composer-skills li { display: flex; align-items: center; gap: .4rem; padding: .2rem .45rem; border: 1px solid var(--line, #d7dce3); border-radius: .5rem; font-size: .8rem; }
+.skill-remove { font-size: .7rem; padding: .2rem .3rem; min-height: 0; }
+#skill-completion-box > button { margin: .2rem .5rem .5rem; font-size: .8rem; }
+.team-skill-list .workspace-person-row { align-items: flex-start; }
+
+/* Chat previews stay beside the work, with a larger reading view on demand. */
+.resource-preview-popover { position:fixed; z-index:120; top:var(--preview-top,58px); right:var(--preview-right,18px); width:min(var(--preview-width,410px),calc(100vw - 16px)); max-height:var(--preview-max-height,calc(100dvh - 86px)); display:flex; flex-direction:column; border:1px solid var(--border-strong,var(--border)); border-radius:14px; background:var(--surface,var(--bg)); background:color-mix(in srgb,var(--surface,var(--bg)) 89%,transparent); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 14px 50px #0003; color:var(--text); overflow:hidden; }
+.resource-preview-popover[hidden] { display:none; }
+.resource-preview-popover[data-expanded="true"] { width:min(var(--preview-width,1080px),calc(100vw - 36px)); height:min(calc(100dvh - 86px),var(--preview-max-height,90vh)); }
+.resource-preview-header { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--border); }
+.resource-preview-header h3 { margin:0; font-size:13px; overflow-wrap:anywhere; }
+.resource-preview-header > div { display:flex; gap:6px; flex-shrink:0; }
+.resource-preview-popover button { font-size:12px; padding:5px 8px; }
+.resource-preview-body { overflow:auto; min-height:160px; min-width:0; padding:12px 14px; }
+.resource-preview-footer { padding:0 14px 12px; font-size:12px; }
+.resource-preview-footer:empty { display:none; }
+.resource-preview-header,.resource-preview-footer { flex-shrink:0; }
+.resource-preview-popover:not([data-expanded="true"]) { max-height:min(440px,var(--preview-max-height,calc(100dvh - 86px))); }
+.resource-preview-popover:not([data-expanded="true"]) .resource-preview-body { box-sizing:border-box; min-height:0; max-height:360px; flex:0 1 auto; overscroll-behavior:contain; }
+.resource-preview-popover[data-expanded="true"] .resource-preview-body { min-height:0; flex:1 1 auto; }
+
+.resource-preview-tools { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+.resource-preview-tools select { min-width:100px; max-width:100%; width:auto; }
+.resource-preview-tools input[type=number] { width:76px; }
+.resource-preview-content { min-width:0; }
+.resource-preview-content img { display:block; max-width:100%; height:auto; margin:10px auto; }
+.resource-document-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.55; font-size:13px; }
+.resource-scientific-facts { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:4px 12px; margin:10px 0; font-size:12px; }
+.resource-scientific-facts dt { opacity:.72; }
+.resource-scientific-facts dd { margin:0; overflow-wrap:anywhere; }
+.resource-preview-details { margin-top:12px; font-size:11px; overflow-wrap:anywhere; }
+.resource-preview-details p { margin:6px 0; }
+.resource-geometry-canvas { display:block; width:100%; height:280px; touch-action:none; border-radius:8px; background:color-mix(in srgb,var(--text) 5%,transparent); }
+.resource-preview-popover[data-expanded="true"] .resource-geometry-canvas { height:60dvh; }
+.resource-raster-canvas { display:block; width:100%; height:auto; max-height:65dvh; object-fit:contain; image-rendering:pixelated; background:repeating-conic-gradient(#8882 0% 25%,transparent 0% 50%) 0 0/12px 12px; }
+.conversation-source-chip { display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+.conversation-source-chip button { border:0; border-radius:0; }
+.conversation-source-chip .conversation-source-remove { padding-inline:6px; border-left:1px solid var(--border); }
+@media (max-width:600px) { .resource-preview-popover { top:48px; right:8px; width:calc(100vw - 16px); max-height:calc(100dvh - 64px); } .resource-preview-popover[data-expanded="true"] { width:calc(100vw - 16px); height:calc(100dvh - 64px); } }
+@media (prefers-reduced-transparency:reduce) { .resource-preview-popover { background:var(--surface,var(--bg)); backdrop-filter:none; -webkit-backdrop-filter:none; } }
+
+.catalog-heading,.connection-card-heading,.connection-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.catalog-heading { margin-bottom:8px; }.catalog-heading h3 { margin:0 auto 0 0; font-size:14px; }
+.connection-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:10px; }
+/* A note or a folded list is a row of its own, not a card in the grid beside the others. */
+.connection-list > p, .connection-list > details { grid-column:1 / -1; }
+.connection-card { padding:12px; border:1px solid var(--border); border-radius:9px; min-width:0; }
+.connection-card-heading { justify-content:space-between; }.connection-card p { margin:6px 0; font-size:12px; overflow-wrap:anywhere; }
+.connection-status { font-size:10px; padding:2px 6px; border-radius:5px; background:color-mix(in srgb,var(--text) 7%,transparent); }
+.connection-status.checked { color:var(--success,#237258); }.connection-status.check-failed,.connection-status.needs-credentials { color:var(--warning,#a56a12); }
+.connection-badges { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0; }.connection-badges span { font-size:10px; padding:2px 5px; border:1px solid var(--border); border-radius:4px; }
+.connection-actions { margin:8px 0; }.connection-actions button,.connection-credentials button { font-size:12px; padding:5px 9px; }
+.connection-card details { font-size:11px; margin-top:8px; }.connection-card pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:11px; }
+.connection-form { max-width:720px; margin:10px 0 18px; padding:14px; border:1px solid var(--border-strong,var(--border)); border-radius:10px; background:var(--surface,var(--bg)); }
+.connection-form h4 { margin:0 0 12px; font-size:14px; }.connection-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px; }
+.connection-fields label { display:flex; flex-direction:column; gap:5px; font-size:12px; margin:0; }.connection-fields input,.connection-fields select { width:100%; max-width:none; box-sizing:border-box; }
+.connection-fields details,.connection-secret-fields { grid-column:1/-1; }.connection-fields details { font-size:12px; }.connection-fields details label:has(input[type=checkbox]) { display:inline-flex; flex-direction:row-reverse; justify-content:flex-end; align-items:center; margin:6px 14px 4px 0; }.connection-fields input[type=checkbox] { width:auto; }
+.connection-secret-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px; }.connection-secret-fields[hidden] { display:none; }.connection-form-status { font-size:12px; overflow-wrap:anywhere; }.connection-form-status pre { font-size:11px; white-space:pre-wrap; }
+.connection-result { border-top:1px solid var(--border); margin-top:10px; padding-top:6px; }.connection-result-item { margin:6px 0; padding:6px; background:color-mix(in srgb,var(--text) 3%,transparent); border-radius:5px; font-size:12px; }
+.connection-query textarea { width:100%; min-height:72px; box-sizing:border-box; }
+/* Run query and Close query sat touching (2026-10-01). */
+.connection-query > button { margin:6px 6px 0 0; }.connection-credentials { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+@media(max-width:650px) { .connection-fields,.connection-secret-fields { grid-template-columns:1fr; } }
+
+/* Compact catalog controls. */
+.team-people-add { display:flex; flex-wrap:wrap; gap:8px; align-items:start; }
+.team-person-fields { flex-basis:100%; }.team-person-fields label { display:grid; gap:4px; margin:8px 0; }.team-person-fields textarea { width:100%; font-size:12px; box-sizing:border-box; }
+.model-connection-receipt pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+
+.research-imported-host .geo-scene { min-height:520px; }.research-imported-host .geo-scene-stage { min-height:340px; flex-shrink:0; }
+
+/* The research canvas uses the available window, with a single compact page header. */
+#imbra-app[data-workspace-layout] #main-content:has(#panel-research:not([hidden])):not(:has(#panel-messenger:not([hidden]))) {
+  padding:0;display:flex;flex-direction:column;overflow:hidden;
+}
+#imbra-app[data-workspace-layout] #panel-research:not([hidden]) {
+  display:flex;flex:1;flex-direction:column;min-height:0;min-width:0;height:100%;padding:0;overflow:hidden;
+}
+#panel-research>.view-header .research-record-toolbar{margin:0;order:1;flex:1;min-width:0;}
+#panel-research>.view-header .view-actions{order:2;}
+#imbra-app[data-workspace-layout] .research-workspace{display:flex;flex:1;flex-direction:column;height:auto;min-height:0;min-width:0;}
+#imbra-app[data-workspace-layout] .research-workspace>.workbench{height:auto;min-height:0;flex:1;}
+#imbra-app[data-workspace-layout] .research-workspace>.research-imported-host:not([hidden]){height:auto;min-height:0;flex:1;}
+#imbra-app[data-workspace-layout] .research-workspace .workbench{border:0;gap:0;}
+#imbra-app[data-workspace-layout] .research-workspace .wb-status:empty{display:none;}
+
+.attachment-preview { display:inline-flex; align-items:center; gap:5px; min-width:0; padding:0; border:0; background:transparent; color:inherit; font:inherit; }
+
+/* Explicit display rules must respect hidden query and credential controls. */
+.connection-card [hidden], .connection-form [hidden] { display:none!important; }
+
+/* One composer action row. Long drafts grow above it instead of moving Send. */
+/* To the top: in a narrow chat the pickers wrap to two lines, and Add files, held to the foot, fell to the second (2026-10-01). */
+#imbra-app[data-workspace-layout] .composer-toolbar { grid-column:1/-1; display:flex; align-items:flex-start; gap:6px; min-width:0; flex-wrap:wrap; }
+#imbra-app[data-workspace-layout] .composer-toolbar .composer-utilities { align-self:flex-start; }
+#imbra-app[data-workspace-layout] .composer-toolbar .messenger-route { display:flex; flex:1 1 100px; flex-wrap:wrap; align-items:center; gap:4px; min-width:0; margin:0; }
+#imbra-app[data-workspace-layout] .composer-toolbar .composer-actions { margin-left:auto; align-self:center; flex:none; }
+/* On a phone the three pickers were squeezed into one column between Add files and Send: they take a row of their own above them. */
+@media (max-width: 480px) {
+  #imbra-app[data-workspace-layout] .composer-toolbar .messenger-route { flex-basis:100%; order:-1; }
+  #imbra-app[data-workspace-layout] .composer-toolbar .composer-utilities { align-self:center; }
+}
+#imbra-app[data-workspace-layout] .messenger-composer .composer-toolbar .route-pick { max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-height:var(--button-height); margin:0; padding:4px 7px; border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--text-2); font-size:calc(var(--workspace-ui-size,14px) * 12 / 14); font-weight:400; box-shadow:none; }
+#imbra-app[data-workspace-layout] .composer-toolbar .route-pick[aria-expanded="true"] { border-color:var(--accent); background:var(--accent-soft); }
+#imbra-app[data-workspace-layout] .composer-toolbar .route-pick[data-blocked="true"] { color:var(--error,var(--text)); border-color:currentColor; }
+#imbra-app[data-workspace-layout] .messenger-hint:empty { display:none; }
+#imbra-app[data-workspace-layout] .composer-toolbar [hidden] { display:none; }
+
+#imbra-app[data-workspace-layout] .composer-attachments:empty { display:none; }
+
+#imbra-app[data-workspace-layout] .messenger-route #route-pick { display:inline-flex; }
+#imbra-app[data-workspace-layout] .messenger-route #route-pick[hidden] { display:none; }
+.model-comparison-picker { grid-column:1/-1; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; }
+.model-comparison-picker[hidden] { display:none; }.model-comparison-picker h3 { font-size:14px; margin:0 0 6px; }
+.model-comparison-picker > p { font-size:12px; margin:6px 0; }.model-comparison-picker fieldset { border:0; padding:0; margin:10px 0; max-height:180px; overflow:auto; }
+.model-comparison-picker legend { font-size:12px; }.model-comparison-picker label { display:flex; align-items:center; gap:8px; padding:7px 0; font-size:13px; }.model-comparison-picker input[type=checkbox] { width:16px; height:16px; margin:0; }.model-comparison-picker label small { margin-left:auto; }
+.model-comparison-actions { display:flex; gap:8px; }.model-comparison-actions button { font-size:12px; }
+/* Cancel beside "Use selected models" is not a second call to action: the composer fills every button it holds. */
+#imbra-app .messenger-composer .model-comparison-actions button.secondary { background:transparent; border-color:var(--border-strong); color:var(--text); }
+#imbra-app .messenger-composer .model-comparison-actions button.secondary:hover { background:var(--surface-2); border-color:var(--border-strong); color:var(--text); }
+.model-responses { width:100%; min-width:0; }.model-responses-heading,.model-response-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }.model-responses-heading button,.model-response-heading button { margin-left:auto; padding:4px 8px; min-height:30px; font-size:12px; }
+.model-responses > p { font-size:12px; margin:7px 0 12px; }.model-response { border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:10px; }.model-response-heading { margin-bottom:8px; font-size:13px; }.model-response-text { white-space:pre-wrap; overflow-wrap:anywhere; margin:8px 0; }.model-response details,.model-response > a { font-size:12px; margin-top:8px; }.model-response details p { overflow-wrap:anywhere; }.model-response-error { font-size:13px; }
+
+#imbra-app[data-workspace-layout] .messenger-composer .messenger-route #route-pick,
+#imbra-app[data-workspace-layout] .messenger-composer .messenger-route :is(#approval-pick,#knowledge-pick) { min-height:32px; padding:4px 7px; display:inline-flex; align-items:center; }
+#imbra-app[data-workspace-layout] .messenger-composer .messenger-route :is(#route-pick,#approval-pick,#knowledge-pick)[hidden] { display:none; }
+.model-routing-note { list-style:none; color:var(--text-3); font-size:12px; padding:0 12px; }
+/* The person's verdict on a reply: one quiet line of two small buttons, under the reply it judges. */
+.space-post-verdict { list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; color:var(--text-3); font-size:12px; padding:2px 12px 8px; }
+.model-response .space-post-verdict { padding:4px 0 0; }
+.space-post-verdict-button { min-height: 28px; font:inherit; font-size:12px; line-height:1.4; padding:2px 10px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-2); cursor:pointer; }
+.space-post-verdict-button:hover { border-color:var(--text-3); }
+.space-post-verdict-button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--text); }
+.space-post-plan { list-style:none; display:flex; align-items:center; gap:6px 10px; padding:0 12px 8px; }
+.space-post-plan-button { font:inherit; font-size:12px; line-height:1.4; padding:2px 10px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-2); cursor:pointer; }
+.space-post-plan-button:hover { border-color:var(--text-3); }
+.space-post-plan-button:disabled { opacity:.6; cursor:default; }
+.space-post-verdict-button:disabled { opacity:0.6; cursor:default; }
+.verdict-note { list-style:none; color:var(--text-3); font-size:12px; padding:0 12px 6px; }
+.verdict-note p { margin:0; overflow-wrap:anywhere; }
+.run-control-note { list-style:none; color:var(--text-3); font-size:12px; padding:0 12px; }
+.run-control-note[data-undelivered="true"] { color:var(--text-2); }.model-routing-note summary { cursor:pointer; }.model-routing-note p { overflow-wrap:anywhere; }
+
+/* Chat detail: below "full" the multi-select box goes; the copy button stays, since copying a reply is not detail. */
+#imbra-app[data-chat-detail="minimal"] .post-pick,
+#imbra-app[data-chat-detail="standard"] .post-pick { display: none; }
+.wb-smartgis-workspace-launcher {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 8px 10px;
+}
+
+.wb-smartgis-browser-open {
+  overflow: hidden;
+}
+
+.wb-smartgis-browser {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  bottom: 14px;
+  box-shadow: 0 18px 70px rgb(0 0 0 / 35%);
+  display: flex;
+  flex-direction: column;
+  left: 14px;
+  overflow: hidden;
+  position: fixed;
+  right: 14px;
+  top: 14px;
+  z-index: 1200;
+}
+
+.wb-smartgis-browser[hidden] {
+  display: none;
+}
+
+.wb-smartgis-browser-bar {
+  align-items: center;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 8px 10px 8px 14px;
+}
+
+.wb-smartgis-browser-title {
+  display: flex;
+  flex-direction: column;
+  font-weight: 650;
+  gap: 2px;
+}
+
+.wb-smartgis-browser-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.wb-smartgis-browser-status {
+  margin: 0;
+  padding: 6px 12px;
+}
+
+.wb-smartgis-browser-frame {
+  background: white;
+  border: 0;
+  height: calc(100% / var(--smartgis-zoom, 1));
+  left: 0;
+  position: absolute;
+  top: 0;
+  transform: scale(var(--smartgis-zoom, 1));
+  transform-origin: center top;
+  width: 100%;
+}
+
+.wb-smartgis-browser-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.wb-smartgis-browser-viewport[data-focus="data"] .wb-smartgis-browser-frame { transform-origin: left top; }
+.wb-smartgis-browser-viewport[data-focus="conversation"] .wb-smartgis-browser-frame { transform-origin: center top; }
+.wb-smartgis-browser-viewport[data-focus="map"] .wb-smartgis-browser-frame { transform-origin: right top; }
+
+.wb-smartgis-login {
+  border-block: 1px solid var(--border);
+  padding-block: 6px;
+}
+
+.wb-smartgis-login-controls {
+  display: grid;
+  gap: 7px;
+  padding-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .wb-smartgis-browser { inset: 4px; }
+  .wb-smartgis-browser-bar { align-items: flex-start; }
+}

@@ -1,0 +1,220 @@
+{
+  "note": "Synthetic provider calls; append duplicates or reverse order to test idempotence.",
+  "events": [
+    {
+      "type": "usage_accounting",
+      "accounting": {
+        "schema": "imbra.token-accounting/1",
+        "ledgerId": "1cd2126c-d034-4fea-883e-a59cca112db5",
+        "revision": 1,
+        "requestId": "fffb5387-d868-4896-8106-e6dc092c605d",
+        "phase": "reserved",
+        "provider": "fixture-provider",
+        "model": "fixture-model",
+        "dispatched": false,
+        "responseObserved": false,
+        "promptEstimate": 63,
+        "outputReservation": 512,
+        "reported": {},
+        "completeness": "pending",
+        "chargedTokens": 0,
+        "reportedTokens": 0,
+        "conservativeTokens": 0,
+        "debitedTokens": 0,
+        "reservedTokens": 575,
+        "remainingTokens": 59425,
+        "limit": 60000,
+        "overshootTokens": 0,
+        "missingUsageCalls": 0,
+        "context": {
+          "basis": "utf8_bytes_div_3_plus_framing",
+          "windowTokens": 65536,
+          "inputLimit": 8192,
+          "estimatedBefore": 63,
+          "estimatedAfter": 63,
+          "droppedMessages": 0
+        }
+      }
+    },
+    {
+      "type": "usage_accounting",
+      "accounting": {
+        "schema": "imbra.token-accounting/1",
+        "ledgerId": "1cd2126c-d034-4fea-883e-a59cca112db5",
+        "revision": 2,
+        "requestId": "fffb5387-d868-4896-8106-e6dc092c605d",
+        "phase": "settled",
+        "provider": "fixture-provider",
+        "model": "fixture-model",
+        "dispatched": true,
+        "responseObserved": true,
+        "promptEstimate": 63,
+        "outputReservation": 512,
+        "reported": {
+          "inputTokens": 120,
+          "outputTokens": 40
+        },
+        "completeness": "complete",
+        "chargedTokens": 160,
+        "reportedTokens": 160,
+        "conservativeTokens": 0,
+        "debitedTokens": 160,
+        "reservedTokens": 0,
+        "remainingTokens": 59840,
+        "limit": 60000,
+        "overshootTokens": 0,
+        "missingUsageCalls": 0,
+        "context": {
+          "basis": "utf8_bytes_div_3_plus_framing",
+          "windowTokens": 65536,
+          "inputLimit": 8192,
+          "estimatedBefore": 63,
+          "estimatedAfter": 63,
+          "droppedMessages": 0
+        }
+      }
+    },
+    {
+      "type": "usage_accounting",
+      "accounting": {
+        "schema": "imbra.token-accounting/1",
+        "ledgerId": "1cd2126c-d034-4fea-883e-a59cca112db5",
+        "revision": 3,
+        "requestId": "b1d6581f-201f-4a5c-adaf-941466295b73",
+        "phase": "reserved",
+        "provider": "fixture-provider",
+        "model": "fixture-model",
+        "dispatched": false,
+        "responseObserved": false,
+        "promptEstimate": 63,
+        "outputReservation": 512,
+        "reported": {},
+        "completeness": "pending",
+        "chargedTokens": 0,
+        "reportedTokens": 160,
+        "conservativeTokens": 0,
+        "debitedTokens": 160,
+        "reservedTokens": 575,
+        "remainingTokens": 59265,
+        "limit": 60000,
+        "overshootTokens": 0,
+        "missingUsageCalls": 0,
+        "context": {
+          "basis": "utf8_bytes_div_3_plus_framing",
+          "windowTokens": 65536,
+          "inputLimit": 8192,
+          "estimatedBefore": 63,
+          "estimatedAfter": 63,
+          "droppedMessages": 0
+        }
+      }
+    },
+    {
+      "type": "usage_accounting",
+      "accounting": {
+        "schema": "imbra.token-accounting/1",
+        "ledgerId": "1cd2126c-d034-4fea-883e-a59cca112db5",
+        "revision": 4,
+        "requestId": "b1d6581f-201f-4a5c-adaf-941466295b73",
+        "phase": "settled",
+        "provider": "fixture-provider",
+        "model": "fixture-model",
+        "dispatched": true,
+        "responseObserved": true,
+        "promptEstimate": 63,
+        "outputReservation": 512,
+        "reported": {
+          "inputTokens": 90
+        },
+        "completeness": "partial",
+        "chargedTokens": 602,
+        "reportedTokens": 250,
+        "conservativeTokens": 512,
+        "debitedTokens": 762,
+        "reservedTokens": 0,
+        "remainingTokens": 59238,
+        "limit": 60000,
+        "overshootTokens": 0,
+        "missingUsageCalls": 1,
+        "context": {
+          "basis": "utf8_bytes_div_3_plus_framing",
+          "windowTokens": 65536,
+          "inputLimit": 8192,
+          "estimatedBefore": 63,
+          "estimatedAfter": 63,
+          "droppedMessages": 0
+        }
+      }
+    },
+    {
+      "type": "usage_accounting",
+      "accounting": {
+        "schema": "imbra.token-accounting/1",
+        "ledgerId": "1cd2126c-d034-4fea-883e-a59cca112db5",
+        "revision": 5,
+        "requestId": "fc4b6134-2609-4d09-a915-090de80d7f53",
+        "phase": "reserved",
+        "provider": "fixture-provider",
+        "model": "fixture-model",
+        "dispatched": false,
+        "responseObserved": false,
+        "promptEstimate": 63,
+        "outputReservation": 512,
+        "reported": {},
+        "completeness": "pending",
+        "chargedTokens": 0,
+        "reportedTokens": 250,
+        "conservativeTokens": 512,
+        "debitedTokens": 762,
+        "reservedTokens": 575,
+        "remainingTokens": 58663,
+        "limit": 60000,
+        "overshootTokens": 0,
+        "missingUsageCalls": 1,
+        "context": {
+          "basis": "utf8_bytes_div_3_plus_framing",
+          "windowTokens": 65536,
+          "inputLimit": 8192,
+          "estimatedBefore": 63,
+          "estimatedAfter": 63,
+          "droppedMessages": 0
+        }
+      }
+    },
+    {
+      "type": "usage_accounting",
+      "accounting": {
+        "schema": "imbra.token-accounting/1",
+        "ledgerId": "1cd2126c-d034-4fea-883e-a59cca112db5",
+        "revision": 6,
+        "requestId": "fc4b6134-2609-4d09-a915-090de80d7f53",
+        "phase": "settled",
+        "provider": "fixture-provider",
+        "model": "fixture-model",
+        "dispatched": true,
+        "responseObserved": true,
+        "promptEstimate": 63,
+        "outputReservation": 512,
+        "reported": {},
+        "completeness": "missing",
+        "chargedTokens": 575,
+        "reportedTokens": 250,
+        "conservativeTokens": 1087,
+        "debitedTokens": 1337,
+        "reservedTokens": 0,
+        "remainingTokens": 58663,
+        "limit": 60000,
+        "overshootTokens": 0,
+        "missingUsageCalls": 2,
+        "context": {
+          "basis": "utf8_bytes_div_3_plus_framing",
+          "windowTokens": 65536,
+          "inputLimit": 8192,
+          "estimatedBefore": 63,
+          "estimatedAfter": 63,
+          "droppedMessages": 0
+        }
+      }
+    }
+  ]
+}

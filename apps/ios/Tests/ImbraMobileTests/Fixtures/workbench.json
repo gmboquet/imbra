@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "session": {
+    "schema_version": "1.0.0",
+    "session_id": "session-example",
+    "principal_id": "user:example",
+    "created_at": "2025-01-01T00:00:00Z",
+    "expires_at": "2025-01-02T00:00:00Z",
+    "authority": {
+      "principals": ["user:example"],
+      "readable_scopes": ["project:synthetic"],
+      "writable_scopes": ["project:synthetic"],
+      "allowed_effects": ["pure", "read", "write"],
+      "approvals": []
+    },
+    "event_cursor": "daemon:1",
+    "extensions": {
+      "imbra.app:protocol_required": "1.0.0",
+      "imbra.app:credentials": [],
+      "imbra.app:devices": [],
+      "imbra.app:tool_policy": {}
+    }
+  },
+  "problem": {
+    "schema_version": "1.0.0",
+    "problem_id": "problem-example",
+    "objective": "Find the mean of three synthetic rainfall totals of 4, 6 and 8 mm.",
+    "output_schema": "mixle-agent://result/text/1",
+    "acceptance": {"terminal": "done", "confidence_target": 0.9, "requires_evidence": true},
+    "evidence": [],
+    "inputs": [],
+    "authority": {
+      "principals": ["user:example"],
+      "readable_scopes": ["project:synthetic"],
+      "writable_scopes": ["project:synthetic"],
+      "allowed_effects": ["pure", "read"],
+      "approvals": []
+    },
+    "budget": {
+      "wall_seconds": 120,
+      "cpu_seconds": 5,
+      "accelerator_seconds": 0,
+      "memory_bytes": 1048576,
+      "storage_bytes": 4096,
+      "network_bytes": 0,
+      "tokens": 500,
+      "cost": 0,
+      "child_depth": 0
+    },
+    "parent_problem_id": null,
+    "extensions": {}
+  },
+  "result": {
+    "schema_version": "1.0.0",
+    "problem_id": "problem-example",
+    "status": "insufficient",
+    "output": null,
+    "evidence": [],
+    "limitations": ["This synthetic run has no supporting calculations yet."],
+    "unresolved": ["Show the sum and divide by the number of totals."],
+    "run_id": "run-example"
+  },
+  "approvals": []
+}

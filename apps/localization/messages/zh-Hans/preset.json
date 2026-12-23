@@ -1,0 +1,8 @@
+{
+  "preset.audit": "核查",
+  "preset.data": "数据",
+  "preset.derivation": "推导",
+  "preset.field": "现场",
+  "preset.investigate": "追查",
+  "preset.project": "项目"
+}

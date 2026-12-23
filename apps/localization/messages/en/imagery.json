@@ -1,0 +1,16 @@
+{
+  "imagery.cannotMeasure": "this image cannot be measured from",
+  "imagery.compareFirst": "Compare with the first frame",
+  "imagery.depthNotRecorded": "depth not recorded",
+  "imagery.figureNote": "Figures are shown at the recorded version; originals and redrawn figures are marked separately in the source notes.",
+  "imagery.figureScale": "Read against the figure's own axes, legend or scale bar; no pixel measurement calibration is set.",
+  "imagery.figureSourced": "figure · source attached",
+  "imagery.figureUnsourced": "figure · source not recorded",
+  "imagery.micrographNote": "Shown as stored. Nothing here is enhanced, levelled or interpolated — an adjustment to a micrograph is an edit to evidence.",
+  "imagery.satellite": "satellite",
+  "imagery.satelliteNote": "Imagery is shown at the listed source version; how it was composited is in the source notes. Switching dates does not interpolate. Supplementary material is not fed into the original model's computation, nor does it rewrite stored knowledge, of its own accord.",
+  "imagery.scaleFromNotStated": "how the scale was established is not stated",
+  "imagery.sourceNotRecorded": "source not recorded",
+  "imagery.storedNote": "Shown as stored. Nothing here is enhanced, levelled or interpolated; the record does not say what kind of image this is.",
+  "imagery.surfaceObservation": "{platform} · surface observation"
+}

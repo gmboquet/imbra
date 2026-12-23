@@ -1,0 +1,8 @@
+{
+  "boot.couldNotStart": "Imbra 无法启动",
+  "boot.entryNotConfigured": "此应用程序入口点尚未配置。",
+  "boot.reload": "重新载入 Imbra",
+  "boot.reloadAdvice": "请重新载入后重试。如果问题持续，请检查应用程序构建和连接。",
+  "boot.technicalDetails": "技术详情",
+  "boot.unknownFailure": "未知的启动错误"
+}

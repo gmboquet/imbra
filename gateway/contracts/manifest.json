@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.1.0",
+  "owner": {
+    "project": "imbra",
+    "path": "gateway/contracts/imbra"
+  },
+  "snapshot_sha256": "b34951360615c986bbddc4a4f83fadad0293d1d2011af8158837b9cbd5d481c5",
+  "files": [
+    {
+      "path": "imbra/v1/agent.schema.json",
+      "sha256": "f5d241970c62c1495a66773d661d553c8933de3d7f1b9ce33be70cc4fdbd317a"
+    },
+    {
+      "path": "imbra/v1/client.schema.json",
+      "sha256": "e4552be5be2bb55e4071b853371599b577980bcb50da40c4bc268f3a198ee50b"
+    },
+    {
+      "path": "imbra/v1/common.schema.json",
+      "sha256": "b8e6e8d7d6b79f4bfa3c825bb22997b24f5bab0588d2cbb441ce0824b7ed8274"
+    },
+    {
+      "path": "imbra/v1/language.schema.json",
+      "sha256": "563a0d37e79c471735fcb85ac78595cc1fcd3d6db1147323689d0d5a6d10a1c0"
+    },
+    {
+      "path": "imbra/v1/result.schema.json",
+      "sha256": "87a8969c69af3bea8ea020e172c093eb6c588067b3ca573f3e67c91a8d7761c8"
+    },
+    {
+      "path": "imbra/v1/schema-evolution.schema.json",
+      "sha256": "7df836a767c9d5c4d6580a549e7e77258e39fc9125e9d5ceccae37180edd69d0"
+    },
+    {
+      "path": "imbra/v1/work.schema.json",
+      "sha256": "9d02dbf88c77b02719a68e81351d8bb6e2d7775bb75f2823bd910eab9a0c0e32"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-client-version.invalid.json",
+      "sha256": "391b605b7cac10bc7f793ca6990e3336fd2183ded6a56943583ad6cbda9182b7"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-malformed.invalid.json",
+      "sha256": "f728e492d090bea0b975f75ec80661899a576a2372a9cbdb97e778496bdda8d4"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-nfc-collision.invalid.json",
+      "sha256": "adc62f9bc982851eeb2abde0bdcc6128aeb1381ffa938629a44e105ce84fa9b5"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-roundtrip.valid.json",
+      "sha256": "6847d2ecc8efda7751f508d2688088805064294009b338059a46f311aac2ec86"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-unicode.valid.json",
+      "sha256": "4d19b61ed9e39449f86e7ce934d431cf66e9822f127f9882b99e34797d776a5a"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-extension-unsafe-integer.invalid.json",
+      "sha256": "62752515802e6501d2e8b2edd9c461e5f5f1355c70f929f3de2bed962bda174a"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation-internal-newline.valid.json",
+      "sha256": "3e84303799ec8d1e000e4aacec305bfb536f0c1bc5a5a69e1b033febf09d6f4f"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.consumer-namespace.invalid.json",
+      "sha256": "bd26715c39a550d7558186e0861abf772846ea6a8c6961473affbd9e477ec5c2"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.invalid.json",
+      "sha256": "dbcd4747552be72fe71ff09bd4757e01614e9d944ca7e45a1c7cb36bd84bc20c"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.nfc-collision.invalid.json",
+      "sha256": "1002083b4c37a69b9d05658b7bc85472abd5037556c9003232efedfeaa53297b"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.non-preserving.invalid.json",
+      "sha256": "bcaa11c795b089da78159a4d2a9ee30e6ab7cafdc774f95be5c907a2dfe95b9b"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.unsupported-version.invalid.json",
+      "sha256": "435b30b0cb981a038aa638a5d96a9f4af20cc987e7e6d8f9a2327402575c947d"
+    },
+    {
+      "path": "imbra/v1/fixtures/schema-negotiation.valid.json",
+      "sha256": "6c77127a3c921593217b5dbed6f6c024d3e3f883c9e0e8bfdad580f60f4faf8f"
+    },
+    {
+      "path": "imbra/reference-fixtures/application-workbench.valid.json",
+      "sha256": "9788d96e1a1c680b25a9e7e7f20e9c2f29a5a914196d230deab75dbed65e58c1"
+    },
+    {
+      "path": "imbra/reference-fixtures/client-command.invalid.json",
+      "sha256": "21cb6c84a28cf542b6423f6de58cfd67a7638b63c259c082c6814f3bdd8e35f9"
+    },
+    {
+      "path": "imbra/reference-fixtures/client-command.valid.json",
+      "sha256": "153a19b655fbf3ae089210bec04efac3a19902a6f4ec973ca2d96c6de07fff5c"
+    },
+    {
+      "path": "imbra/reference-fixtures/client-session.valid.json",
+      "sha256": "856e520682007573727e13f30dcc9e486ac23e0d1f579fc774342609287d207a"
+    },
+    {
+      "path": "imbra/reference-fixtures/ios-observation.valid.json",
+      "sha256": "614a32b39c45b760f87a69d1c88e06f60cb132feb67f20bd5f3621dcbb860cf8"
+    }
+  ]
+}

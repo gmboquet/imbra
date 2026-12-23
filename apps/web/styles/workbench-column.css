@@ -1,0 +1,149 @@
+/* ------------------------------------------------------------------ the workbench, beside the chat
+
+   It was a view of its own, and using it showed why that was wrong: the panels read a run, the run is
+   started by typing in the chat, and the plan is edited by typing — so every question about what just
+   happened cost a trip to another screen and back. Three columns now: histories, conversation,
+   workbench, with a divider the reader can move and a control that puts the workbench away. */
+
+.workbench-column {
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  /*
+   * Holds the width it was given. Basis comes from storage; `flex-shrink: 0` is what makes the
+   * setting mean anything — shrinking, it was squeezed to a third of the width somebody had chosen,
+   * because the conversation beside it was allowed to take whatever it wanted first.
+   */
+  flex: 0 0 52%;
+  gap: 0.35rem;
+  min-height: 0;
+  min-width: 0;
+  padding-left: 0.85rem;
+}
+.workbench-column.is-hidden { display: none; }
+
+.workbench-column-bar { align-items: baseline; display: flex; flex: none; gap: 0.5rem; }
+.workbench-column-title {
+  font-size: 0.9375rem;
+  font-weight: 620;
+  margin: 0;
+}
+.workbench-toggle {
+  background: none;
+  border: 0;
+  color: var(--accent-text);
+  cursor: pointer;
+  font-size: 0.75rem;
+  margin-left: auto;
+  padding: 0 0.2rem;
+  text-decoration: underline;
+}
+.workbench-toggle:hover { color: var(--text); }
+
+/*
+ * A grab area wider than the line it draws.
+ *
+ * The hairline is what a reader should see; six pixels is what a pointer can actually catch. A
+ * one-pixel target is a divider people conclude does not move.
+ */
+.workbench-divider {
+  background: none;
+  border: 0;
+  cursor: col-resize;
+  flex: none;
+  margin: 0 -0.25rem 0 0.35rem;
+  padding: 0;
+  position: relative;
+  touch-action: none;
+  width: 0.5rem;
+}
+.workbench-divider::after {
+  background: var(--border);
+  bottom: 0;
+  content: "";
+  left: 50%;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  transition: background var(--fast);
+  width: 1px;
+}
+.workbench-divider:hover::after,
+.workbench-divider.is-dragging::after { background: var(--accent); width: 2px; }
+.workbench-divider:focus-visible { border-radius: var(--r-sm); box-shadow: var(--ring); outline: none; }
+
+#research-workbench {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/*
+ * The chat view is the one screen that wants the whole window.
+ *
+ * `main` caps every view at 78rem so prose does not run to arm's length, which is right for reading
+ * and wrong for a three-column workspace: the cap was taking width away from the panels and giving it
+ * to the margin.
+ */
+main:has(#panel-messenger:not([hidden])) { max-width: none; }
+
+/*
+ * Below three columns' worth of window, the workbench goes under the conversation rather than beside
+ * it, and the divider stops pretending to be draggable — there is no horizontal split left to drag.
+ */
+@media (max-width: 62rem) {
+  .messenger { flex-wrap: wrap; }
+  .workbench-column {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    flex-basis: 100% !important;
+    min-height: 22rem;
+    padding-left: 0;
+    padding-top: 0.6rem;
+  }
+  .workbench-divider { display: none; }
+}
+
+/* --------------------------------------------------------------------- progress, as a pinned strip
+
+   §7.7 was written as a strip and shipped as a tab, which made it a panel somebody had to choose —
+   and how far a run got is the question every reading of one starts with. Pinned under the title bar
+   the blocks run across rather than down, in about two lines. */
+
+.wb-strip-host { border-bottom: 1px solid var(--border); flex: none; }
+.wb-strip-host:empty { display: none; }
+
+.wb-progress.is-strip {
+  display: flex;
+  /* `.wb-progress` stacks its blocks in a column. A strip reads across, so it says so here: without
+     this it inherited the column and every cell landed on its own centred line — a row of facts
+     rendered as a ragged list nothing lined up in. */
+  flex-direction: row;
+  flex-wrap: wrap;
+  /* It sits above the dock and must never take the dock's height; the panels are what scrolls. */
+  overflow: visible;
+}
+
+/* The strip's own cells: a row of labelled facts, not a stack of sections. */
+.wb-progress.is-strip { align-items: center; gap: 0 16px; padding: 5px var(--pad-panel); }
+/*
+ * The verdict leads the row instead of owning a line of its own.
+ *
+ * At `1 1 100%` it took a full row to hold one chip and four words, which made a two-line strip out
+ * of a one-line one and put three bands of nine-point type — the case bar's footnotes, this, and the
+ * panel titles — in a stack with nothing between them. It still comes first, and it still wraps to
+ * its own line when the window is too narrow to hold the row.
+ */
+.wb-strip-verdict { align-items: baseline; display: flex; flex: 0 1 auto; gap: 5px; }
+.wb-strip-verdict.is-rejected .wb-strip-text { color: var(--error); }
+.wb-strip-cell {
+  align-items: center;
+  display: flex;
+  flex: 0 1 auto;
+  gap: 4px;
+  min-width: 0;
+}
+.wb-strip-text { font-size: var(--fs-label); white-space: nowrap; }
+/* Short enough to sit in a line of text, tall enough to read as a measurement. */
+.wb-strip-inline { flex: none; height: 8px; width: 4.5rem; }

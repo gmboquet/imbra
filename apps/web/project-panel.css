@@ -1,0 +1,293 @@
+/*
+ * The project panel's own chrome: sidebar, chat, dashboard cards, board columns, history list.
+ *
+ * The eight existing tabs (spec/data/plan/…) keep the dense `.wb-*` instrument styling `styles.css`
+ * already gives them — that density is appropriate for an editing surface and untouched here. This
+ * file is the roomier shell around it: the parts that are supposed to read as a project-management
+ * app rather than an analysis instrument. `.project-panel-shell` also carries the `workbench` class
+ * (added where this panel mounts, in `panel-project.ts`) so the existing `.wb-*` rules — which read
+ * `--pad-panel`, `--row-h` and friends from `.workbench` — keep working wherever this panel is shown,
+ * standalone in the Projects tab or small inside the research workbench's Dock.
+ */
+
+.project-panel-shell {
+  display: grid;
+  gap: 0;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  height: 100%;
+  min-height: 0;
+}
+
+.project-panel-rail {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.project-panel-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------------------------- the sidebar */
+
+.project-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px;
+}
+
+.project-sidebar-new {
+  align-items: center;
+  background: var(--accent);
+  border-radius: var(--r-md, 8px);
+  color: var(--on-accent, #fff);
+  display: flex;
+  font-weight: 600;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+}
+.project-sidebar-new:hover { filter: brightness(1.05); }
+
+.project-sidebar-list { display: flex; flex-direction: column; gap: 2px; }
+
+.project-sidebar-row {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--r-sm, 6px);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  text-align: left;
+  width: 100%;
+}
+.project-sidebar-row:hover { background: var(--surface-2, var(--surface)); }
+.project-sidebar-row.is-active { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.project-sidebar-row-name { font-size: 0.86rem; font-weight: 600; width: 100%; }
+.project-sidebar-row-status { color: var(--text-2, var(--text)); font-size: 0.72rem; opacity: 0.85; width: 100%; }
+
+.project-sidebar-archived { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+.project-sidebar-archived summary { color: var(--text-2, var(--text)); cursor: pointer; font-size: 0.75rem; }
+
+/* ------------------------------------------------------------------------------------- the chat */
+
+.project-chat {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  max-height: 42%;
+  min-height: 160px;
+}
+
+.project-chat-turns {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px;
+}
+
+.project-chat-empty {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 4px 2px;
+}
+
+.project-chat-turn { display: flex; flex-direction: column; gap: 3px; }
+.project-chat-you {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border-radius: 10px 10px 2px 10px;
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  max-width: 92%;
+  padding: 5px 9px;
+}
+.project-chat-reply { align-self: flex-start; max-width: 92%; }
+.project-chat-text {
+  background: var(--surface-2, var(--surface));
+  border-radius: 10px 10px 10px 2px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0;
+  padding: 6px 9px;
+  white-space: pre-wrap;
+}
+.project-chat-turn.is-failed .project-chat-text { background: var(--error-soft); color: var(--error); }
+.project-chat-thinking { color: var(--text-2, var(--text)); font-size: 0.76rem; font-style: italic; margin: 2px 0; }
+.project-chat-model { font-size: 0.68rem; margin: 0; opacity: 0.7; }
+.project-chat-turn-actions { align-items: center; display: flex; gap: 8px; margin-top: 2px; }
+
+.project-chat-composer {
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+}
+.project-chat-input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm, 6px);
+  color: var(--text);
+  flex: 1 1 auto;
+  font: inherit;
+  padding: 6px 8px;
+  resize: none;
+}
+.project-chat-input:focus-visible { border-color: var(--accent); outline: none; }
+
+/* --------------------------------------------------------------------------------- the header */
+
+.project-panel-head {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+}
+.project-panel-title { font-size: 0.95rem; font-weight: 650; margin-right: auto; }
+.project-panel-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-panel-stat {
+  background: var(--surface-2, var(--surface));
+  border-radius: var(--r-full, 999px);
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------------------ the dashboard */
+
+.project-overview { display: flex; flex-direction: column; gap: 12px; padding: 10px 12px; }
+
+.project-overview-propose {
+  align-items: center;
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  border-radius: var(--r-md, 8px);
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.project-overview-gaps {
+  background: var(--warning-soft);
+  border-radius: var(--r-md, 8px);
+  color: var(--warning);
+  font-size: 0.8rem;
+  padding: 8px 12px;
+}
+.project-overview-gaps ul { margin: 4px 0 0; padding-left: 1.1rem; }
+
+.project-overview-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.project-overview-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 8px);
+  padding: 10px 12px;
+}
+.project-overview-card-label {
+  color: var(--text-2, var(--text));
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.project-overview-card-value { font-size: 1.15rem; font-weight: 650; margin-top: 2px; }
+.project-overview-card-note { color: var(--text-2, var(--text)); font-size: 0.74rem; margin-top: 3px; }
+
+.project-overview-burndown { height: 90px; width: 100%; }
+.project-overview-burndown-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.project-overview-burndown-fill { fill: var(--accent-soft); stroke: none; }
+.project-overview-burndown-axis { stroke: var(--border); stroke-width: 1; }
+
+/* ------------------------------------------------------------------------------------ the board */
+
+.project-board {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.project-board-column { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.project-board-column-head {
+  color: var(--text-2, var(--text));
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.project-board-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm, 6px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 9px;
+}
+.project-board-card-title { font-size: 0.8rem; }
+
+/* ---------------------------------------------------------------------------------- the history */
+
+.project-history-list { display: flex; flex-direction: column; gap: 1px; }
+.project-history-row {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  font-size: 0.78rem;
+  gap: 8px;
+  padding: 6px 4px;
+}
+.project-history-when { color: var(--text-2, var(--text)); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.project-history-summary { flex: 1 1 auto; }
+
+/* --------------------------------------------------------------------------------- compact density */
+
+/*
+ * Below the width a sidebar and a chat panel can honestly share space (checked in `panel-project.ts`
+ * via `ResizeObserver`, since the Dock hands this panel a fixed pixel box rather than a viewport a
+ * media query can read). The rail hides; whichever tab is open stays fully usable. Switching to a
+ * different project, or the chat, needs widening — the dock's own below-`minWidth` fallback
+ * (`compactState()` in `panel-frame.ts`) already covers "too small for even this", one step below.
+ * A picker that survives the rail hiding, so switching projects does not require widening at all, is a
+ * reasonable next step but was not built here.
+ */
+.project-panel-shell[data-density="compact"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.project-panel-shell[data-density="compact"] .project-panel-rail { display: none; }
+.project-panel-shell[data-density="compact"] .project-overview-grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+/* Scan the plan first; edit one task without a wall of controls. */
+.project-task-editor { flex-basis:100%; font-size:.75rem; }
+.project-task-editor summary { cursor:pointer; color:var(--text-2); padding:4px 0; }
+.project-task-controls { display:flex; flex-wrap:wrap; gap:8px; padding:8px 0; }
+.project-task-controls select { max-width:100%; min-width:0; flex:1 1 110px; }
+.project-board { grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:16px; }
+.project-board-card { padding:10px 12px; gap:7px; }
+.project-board-card-title { margin:0; line-height:1.5; }
+.project-panel-shell [data-plan-task][hidden] { display:none; }
+.plan-filter-bar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:8px 0 14px; font-size:.75rem; }
+.plan-filter-bar input { flex:1; min-width:120px; padding:7px 9px; }
+.plan-filter-bar select { max-width:160px; }
+.plan-filter-bar span { color:var(--text-2); white-space:nowrap; }

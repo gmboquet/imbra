@@ -1,0 +1,19 @@
+{
+  "allowed_effects": [
+    "pure",
+    "invented"
+  ],
+  "approvals": [
+    "approval:write:owner-1"
+  ],
+  "principals": [
+    "worker:a",
+    "worker:b"
+  ],
+  "readable_scopes": [
+    "knowledge:public"
+  ],
+  "writable_scopes": [
+    "result:project"
+  ]
+}

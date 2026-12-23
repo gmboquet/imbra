@@ -1,0 +1,540 @@
+@import "./project-datasets.css";
+@import url("./durable-chat.css");
+@import url("./workspace-evidence.css");
+@import url("./project-panel.css");
+/* The everyday shell. Scientific panels retain their established Expert presentation. */
+#legacy-library { margin-top: 1.5rem; }
+#legacy-library > summary { cursor: pointer; font-weight: 600; }
+#local-import-host #add-folder-panel > h3 { display: none; }
+#local-import-host .drop-zone { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; padding: .9rem 1.1rem; border-radius: .8rem; }
+/* The drop zone says what it is for in a few words, and its two buttons stand at its right. */
+#local-import-host .drop-zone-hint { flex: 1 1 12rem; color: var(--text-2, var(--muted)); }
+#local-import-host #folder-report { overflow-wrap: anywhere; }
+#imbra-app[data-experience="simple"] #index-savings { display: none; }
+#library-graph { margin-top: 1.2rem; border: 1px solid var(--border); padding: 1rem; border-radius: .8rem; }
+#library-graph > summary { font-weight: 600; cursor: pointer; }
+.library-graph-body { height: 34rem; display: flex; flex-direction: column; min-width: 0; margin-top: 1rem; }
+.library-graph-body .wb-toolbar { flex-wrap: wrap; }
+.library-graph-body .wb-stage { flex: 1; min-height: 0; }
+.wb-store-references { overflow-wrap: anywhere; margin-block: .8rem; }
+.wb-store-references button { display: block; margin-block: .35rem; }
+.meeting-history button { display: block; text-align: left; width: 100%; margin-top: .4rem; overflow-wrap: anywhere; }
+#imbra-app[data-experience="simple"] #local-import-host #folder-path,
+#imbra-app[data-experience="simple"] #local-import-host label[for="folder-path"],
+#imbra-app[data-experience="simple"] #local-import-host #add-folder { display: none; }
+.workspace-tools { display: flex; gap: .4rem; margin-left: auto; flex-wrap: wrap; }
+.workspace-tools button { font-size: .75rem; padding-inline: .7rem; }
+.workspace-tools [data-recording="true"] { color: var(--danger, #a63232); border-color: currentColor; }
+.meeting-dock { position: fixed; z-index: 120; right: 1rem; bottom: 1rem; width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 6rem); overflow: auto; padding: 1.3rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 1rem; box-shadow: var(--shadow-lg, 0 12px 48px #0003); }
+.meeting-dock[hidden] { display: none; }
+.meeting-heading, .meeting-controls { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.meeting-heading h3 { flex: 1; font-size: 1.1rem; margin: 0; }
+.meeting-clock { font-variant-numeric: tabular-nums; }
+.meeting-dock .muted { font-size: .8rem; line-height: 1.55; }
+.meeting-dock input:not([type="checkbox"]) { width: 100%; max-width: none; min-width: 0; }
+.meeting-status { font-size: .85rem; font-weight: 600; }
+.meeting-error { color: var(--danger, #a63232); font-size: .85rem; }
+.meeting-error:empty { display: none; }
+.meeting-controls button { font-size: .8rem; min-height: 38px; }
+.meeting-option { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; font-size: .85rem; }
+.meeting-option input[type="checkbox"] { width: auto; min-width: 0; flex: 0 0 auto; margin: 0; }
+#folder-file-results button { margin-left: .6rem; font-size: .75rem; padding: .3rem .6rem; }
+.meeting-note-form { display: flex; gap: .4rem; margin-top: 1rem; }
+.meeting-note-form input { flex: 1; }
+.meeting-note-form button { white-space: nowrap; font-size: .8rem; }
+.meeting-notes { max-height: 9rem; overflow: auto; padding-left: 1.2rem; font-size: .8rem; overflow-wrap: anywhere; }
+.meeting-result audio { width: 100%; }
+.meeting-download { display: inline-block; margin: .8rem .8rem .8rem 0; }
+.meeting-transcript { white-space: pre-wrap; font-size: .85rem; max-height: 15rem; overflow: auto; }
+.meeting-result[hidden], .meeting-note-form[hidden], .meeting-controls [hidden] { display: none; }
+.context-receipt { font-size: .82rem; border: 1px solid var(--border); border-radius: .7rem; padding: 1rem; margin-block: .65rem; background: var(--surface); }
+.context-status { font-size: .85rem; color: var(--text); }
+.context-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; }
+.context-groups h4 { margin: 0 0 .6rem; font-size: .8rem; }
+.context-source { display: flex; flex-direction: column; gap: .3rem; padding: .6rem 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.context-kind { font-size: .7rem; color: var(--accent-text); }
+.context-missing { border-left: 2px solid var(--border); padding-left: 1rem; }
+.context-receipt meter { width: 100%; }
+.post-manifest { min-width: 0; }
+@media (max-width: 700px) {
+  #imbra-app[data-experience="simple"] .app-header { flex-wrap: wrap; gap: .4rem .8rem; }
+  .workspace-tools { flex-basis: 100%; }
+  .workspace-tools button { flex: 1; }
+  .context-groups { grid-template-columns: 1fr; }
+  .context-missing { padding-left: 0; border-left: 0; }
+}
+#managed-library { min-width: 0; }
+.library-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.library-heading h3 { margin: 0 0 .4rem; font-size: 1.45rem; letter-spacing: -.025em; }
+.library-heading p { margin: 0; }
+.library-drop { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: 1.4rem; border: 1px dashed var(--border); border-radius: .8rem; background: var(--surface); }
+.library-drop-title { font-weight: 600; }
+.library-drop > .muted { flex: 1 1 15rem; font-size: .85rem; }
+.library-drop[data-over="true"] { border-color: var(--accent, #257665); background: var(--surface-2); }
+.library-notice { min-height: 1.4em; margin: .7rem 0; color: var(--text-2); font-size: .85rem; overflow-wrap: anywhere; }
+.library-notice[data-error="true"], .library-transfer-log [data-error="true"] { color: var(--danger, #a63232); }
+#managed-library progress { width: 100%; height: .5rem; accent-color: var(--accent, #257665); }
+.library-transfer-log { padding-left: 1.2rem; margin: .3rem 0; max-height: 8rem; overflow: auto; font-size: .8rem; overflow-wrap: anywhere; }
+.library-transfer-log:empty { display: none; }
+.library-search { display: flex; gap: .7rem; margin: 1.3rem 0 1rem; }
+.library-search input { flex: 1; min-width: 0; max-width: none; }
+.library-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.library-content:has(.library-inspector:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(19rem, .8fr); }
+.library-files { min-width: 0; border: 1px solid var(--border); border-radius: .8rem; overflow: hidden; background: var(--surface); }
+.library-file { display: flex; align-items: center; gap: .8rem; width: 100%; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--text); text-align: left; padding: 1rem; box-shadow: none; }
+.library-file:hover, .library-file[aria-pressed="true"] { background: var(--surface-2); }
+.library-file-kind { flex: 0 0 3.2rem; font-size: .65rem; letter-spacing: .03em; color: var(--text-2); background: var(--surface-2); padding: .8rem .2rem; border-radius: .4rem; text-align: center; }
+.library-file-copy { display: flex; flex-direction: column; gap: .25rem; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.library-file-copy > strong { font-size: .9rem; font-weight: 600; }
+.library-file-copy > .muted { font-size: .72rem; }
+.library-file > .muted { white-space: nowrap; font-size: .75rem; }
+.library-state { font-size: .7rem; padding: .2rem .45rem; border-radius: 1rem; background: var(--surface-2); color: var(--text-2); white-space: nowrap; }
+.library-state.indexed { color: #21715a; background: #e6f3ed; }
+.library-state.partial, .library-state.failed { color: #8a591e; background: #f8efde; }
+.library-excerpt { font-size: .8rem; color: var(--text-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.library-empty { text-align: center; padding: 4rem 1.5rem; }
+.library-empty h4 { margin-bottom: .5rem; font-size: 1rem; }
+.library-empty p { max-width: 26rem; margin-inline: auto; font-size: .85rem; }
+.library-inspector { min-width: 0; border: 1px solid var(--border); border-radius: .8rem; background: var(--surface); padding: 1rem; overflow-wrap: anywhere; }
+.library-inspector h4 { font-size: 1rem; margin: 1rem 0 .3rem; }
+.library-inspector > button { margin: .2rem .35rem .2rem 0; }
+.library-inspector > button:first-child { display: block; margin-left: auto; }
+.library-parts { display: flex; gap: .4rem; flex-wrap: wrap; max-height: 10rem; overflow: auto; }
+.library-parts button { font-size: .7rem; padding: .4rem .5rem; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.library-preview { margin-top: 1rem; min-width: 0; }
+.library-preview img { max-width: 100%; height: auto; }
+.library-imports { margin-top: 1.5rem; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: .65rem; font-size: .85rem; }
+.library-imports summary { font-weight: 600; cursor: pointer; }
+.library-job { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.library-job > span:first-child { flex: 1 1 12rem; overflow-wrap: anywhere; }
+.library-caption { font-size: .75rem; color: var(--text-2); overflow-wrap: anywhere; }
+.library-resume { display: block; margin: .3rem 0; padding: .4rem 0; color: var(--text); background: transparent; border: 0; box-shadow: none; text-align: left; }
+@media (max-width: 1000px) {
+  .library-content:has(.library-inspector:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .library-heading { flex-direction: column; }
+  .library-drop { padding: 1rem; gap: .5rem; }
+  .library-drop > .muted { flex-basis: 100%; }
+  .library-file { gap: .5rem; padding: .8rem .6rem; flex-wrap: wrap; }
+  .library-file-kind { flex-basis: 2.7rem; }
+  .library-file > .muted { display: none; }
+  .library-file-copy { flex-basis: calc(100% - 4rem); }
+  .library-state { margin-left: 3.2rem; }
+}
+/* Simple owns its layout explicitly so the Expert workbench's stacking breakpoints
+   cannot turn a narrow desktop window into a history pane above the transcript. */
+.experience-picker { margin: 0; flex: 0 0 auto; }
+.experience-picker select { font-size: .75rem; border: 1px solid var(--border); border-radius: var(--r-md); padding: .4rem .65rem; min-height: 32px; color: var(--text); background: var(--surface); }
+.nav-icon, .conversation-heading svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.sidebar .nav-label { flex: 1; }
+.conversation-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex: none; }
+.conversation-heading-title { font-size: 1.05rem; font-weight: 650; letter-spacing: -.02em; }
+.conversation-heading button { display: grid; place-items: center; width: var(--button-height); min-height: var(--button-height); padding: .35rem; background: transparent; color: var(--text-2); border: 1px solid transparent; box-shadow: none; }
+.conversation-heading button:hover { background: var(--surface-3); }
+.app-header > .connection-state { margin: 0 0 0 auto; padding: 0; font-size: .7rem; color: var(--text-2); }
+.app-header > .connection-state[data-reachable="true"]::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .4rem; vertical-align: .1em; border-radius: 50%; background: var(--accent); }
+#imbra-app[data-experience="simple"] { height: 100dvh; }
+#imbra-app[data-experience="simple"] .app-header { min-height: 54px; padding: .6rem 1.25rem; gap: 1rem; }
+#imbra-app[data-experience="simple"] .app-layout { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#imbra-app[data-experience="simple"] .sidebar { display: flex; flex-direction: column; padding: 1rem .45rem; border-right: 1px solid var(--border); border-bottom: 0; background: color-mix(in srgb, var(--accent) 4%, var(--bg)); }
+#imbra-app[data-experience="simple"] .sidebar nav { display: flex; flex-direction: column; gap: .55rem; overflow: visible; min-height: 0; flex: 1; }
+#imbra-app[data-experience="simple"] .sidebar button { position: relative; flex: 0 0 auto; flex-direction: column; justify-content: center; gap: .35rem; padding: .75rem .25rem; font-size: .7rem; min-height: 64px; border-radius: .75rem; }
+#imbra-app[data-experience="simple"] .sidebar button[aria-selected="true"] { color: var(--accent-text); background: var(--surface); }
+#imbra-app[data-experience="simple"] .sidebar #tab-admin { margin-top: auto; }
+#imbra-app[data-experience="simple"] .sidebar #approval-count { position: absolute; top: .3rem; right: .4rem; min-width: 1rem; padding: 0 .25rem; font-size: .6rem; }
+#imbra-app[data-experience="simple"] #main-content { padding: 2rem clamp(1.25rem, 4vw, 3.5rem); max-width: 78rem; margin-inline: auto; }
+#imbra-app[data-experience="simple"] #main-content:has(#panel-messenger:not([hidden])) { display: block; padding: 0; max-width: none; overflow: hidden; }
+#imbra-app[data-experience="simple"] .messenger { height: 100%; min-height: 0; flex-direction: row; flex-wrap: nowrap; gap: 0; }
+#imbra-app[data-experience="simple"] .conversation-panel { display: flex; flex: 0 0 15rem; width: 15rem; max-height: none; min-width: 0; gap: .85rem; padding: 1rem; border-right: 1px solid var(--border); border-bottom: 0; background: var(--bg); }
+#imbra-app[data-experience="simple"] .conversation-search input { width: 100%; max-width: none; min-width: 0; padding: .55rem .7rem; border-color: var(--border); border-radius: .6rem; background: var(--surface); }
+#imbra-app[data-experience="simple"] #conversation-list > [data-empty] { font-size: .8rem; line-height: 1.65; margin-top: 1.75rem; }
+#imbra-app[data-experience="simple"] .messenger-main { min-width: 0; min-height: 0; flex: 1 1 0; background: var(--surface); }
+#imbra-app[data-experience="simple"] .messenger-header { padding: 1.3rem 1.5rem; min-height: 68px; }
+#imbra-app[data-experience="simple"] .messenger-header h2 { font-size: 1.05rem; font-weight: 650; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+#imbra-app[data-experience="simple"] .conversation-header:not([hidden]) { padding: .7rem 1.5rem; margin: 0; }
+#imbra-app[data-experience="simple"] .conversation-header[hidden] { display: none; }
+#imbra-app[data-experience="simple"] .messenger-stream { padding: 1.5rem clamp(1rem, 3vw, 2.5rem); }
+#imbra-app[data-experience="simple"] .space-threads { gap: 1.25rem; width: 100%; max-width: 52rem; margin-inline: auto; }
+#imbra-app[data-experience="simple"] .space-post { grid-template-columns: 1.75rem minmax(0, 1fr); }
+#imbra-app[data-experience="simple"] .space-post-header { margin-bottom: .35rem; }
+/*
+ * What Imbra says is the page; what you said is the bubble.
+ *
+ * Every post used to be a grey box, so one answer — a line naming the model, a line reporting what it
+ * made, the picture itself — arrived as three stacked boxes with borders between them, and a turn read
+ * as a pile of fragments rather than one reply. Only the reader's own messages are bubbles now, which
+ * is the shape a chat is read in: the right-hand side is a record of what you asked, and the rest is
+ * the answer, flowing.
+ */
+#imbra-app[data-experience="simple"] .space-post-body { font-size: .9375rem; line-height: 1.65; padding: 0; border: 0; border-radius: 0; background: none; max-width: 100%; }
+#imbra-app[data-experience="simple"] .space-post[data-mine="true"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "body"; padding-left: 2rem; }
+#imbra-app[data-experience="simple"] .space-post[data-mine="true"] .space-post-avatar { display: none; }
+#imbra-app[data-experience="simple"] .space-post[data-mine="true"] .space-post-header { justify-content: flex-end; }
+#imbra-app[data-experience="simple"] .space-post[data-mine="true"] .space-post-body { justify-self: end; padding: .65rem .9rem; max-width: min(38rem, 100%); background: var(--accent-soft); border-radius: var(--r-lg) .25rem var(--r-lg) var(--r-lg); }
+#imbra-app[data-experience="simple"] .messenger-composer { flex: none; grid-template-columns: minmax(0, 1fr) auto; margin: 0 clamp(1rem, 3vw, 2.5rem) 1.25rem; padding: .5rem .6rem .5rem 1rem; border-radius: 1rem; box-shadow: var(--shadow-sm); }
+#imbra-app[data-experience="simple"] .messenger-composer textarea { min-height: 2.75rem; padding: .65rem 0; }
+#imbra-app[data-experience="simple"] .messenger-composer textarea:placeholder-shown { min-height: 2.75rem; }
+#imbra-app[data-experience="simple"] .messenger-composer .composer-actions { align-self: end; padding-bottom: .15rem; }
+#imbra-app[data-experience="simple"] .messenger-composer button { min-height: var(--button-height); padding-inline: 1rem; }
+#imbra-app[data-experience="simple"] #plan-banner { margin-inline: 1.5rem; }
+#imbra-app[data-experience="simple"] .workbench-column,
+#imbra-app[data-experience="simple"] #workbench-divider,
+#imbra-app[data-experience="simple"] .agent-traffic-toggle,
+#imbra-app[data-experience="simple"] .messenger-route,
+#imbra-app[data-experience="simple"] #route-options,
+#imbra-app[data-experience="simple"] .messenger-header > p,
+#imbra-app[data-experience="simple"] .sidebar-settings,
+#imbra-app[data-experience="simple"] .session-summary { display: none; }
+
+/*
+ * A project, or a file a conversation is carrying, is a planning artifact — it belongs with the chat
+ * that is doing the planning, in every experience mode, not behind a trip to the Research tab. That tab
+ * is for a different thing: an autonomous run, ongoing or finished, which Simple mode still sends there.
+ * `revealPanel` marks the column this way only when it is showing one of those two panel types, so
+ * this lifts the blanket rule above for exactly that case and nothing else.
+ */
+#imbra-app[data-experience="simple"] .workbench-column.is-planning-visible { display: flex; }
+
+/*
+ * Stacked above the chat, not beside it — in every experience mode, including Expert, which the rule
+ * above does not touch. One composer at the bottom drives everything; a project split into its own
+ * side column read as a second, competing surface next to it.
+ *
+ * Grid, not `flex-direction: column`: `.messenger`'s own children are `#conversation-toggle`, the
+ * `.conversation-panel` history list, `.messenger-main` (the actual transcript and composer — already
+ * one wrapper, see the comment in `index.html`), the divider, then `.workbench-column` — five items
+ * that answer to one shared `flex-direction` as a flat row or a flat column and nothing in between.
+ * Flipping it to `column` first stacked the history list too, narrow and full-height between the
+ * workbench and the transcript, because it has no say over its own position in a flex flow it does not
+ * control. Grid gives each child an explicit cell instead, so history and the transcript keep sitting
+ * side by side exactly as they did, in a row that is now *below* the workbench rather than sharing its
+ * row with it. No manual resize here: `#workbench-divider` drags a flex *width*, and a project pinned
+ * to a bounded height with its own scrollbar does not need one.
+ */
+.messenger:not([hidden]):has(.workbench-column.is-planning-visible) {
+  display: grid;
+  grid-template-areas: "workbench workbench" "toggle main" "history main";
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto 1fr;
+}
+.messenger:has(.workbench-column.is-planning-visible) #conversation-toggle { grid-area: toggle; }
+.messenger:has(.workbench-column.is-planning-visible) .conversation-panel {
+  grid-area: history;
+  width: 15rem;
+}
+.messenger:has(.workbench-column.is-planning-visible) .messenger-main {
+  grid-area: main;
+  min-height: 0;
+  min-width: 0;
+}
+.messenger:has(.workbench-column.is-planning-visible) .workbench-column {
+  border-bottom: 1px solid var(--border);
+  border-left: 0;
+  grid-area: workbench;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding-bottom: 0.85rem;
+  padding-left: 0;
+}
+.messenger:has(.workbench-column.is-planning-visible) #workbench-divider { display: none; }
+
+/*
+ * A project beside chat is the Dock alone (`.wb-dock-root`), not the rest of `mountWorkbench`'s output.
+ * The case bar, the run-status strip and the preset/add-panel toolbar (`.wb-case-host`, `.wb-strip-host`,
+ * `.wb-bar`, and the guided/panels toggle above them, `.rj-mode`) describe a run being audited — a study
+ * area, evidence revision, phases, tool time, failed calls — which is real information for the Research
+ * tab and noise beside a chat somebody is using to plan a project. Scoped to the marker `revealPanel`
+ * sets, not to experience mode: Expert view showed the same dense header beside chat, unasked for,
+ * before this rule existed, it was just never reported because Expert users tend to already know what
+ * `wb-bar`'s controls are for.
+ */
+.workbench-column.is-planning-visible .rj-mode,
+.workbench-column.is-planning-visible .wb-case-host,
+.workbench-column.is-planning-visible .wb-bar,
+.workbench-column.is-planning-visible .wb-strip-host { display: none; }
+/*
+ * The approvals control stays in Simple view; the model control does not.
+ *
+ * The rule above hides the whole composer footnote, and that is right for `#route-pick`: which model
+ * answers is an expert concern, and Simple mode's argument is that the runtime should decide it.
+ * Whether this chat writes files without asking first is not that kind of setting. It is the one
+ * control on this screen that changes what happens to somebody's disk, and a safety control that is
+ * only reachable after finding a "Workspace detail" dropdown and switching to Expert view is a
+ * safety control most people will never find.
+ *
+ * So the line comes back and the model half of it goes away, rather than the reader having to leave
+ * Simple view to see what their chat is allowed to do. This must sit after the block above and in
+ * this file: it has the same specificity, so load order is what decides it, and styles.css is loaded
+ * first.
+ */
+#imbra-app[data-experience="simple"] .messenger-route { display: block; }
+#imbra-app[data-experience="simple"] .messenger-route #route-pick { display: none; }
+/*
+ * And it stays quiet in Simple view.
+ *
+ * `.route-pick` is transparent, borderless and 0.75rem by design — it is a status line you can click,
+ * not an action. Simple view restyles every button inside the composer into a filled pill, which is
+ * right for Send and wrong here: it put a dark green call-to-action next to Send that read as the
+ * thing to press, on a control whose only job is to tell you what the chat is currently allowed to
+ * do. The specificity has to clear `#imbra-app[data-experience="simple"] .messenger-composer button`,
+ * which is why this is written the long way round.
+ */
+#imbra-app[data-experience="simple"] .messenger-composer .messenger-route :is(#approval-pick, #knowledge-pick) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--text-3);
+  font-size: 0.75rem;
+  font-weight: 400;
+  min-height: 0;
+  margin-left: 0;
+  padding: 0.1rem 0.25rem;
+}
+#imbra-app[data-experience="simple"] .messenger-composer .messenger-route :is(#approval-pick, #knowledge-pick):hover {
+  background: transparent;
+  color: var(--text);
+  text-decoration: underline;
+}
+/* The same caret its neighbour carries: beside "Auto · lowest cost ▾" a bare "Approve each step" read
+   as a caption, and the one control that changes what this chat may do looked like nothing to press. */
+#imbra-app[data-experience="simple"] .messenger-composer .messenger-route :is(#approval-pick, #knowledge-pick):not(:disabled)::after { content: " ▾"; opacity: 0.6; }
+.simple-work-progress { color: var(--text-2); list-style: none; font-size: .875rem; padding: .7rem 1rem; }
+.task-starters { width: 100%; max-width: 44rem; margin: auto; padding: 1rem 0; }
+.task-starters h3 { margin: 0 0 .65rem; font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-weight: 600; }
+.task-starters > p { color: var(--text-2); font-size: .9rem; margin: 0 0 1.5rem; }
+.task-starter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.task-starter-grid button, .plan-template-options button { display: flex; flex-direction: column; gap: .5rem; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 1rem; box-shadow: none; min-width: 0; }
+.task-starter-grid button:hover, .plan-template-options button:hover { background: var(--accent-soft); border-color: var(--accent); }
+.task-starter-grid strong { font-size: .9rem; }
+.task-starter-grid span, .plan-template-options span { color: var(--text-2); font-size: .8rem; font-weight: 400; line-height: 1.55; }
+.scientific-answer { min-width: 0; white-space: normal; }
+.scientific-answer > :first-child { margin-top: 0; }
+.scientific-answer > :last-child { margin-bottom: 0; }
+.scientific-answer h3, .scientific-answer h4, .scientific-answer h5 { font-size: 1.05em; margin: 1.25rem 0 .65rem; font-weight: 650; }
+.scientific-answer p, .scientific-answer ul, .scientific-answer ol { margin: .7rem 0; }
+.scientific-answer li { margin: .3rem 0; }
+.scientific-answer ul, .scientific-answer ol { padding-left: 1.5rem; }
+/* A task list's boxes stand where its bullets were. */
+.scientific-answer ul.task-list { list-style: none; padding-left: .4rem; }
+.scientific-answer .task-box { display: inline-block; min-width: 1.3em; color: var(--text-3); }
+.scientific-answer li[data-done="true"] > .task-box { color: var(--accent); }
+.scientific-table { max-width: 100%; overflow: auto; margin: .75rem 0; border: 1px solid var(--border-strong); border-radius: .5rem; }
+.scientific-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; }
+.scientific-table th, .scientific-table td { padding: .6rem .8rem; border-bottom: 1px solid var(--border); min-width: 7rem; vertical-align: top; }
+.scientific-table th { background: var(--surface-3); font-weight: 600; }
+.scientific-table tr:last-child td { border-bottom: 0; }
+.scientific-table-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .75rem; }
+.scientific-table-controls:empty { display: none; }
+.scientific-table-controls button { font-size: .75rem; padding: .35rem .65rem; }
+.research-brief { margin: 1.25rem 0; padding: 1.25rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--surface); overflow-wrap: anywhere; }
+.research-brief h4 { margin: 0 0 .65rem; font-size: .9rem; color: var(--text-2); }
+.research-objective { font-size: 1.2rem; font-weight: 550; line-height: 1.5; margin: 0; white-space: pre-wrap; }
+.research-approach { font-size: .9rem; white-space: pre-wrap; }
+.research-brief details { margin-top: .8rem; }
+.research-brief summary { cursor: pointer; font-size: .85rem; padding-block: .25rem; }
+.research-map { margin: 1.5rem 0; min-width: 0; }
+.research-map > h4 { margin-bottom: .4rem; }
+.research-map-toolbar { display: flex; gap: .65rem; margin: 1rem 0 .5rem; }
+.research-map-toolbar input { flex: 1; min-width: 0; }
+.research-map-toolbar select { max-width: 45%; border: 1px solid var(--border); border-radius: .5rem; padding: .5rem; color: var(--text); background: var(--surface); }
+.research-map-lanes { display: flex; align-items: stretch; gap: .8rem; overflow-x: auto; padding: .25rem .15rem .85rem; scroll-snap-type: x proximity; }
+.research-map-lane { flex: 0 0 min(15rem, 85%); min-width: 0; padding: .75rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface-2); scroll-snap-align: start; }
+.research-map-lane > h5 { font-size: .75rem; font-weight: 600; margin: 0 0 .75rem; color: var(--text-2); }
+.research-task-card { display: flex; flex-direction: column; gap: .55rem; width: 100%; margin: .5rem 0; padding: .85rem; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: .65rem; box-shadow: var(--shadow-sm); overflow-wrap: anywhere; }
+.research-task-card strong { font-size: .85rem; }
+.research-task-card span, .research-task-card small { font-size: .72rem; font-weight: 400; color: var(--text-2); }
+.research-task-card[data-tone="attention"] span { color: var(--warning); }
+.research-task-card[data-tone="done"] span { color: var(--success-text); }
+.research-task-card[data-tone="active"] span { color: var(--accent-text); }
+.research-task-card[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.research-task-inspector { margin-top: 1rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: .75rem; overflow-wrap: anywhere; }
+.research-task-inspector h5 { font-size: 1rem; margin: 0 0 .75rem; }
+.research-task-inspector h6 { font-size: .8rem; margin: 1rem 0 .5rem; }
+.research-task-inspector > p { font-size: .9rem; white-space: pre-wrap; }
+.research-task-inspector ul { padding: 0; list-style: none; }
+.research-task-inspector li { margin: .4rem 0; }
+.research-task-inspector li button { text-align: left; max-width: 100%; overflow-wrap: anywhere; font-size: .8rem; }
+.research-map-paging { display: flex; gap: .5rem; }
+.plan-template-picker { padding: 1rem; background: var(--surface-2); border-radius: .8rem; }
+.plan-template-picker > p { font-size: .85rem; color: var(--text-2); }
+.plan-template-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.plan-template-options strong { font-size: .85rem; }
+@media (max-width: 620px) {
+  .task-starters { padding: .75rem 0; }
+  .task-starters > p { margin-bottom: 1rem; }
+  .task-starter-grid { gap: .5rem; }
+  .task-starter-grid button { padding: .75rem; }
+  .task-starter-grid span { font-size: .75rem; }
+  .plan-template-options { grid-template-columns: minmax(0, 1fr); }
+}
+.startup-failure { max-width: 38rem; margin: 12vh auto; padding: 2rem; }
+.startup-failure details { margin-top: 1.5rem; overflow-wrap: anywhere; }
+.conversation-toggle { display: none; }
+#folder-file-results { max-height: 18rem; overflow: auto; overflow-wrap: anywhere; }
+#folder-file-results li { padding: .5rem 0; border-bottom: 1px solid var(--border); }
+#folder-file-results li[data-state="failed"] { color: var(--danger, #a63232); }
+.project-workspace { min-height: 30rem; border: 1px solid var(--border); background: var(--surface); border-radius: .8rem; padding: 1.2rem; }
+.project-workspace .wb-project-head { flex-wrap: wrap; }
+.project-workspace .wb-tabs { flex-wrap: wrap; margin-block: 1rem; }
+.project-workspace .wb-stage { overflow: auto; }
+#imbra-app[data-experience="simple"] .project-workspace { font-size: .9rem; }
+#imbra-app[data-experience="simple"] .project-workspace input,
+#imbra-app[data-experience="simple"] .project-workspace textarea,
+#imbra-app[data-experience="simple"] .project-workspace select { font-size: .9rem; padding: .6rem; }
+@media (max-width: 1050px) and (min-width: 761px) {
+  #imbra-app[data-experience="simple"] .conversation-panel { flex-basis: 13.5rem; width: 13.5rem; }
+}
+@media (max-width: 760px) {
+  #imbra-app[data-experience="simple"] .app-header { padding: .55rem .75rem; gap: .65rem; }
+  #imbra-app[data-experience="simple"] .brand { gap: .35rem; }
+  #imbra-app[data-experience="simple"] .app-header > .connection-state { max-width: 8rem; font-size: .65rem; text-align: right; line-height: 1.35; }
+  /* Only where the picker once sat, in the header. In the Settings grid it fills its column like the
+     selects under it; capped there it showed "Simple vie" on a phone. */
+  #imbra-app[data-experience="simple"] .app-header .experience-picker select { max-width: 7rem; }
+  #imbra-app[data-experience="simple"] .app-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  #imbra-app[data-experience="simple"] .sidebar { border-right: 0; border-bottom: 1px solid var(--border); padding: .3rem .5rem; }
+  #imbra-app[data-experience="simple"] .sidebar nav { display: flex; flex-direction: row; gap: .3rem; }
+  #imbra-app[data-experience="simple"] .sidebar button { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .4rem .1rem; gap: .15rem; font-size: .65rem; }
+  #imbra-app[data-experience="simple"] .sidebar #tab-admin { margin-top: 0; }
+  #imbra-app[data-experience="simple"] .sidebar .nav-icon { width: 19px; height: 19px; }
+  #imbra-app[data-experience="simple"] #main-content { padding: 1.5rem 1rem; }
+  #imbra-app[data-experience="simple"] .messenger { position: relative; flex-direction: column; }
+  #imbra-app[data-experience="simple"] .conversation-toggle { display: block; position: absolute; top: .85rem; left: .75rem; z-index: 3; margin: 0; padding: .3rem .65rem; min-height: 32px; font-size: .75rem; }
+  #imbra-app[data-experience="simple"] .messenger-header { min-height: 60px; padding: 1.1rem 1rem 1.1rem 5rem; }
+  #imbra-app[data-experience="simple"] .conversation-panel { display: none; }
+  #imbra-app[data-experience="simple"][data-mobile-history="open"] .conversation-panel { display: flex; position: absolute; z-index: 2; inset: 0; width: 100%; max-height: none; padding: 4rem 1rem 1rem; border: 0; box-shadow: var(--shadow-md); }
+  #imbra-app[data-experience="simple"][data-mobile-history="open"] .messenger-main { visibility: hidden; }
+  #imbra-app[data-experience="simple"] .messenger-stream { padding: 1rem; }
+  #imbra-app[data-experience="simple"] .messenger-composer { margin: 0 .75rem .75rem; padding-left: .75rem; }
+  #imbra-app[data-experience="simple"] .messenger-composer textarea { font-size: 1rem; }
+}
+
+/* Durable projects keep an independent connection and never inherit run polling's disabled state. */
+.managed-projects { min-width: 0; margin-block: 1rem 1.5rem; }
+.workspace-toolbar, .workspace-section-heading { display: flex; align-items: center; gap: 1rem; justify-content: space-between; flex-wrap: wrap; }
+.workspace-status, .workspace-caption { color: var(--muted, #697680); font-size: .85rem; }
+.workspace-status[data-error="true"], .workspace-error { color: var(--danger, #b04444); }
+.workspace-connection { position: relative; max-width: 100%; }
+.workspace-connection summary, .project-local-drafts > summary { cursor: pointer; padding: .7rem 0; }
+.workspace-connect-form { display: grid; gap: .75rem; padding-block: .75rem; min-width: min(100%, 22rem); }
+.managed-projects label { display: grid; gap: .4rem; font-size: .875rem; }
+.managed-projects input { min-width: 0; width: 100%; box-sizing: border-box; }
+.workspace-content { margin-top: 1rem; }
+.workspace-section-heading h3 { flex: 1; margin: 0; font-size: 1.25rem; overflow-wrap: anywhere; }
+.workspace-create { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 1rem; padding: 1.25rem 0; }
+.workspace-create > details { grid-column: 1/-1; }
+.workspace-create > details[open] { display: grid; gap: .8rem; }
+.workspace-create > details label { max-width: 30rem; margin-top: .75rem; }
+.workspace-project-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .9rem; }
+button.workspace-project-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: .55rem; border: 1px solid var(--border, #d9e2e2); border-radius: .8rem; padding: 1.15rem; min-height: 8rem; overflow-wrap: anywhere; }
+.workspace-project-card strong { font-size: 1rem; }
+.workspace-project-card small, .workspace-project-card span { color: var(--muted, #697680); }
+.workspace-tabs { display: flex; overflow-x: auto; gap: .35rem; margin-top: 1.25rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border, #d9e2e2); }
+.workspace-tabs button { flex-shrink: 0; }
+.workspace-tabs [aria-selected="true"] { background: var(--accent-soft, #dbece6); color: var(--ink, #233d36); }
+.workspace-project-panel { padding-block: 1.25rem; }
+.workspace-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem; }
+.workspace-metrics > div { border: 1px solid var(--border, #d9e2e2); border-radius: .75rem; padding: 1rem; display: grid; gap: .4rem; }
+.workspace-metrics strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.workspace-metrics span { font-size: .8rem; color: var(--muted, #697680); }
+.workspace-empty { padding: 1.5rem 0; color: var(--muted, #697680); }
+.workspace-cancel { max-width: 36rem; display: grid; gap: .75rem; }
+.workspace-resource { padding-block: .75rem 1rem; border-bottom: 1px solid var(--border, #d9e2e2); }
+.workspace-resource h4 { margin: 0; }
+.workspace-resource p { margin-block: .55rem; }
+.workspace-resource progress { width: 100%; height: .5rem; accent-color: var(--accent, #397461); }
+.workspace-resource details { margin-top: .8rem; }
+.workspace-resource form { display: flex; align-items: end; gap: .75rem; margin-block: .75rem; }
+.workspace-tasks { list-style: none; padding: 0; margin: 0; }
+.workspace-tasks li { padding: 1rem 0; border-bottom: 1px solid var(--border, #d9e2e2); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .6rem; overflow-wrap: anywhere; }
+.workspace-tasks small, .workspace-tasks details, .workspace-tasks p { grid-column: 1/-1; }
+.workspace-tasks pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 20rem; overflow-y: auto; }
+.workspace-state { font-size: .8rem; color: var(--muted, #697680); }
+[data-experience="simple"] .workspace-expert { display: none; }
+.workspace-result { min-width: 0; }
+.workspace-result > summary { font-weight: 600; }
+.workspace-result-file { padding: 1rem; margin: .75rem 0; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); min-width: 0; }
+.workspace-result-file h5 { margin: 0 0 .3rem; font-size: .95rem; }
+.workspace-result-file small { display: block; margin-bottom: .75rem; color: var(--muted); }
+.workspace-result-file img { display: block; max-width: 100%; max-height: 32rem; object-fit: contain; margin-top: 1rem; }
+.workspace-result-table { overflow: auto; max-width: 100%; margin-top: .75rem; }
+.workspace-result-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+.workspace-result-table th, .workspace-result-table td { padding: .6rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; max-width: 30rem; overflow-wrap: anywhere; }
+.workspace-result-table th { background: var(--surface-2); }
+.workspace-result-fields { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(0, 3fr); gap: .65rem 1rem; margin: 1rem 0 0; }
+.workspace-result-fields dt { color: var(--muted); text-transform: capitalize; }
+.workspace-result-fields dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.workspace-result-text { font-family: inherit; line-height: 1.6; margin: 1rem 0 0; }
+.workspace-human-completion { display: grid; gap: .75rem; padding: .75rem 0; }
+.workspace-human-completion label { display: grid; gap: .5rem; }
+.workspace-human-completion textarea { width: 100%; resize: vertical; font-weight: 400; }
+.workspace-human-completion button { justify-self: start; }
+.workspace-next-steps { padding: 1rem; margin: 1rem 0; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); }
+.workspace-next-steps h4 { margin-top: 0; }
+.project-local-drafts { border-top: 1px solid var(--border, #d9e2e2); }
+@media (max-width: 620px) {
+  .workspace-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .workspace-create { grid-template-columns: minmax(0,1fr); }
+  .workspace-toolbar, .workspace-section-heading { align-items: flex-start; gap: .7rem; }
+  .workspace-resource form { flex-direction: column; align-items: stretch; }
+}
+
+.project-plan-editor { max-width: 66rem; }
+.plan-fields { border: 0; padding: 0; margin: 0; display: grid; gap: 1.25rem; min-width: 0; }
+.plan-fields textarea, .plan-fields select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; }
+.plan-fields textarea { resize: vertical; min-height: 5.5rem; padding: .7rem; }
+.plan-fields input, .plan-fields select { padding: .55rem; }
+.plan-fields h4 { margin-block: .5rem .8rem; }
+.plan-milestone { display: grid; grid-template-columns: minmax(0,1fr) 11rem auto; align-items: end; gap: .8rem; margin-block: .8rem; }
+.plan-task { padding: 1rem; margin-bottom: .9rem; border: 1px solid var(--border, #d9e2e2); border-radius: .75rem; }
+.plan-task-controls { display: flex; gap: 1rem; margin-block: .8rem; }
+.plan-task-controls label { flex: 1; }
+.plan-task details label { margin-block: .8rem; }
+.plan-fields > button { justify-self: start; }
+@media (max-width: 620px) {
+  .plan-milestone { grid-template-columns: minmax(0,1fr); }
+  .plan-task-controls { flex-direction: column; gap: .65rem; }
+}
+
+/* The scientific workspace is reachable without revealing model identities in chat. */
+.research-workspace { height: calc(100dvh - 8rem); min-height: 32rem; min-width: 0; }
+.research-workspace > #research-workbench { height: 100%; min-height: 0; }
+#imbra-app[data-experience="simple"] #main-content:has(#panel-research:not([hidden])) { max-width: none; padding: 1.5rem; }
+@media (max-width: 760px) {
+  #imbra-app[data-experience="simple"] #main-content:has(#panel-research:not([hidden])) { padding: 1rem; }
+  .research-workspace { height: calc(100dvh - 12rem); }
+}
+
+/* An explicit model choice remains visible and changeable in Simple view. */
+#imbra-app[data-experience="simple"][data-model-override="true"] .messenger-route #route-pick { display:inline-block; background:transparent; border:1px solid var(--border); color:var(--text-2); box-shadow:none; min-height:0; padding:3px 7px; font-size:11px; font-weight:400; }
+#imbra-app[data-experience="simple"][data-model-override="true"] #route-options:not([hidden]) { display:block; }
+#imbra-app[data-model-override="true"] #route-pick:not(:disabled)::after { content:" ▾"; }
+
+/* Compact plan summaries keep large projects readable before any editor is opened. */
+.project-plan-editor details.plan-task { padding:0; margin-bottom:.55rem; }
+.project-plan-editor .plan-task > summary { display:grid; grid-template-columns:.65rem minmax(0,1fr); gap:4px 8px; cursor:pointer; padding:.8rem 1rem; font-size:.85rem; }
+.project-plan-editor .plan-task > summary strong { grid-column:2; font-weight:550; overflow-wrap:anywhere; }
+.project-plan-editor .plan-task > summary span { grid-column:2; display:block; margin:0; font-size:.75rem; color:var(--text-2); }
+.project-plan-editor .plan-task > summary small { grid-column:2; display:block; margin:0; color:var(--text-3); overflow-wrap:anywhere; }
+.project-plan-editor .plan-task-editor { padding:1rem; border-top:1px solid var(--border); }
+.project-plan-editor .plan-task[hidden] { display:none; }
+
+.project-plan-editor .plan-task > summary small:empty { display:none; }
+
+.project-plan-editor { container-type:inline-size; }
+@container (max-width: 580px) {
+  .project-plan-editor .plan-milestone { grid-template-columns:minmax(0,1fr); }
+  .project-plan-editor .plan-task-controls { flex-direction:column; }
+}
+
+.file-preview-title { font-size:13px; line-height:1.5; margin:8px 0 12px; overflow-wrap:anywhere; }
+@media (min-width: 1000px) {
+  #imbra-app .messenger:not([hidden]):has(.workbench-column.is-file-preview) { display:flex; flex-direction:row; }
+  #imbra-app .messenger:has(.workbench-column.is-file-preview) .messenger-main { flex:1 1 0; min-width:0; }
+  #imbra-app .messenger:has(.workbench-column.is-file-preview) .workbench-column { box-sizing:border-box; flex-basis:42%; min-width:280px; max-width:calc((100% - min(var(--history-width, 240px), 35%)) / 2); max-height:none; border-left:1px solid var(--border); border-bottom:0; padding:0 10px; }
+  #imbra-app .messenger:has(.workbench-column.is-file-preview) #workbench-divider { display:block; }
+}
+/* A table that holds somebody's data keeps its headers as written. The app's capitalised headers turned
+   "µS/cm" into "ΜS/CM" and "mS" into "MS": another unit, in the one place a reader checks it. */
+.scientific-table th, .claim-table th, .dv-table th, .sheet-grid th, .wb-answer-table th { text-transform: none; letter-spacing: normal; }

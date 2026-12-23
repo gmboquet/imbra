@@ -1,0 +1,21 @@
+{
+  "questions.ask": "提问",
+  "questions.askPlaceholder": "这试图确立什么？",
+  "questions.assess": "记录当前信念",
+  "questions.assessPlaceholder": "当前相信什么，依据是什么",
+  "questions.challenges": "反对观点：{refs}",
+  "questions.count": "{count} 个问题 · {open} 个未解决",
+  "questions.failed": "无法读取问题：{why}",
+  "questions.history": "此前的信念",
+  "questions.loading": "正在读取该工作区正在探索的问题…",
+  "questions.name": "问题",
+  "questions.noRoute": "该工作区无法记录问题：其所在连接没有设置问题路由。这与尚未提出任何问题不同。",
+  "questions.nothingYet": "尚未记录任何问题。一个案例包含一个问题；此处用于记录调查实际正在探索的多个问题。",
+  "questions.onOldEvidence": "基于工作区已不再使用的证据进行评估",
+  "questions.stateAnswered": "已回答",
+  "questions.stateOpen": "未解决",
+  "questions.stateWithdrawn": "已撤回",
+  "questions.supersededCount": "保留 {count} 条早期评估",
+  "questions.supports": "依据 {refs}",
+  "questions.unassessed": "尚未对此进行评估。这并不意味着答案未知。"
+}

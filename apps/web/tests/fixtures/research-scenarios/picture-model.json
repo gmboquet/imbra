@@ -1,0 +1,311 @@
+{
+  "scenario": "picture-model",
+  "describes": "Synthetic gateway scenario for picture-model.",
+  "client": {
+    "message": "@synthetic-plotter A synthetic cross section"
+  },
+  "command": {
+    "command_type": "problem.submit",
+    "payload": {
+      "objective": "A synthetic cross section",
+      "model": "synthetic-plotter",
+      "model_operation": "image_generation",
+      "acceptance": {
+        "confidence_target": 0.9,
+        "requires_evidence": false
+      },
+      "execution_environment": {
+        "protocol": "imbra.execution/1",
+        "profile": "native",
+        "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+        "approval": "manual"
+      }
+    }
+  },
+  "outcome": {
+    "refused": null,
+    "ran_on": [],
+    "execution": "done",
+    "result": "satisfied"
+  },
+  "signature": [
+    "problem.submitted:execution_environment,idempotency_key,objective,persona,problem_id",
+    "model_selected:because,model,provider",
+    "image.progress:summary",
+    "assistant.completed:artifact_labels,text",
+    "run.finished:status,terminal"
+  ],
+  "events": [
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-picture-model-0",
+      "stream_id": "daemon",
+      "sequence": 0,
+      "event_type": "problem.submitted",
+      "subject_id": "run-picture-model",
+      "subject_revision": 1,
+      "occurred_at": "2030-01-01T00:00:00.000Z",
+      "payload": {
+        "execution_environment": {
+          "protocol": "imbra.execution/1",
+          "profile": "native",
+          "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+          "approval": "manual",
+          "kind": "native",
+          "label": "Native sandbox"
+        },
+        "idempotency_key": "problem.submit:picture-model",
+        "objective": "A synthetic cross section",
+        "persona": null,
+        "problem_id": "problem-picture-model"
+      },
+      "artifacts": [],
+      "causation_id": "command-picture-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-picture-model-1",
+      "stream_id": "daemon",
+      "sequence": 1,
+      "event_type": "model_selected",
+      "subject_id": "run-picture-model",
+      "subject_revision": 2,
+      "occurred_at": "2030-01-01T00:00:01.000Z",
+      "payload": {
+        "because": "selected by name",
+        "model": "synthetic-plotter",
+        "provider": "local"
+      },
+      "artifacts": [],
+      "causation_id": "command-picture-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-picture-model-2",
+      "stream_id": "daemon",
+      "sequence": 2,
+      "event_type": "image.progress",
+      "subject_id": "run-picture-model",
+      "subject_revision": 3,
+      "occurred_at": "2030-01-01T00:00:02.000Z",
+      "payload": {
+        "summary": "Preparing a synthetic diagram."
+      },
+      "artifacts": [],
+      "causation_id": "command-picture-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-picture-model-3",
+      "stream_id": "daemon",
+      "sequence": 3,
+      "event_type": "assistant.completed",
+      "subject_id": "run-picture-model",
+      "subject_revision": 4,
+      "occurred_at": "2030-01-01T00:00:03.000Z",
+      "payload": {
+        "artifact_labels": {
+          "3f6fcfc3b171ed8cdd22dab3550a22f1979b46655407ee64cb0fdb4f51fc76d2": "synthetic.png"
+        },
+        "text": "Generated a cross section."
+      },
+      "artifacts": [
+        {
+          "artifact_id": "3f6fcfc3b171ed8cdd22dab3550a22f1979b46655407ee64cb0fdb4f51fc76d2",
+          "schema_id": "mixle-agent://image/generated/1",
+          "schema_version": "1.0.0",
+          "content_sha256": "3f6fcfc3b171ed8cdd22dab3550a22f1979b46655407ee64cb0fdb4f51fc76d2",
+          "media_type": "image/png",
+          "revision": 1,
+          "size_bytes": 39
+        }
+      ],
+      "causation_id": "command-picture-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-picture-model-4",
+      "stream_id": "daemon",
+      "sequence": 4,
+      "event_type": "run.finished",
+      "subject_id": "run-picture-model",
+      "subject_revision": 5,
+      "occurred_at": "2030-01-01T00:00:04.000Z",
+      "payload": {
+        "status": "satisfied",
+        "terminal": "done"
+      },
+      "artifacts": [],
+      "causation_id": "command-picture-model",
+      "correlation_id": null,
+      "extensions": {}
+    }
+  ],
+  "workbench": {
+    "schema_version": "1.0.0",
+    "session": {
+      "schema_version": "1.0.0",
+      "session_id": "session-picture-model",
+      "principal_id": "user:person",
+      "created_at": "2030-01-01T00:00:00.000Z",
+      "expires_at": "2030-01-01T01:00:00.000Z",
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [
+          "workspace:synthetic-picture-model"
+        ],
+        "writable_scopes": [
+          "workspace:synthetic-picture-model"
+        ],
+        "allowed_effects": [
+          "pure",
+          "read",
+          "write",
+          "external"
+        ],
+        "approvals": []
+      },
+      "event_cursor": "daemon:4",
+      "extensions": {
+        "imbra.app:credentials": [
+          {
+            "provider": "alpha-provider",
+            "default_model": "alpha",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          },
+          {
+            "provider": "beta-provider",
+            "default_model": "beta",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          }
+        ],
+        "imbra.app:default_binding": {
+          "provider": "alpha-provider",
+          "model": "alpha",
+          "usable": true,
+          "because": null
+        },
+        "imbra.app:execution_environments": {
+          "automatic_host_approval": true,
+          "default_profile": "native",
+          "live_approval": true,
+          "profiles": [
+            {
+              "available": true,
+              "id": "native",
+              "kind": "native",
+              "label": "Native sandbox",
+              "reason": "Synthetic test profile.",
+              "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2"
+            }
+          ],
+          "protocol": "imbra.execution/1",
+          "working_directory": true
+        }
+      }
+    },
+    "problem": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-picture-model",
+      "objective": "A synthetic cross section",
+      "output_schema": "mixle-agent://result/text/1",
+      "acceptance": {
+        "terminal": "done"
+      },
+      "evidence": [],
+      "inputs": [],
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [],
+        "writable_scopes": [],
+        "allowed_effects": [
+          "pure"
+        ],
+        "approvals": []
+      },
+      "budget": {
+        "wall_seconds": 0,
+        "cpu_seconds": 0,
+        "accelerator_seconds": 0,
+        "memory_bytes": 0,
+        "storage_bytes": 0,
+        "network_bytes": 0,
+        "tokens": 0,
+        "cost": 0,
+        "child_depth": 2
+      },
+      "parent_problem_id": null,
+      "extensions": {}
+    },
+    "program": {
+      "schema_version": "1.0.0",
+      "program_id": "program-run-picture-model",
+      "problem_id": "problem-picture-model",
+      "nodes": [
+        {
+          "node_id": "respond",
+          "operation": "respond",
+          "capability": null,
+          "dependencies": [],
+          "input_refs": [],
+          "child_problem": null,
+          "terminal": true
+        }
+      ],
+      "architecture_epoch": "synthetic",
+      "revision": 1,
+      "parent_program_sha256": null
+    },
+    "execution": {
+      "run_id": "run-picture-model",
+      "revision": 2,
+      "status": "done",
+      "work": [
+        {
+          "work_id": "work-run-picture-model",
+          "node_id": "picture",
+          "status": "unchecked",
+          "progress": 1,
+          "worker": "synthetic-plotter"
+        }
+      ]
+    },
+    "result": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-picture-model",
+      "status": "satisfied",
+      "output": {
+        "artifact_id": "3f6fcfc3b171ed8cdd22dab3550a22f1979b46655407ee64cb0fdb4f51fc76d2",
+        "schema_id": "mixle-agent://image/generated/1",
+        "schema_version": "1.0.0",
+        "content_sha256": "3f6fcfc3b171ed8cdd22dab3550a22f1979b46655407ee64cb0fdb4f51fc76d2",
+        "media_type": "image/png",
+        "revision": 1,
+        "size_bytes": 39
+      },
+      "evidence": [],
+      "limitations": [],
+      "unresolved": [],
+      "run_id": "run-picture-model"
+    },
+    "approvals": []
+  }
+}

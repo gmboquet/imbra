@@ -1,0 +1,13 @@
+{
+  "readers.allKinds": "所有檔案類型：這裡可以讀取 {total} 種中的 {readable} 種",
+  "readers.automatic": "自動",
+  "readers.automaticNamed": "自動 · {model}",
+  "readers.failed": "無法儲存該讀取器。",
+  "readers.heading": "讀取器",
+  "readers.lead": "你加入的每種檔案都會以這裡設定的模型讀取。要以其他模型重新讀取某個檔案，請在「資料庫 › 檔案」中選擇它。",
+  "readers.noPictureReader": "這台機器上還沒有能讀取圖片的模型。請在本機執行環境中拉取一個視覺模型，或宣告一個可接收圖片的遠端模型。",
+  "readers.pictures": "圖片、影片與圖表",
+  "readers.remoteModel": "{model} · {provider}（遠端）",
+  "readers.saved": "讀取器已儲存。",
+  "readers.saving": "正在儲存…"
+}

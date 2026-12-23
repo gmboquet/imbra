@@ -1,0 +1,21 @@
+ {
+  "case_id": "producer-and-consumer-require-an-exact-common-version",
+  "producer": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "readable_versions": ["2.0.0"],
+    "writable_versions": ["2.0.0"],
+    "understood_extension_namespaces": [],
+    "preserves_unknown_extensions": true
+  },
+  "consumer": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "readable_versions": ["1.0.0"],
+    "writable_versions": ["1.0.0"],
+    "understood_extension_namespaces": [],
+    "preserves_unknown_extensions": true
+  },
+  "required_extension_namespaces": [],
+  "expected": {
+    "error": "no_exact_common_version"
+  }
+}

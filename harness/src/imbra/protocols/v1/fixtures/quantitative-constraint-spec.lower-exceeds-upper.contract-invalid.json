@@ -1,0 +1,8 @@
+{
+  "allowed_values": [],
+  "lower": 1000.0,
+  "lower_inclusive": false,
+  "schema_version": "1.0.0",
+  "upper": 0.0,
+  "upper_inclusive": true
+}

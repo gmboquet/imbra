@@ -1,0 +1,21 @@
+{
+  "content_digest": "not-a-digest",
+  "data_ref": "artifact://sensor-rate-observation",
+  "id": "sensor-rate-obs",
+  "likelihood": {
+    "discrepancy_ref": "knowledge://claim/sensor-discrepancy",
+    "family": "normal",
+    "id": "sensor-rate-likelihood",
+    "observation_ids": [
+      "sensor-rate-obs"
+    ],
+    "parameters": {
+      "sigma": 0.2
+    },
+    "schema_version": "1.0.0"
+  },
+  "measurement_uncertainty": 0.2,
+  "schema_version": "1.0.0",
+  "unit": "kg/s",
+  "value_spec_id": "source-rate"
+}

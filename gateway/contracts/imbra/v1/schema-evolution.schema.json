@@ -1,0 +1,161 @@
+ {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imbra.ai/protocols/v1/schema-evolution.schema.json",
+  "title": "Imbra schema evolution and compatibility conformance values",
+  "$defs": {
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,14})\\.(0|[1-9][0-9]{0,14})\\.(0|[1-9][0-9]{0,14})$"
+    },
+    "namespace": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^: \\t\\n\\r](?:[^:]*[^: \\t\\n\\r])?$"
+    },
+    "schema_support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_id",
+        "readable_versions",
+        "writable_versions",
+        "understood_extension_namespaces",
+        "preserves_unknown_extensions"
+      ],
+      "properties": {
+        "schema_id": {"type": "string", "minLength": 1, "pattern": "^[^ \\t\\n\\r](?:[\\s\\S]*[^ \\t\\n\\r])?$"},
+        "readable_versions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/protocol_version"}
+        },
+        "writable_versions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/protocol_version"}
+        },
+        "understood_extension_namespaces": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/namespace"}
+        },
+        "preserves_unknown_extensions": {"type": "boolean"}
+      }
+    },
+    "negotiated_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_id",
+        "version",
+        "required_extension_namespaces"
+      ],
+      "properties": {
+        "schema_id": {"type": "string", "minLength": 1, "pattern": "^[^ \\t\\n\\r](?:[\\s\\S]*[^ \\t\\n\\r])?$"},
+        "version": {"$ref": "#/$defs/protocol_version"},
+        "required_extension_namespaces": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/namespace"}
+        }
+      }
+    },
+    "negotiation_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "producer",
+        "consumer",
+        "required_extension_namespaces",
+        "expected"
+      ],
+      "properties": {
+        "case_id": {"type": "string", "minLength": 1},
+        "producer": {"$ref": "#/$defs/schema_support"},
+        "consumer": {"$ref": "#/$defs/schema_support"},
+        "required_extension_namespaces": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/namespace"}
+        },
+        "expected": {
+          "oneOf": [
+            {"$ref": "#/$defs/negotiated_schema"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties": {
+                "error": {
+                  "enum": [
+                    "invalid_support",
+                    "schema_mismatch",
+                    "producer_namespace_undeclared",
+                    "consumer_namespace_unsupported",
+                    "consumer_does_not_preserve_extensions",
+                    "no_exact_common_version"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "extension_round_trip_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "extension_field", "document", "expected"],
+      "properties": {
+        "case_id": {"type": "string", "minLength": 1},
+        "extension_field": {"type": "string", "minLength": 1},
+        "document": {"type": "object"},
+        "expected": {"type": "object"}
+      }
+    },
+    "extension_rejection_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "extension_field", "document", "expected"],
+      "properties": {
+        "case_id": {"type": "string", "minLength": 1},
+        "extension_field": {"type": "string", "minLength": 1},
+        "document": {"type": "object"},
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["error"],
+          "properties": {
+            "error": {
+              "enum": [
+                "invalid_extension_namespace",
+                "nfc_key_collision",
+                "unsafe_integer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "versioned_document_rejection_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "document", "expected"],
+      "properties": {
+        "case_id": {"type": "string", "minLength": 1},
+        "document": {"type": "object"},
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["error"],
+          "properties": {
+            "error": {"const": "unsupported_schema_version"}
+          }
+        }
+      }
+    }
+  }
+}

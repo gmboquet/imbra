@@ -1,0 +1,75 @@
+{
+  "label": "Synthetic route-shaped UI fixtures, no live repository actions",
+  "prepare": {
+    "schema_version": "imbra.code-projects/1",
+    "review": {
+      "schema": "imbra.github-publication/1",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "repository": "fixture/preview",
+      "branch": "imbra/check",
+      "base": "main",
+      "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedBase": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedBranch": null,
+      "title": "Exercise reviewed publication",
+      "body": "Synthetic fixture; no network mutation.",
+      "paths": [
+        "README.md"
+      ],
+      "patch": "diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1 +1 @@\n-old\n+reviewed\n",
+      "createdAt": "2026-10-27T04:50:00.000Z",
+      "state": "prepared"
+    }
+  },
+  "uncertain": {
+    "schema_version": "imbra.code-projects/1",
+    "publications": [
+      {
+        "schema": "imbra.github-publication/1",
+        "id": "11111111-1111-4111-8111-111111111111",
+        "repository": "fixture/preview",
+        "branch": "imbra/check",
+        "base": "main",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expectedBase": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "expectedBranch": null,
+        "title": "Exercise reviewed publication",
+        "body": "Synthetic fixture; no network mutation.",
+        "paths": [
+          "README.md"
+        ],
+        "patch": "diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1 +1 @@\n-old\n+reviewed\n",
+        "createdAt": "2026-10-27T04:50:00.000Z",
+        "state": "uncertain"
+      }
+    ]
+  },
+  "publish": {
+    "schema_version": "imbra.code-projects/1",
+    "review": {
+      "schema": "imbra.github-publication/1",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "repository": "fixture/preview",
+      "branch": "imbra/check",
+      "base": "main",
+      "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedBase": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedBranch": null,
+      "title": "Exercise reviewed publication",
+      "body": "Synthetic fixture; no network mutation.",
+      "paths": [
+        "README.md"
+      ],
+      "patch": "diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1 +1 @@\n-old\n+reviewed\n",
+      "createdAt": "2026-10-27T04:50:00.000Z",
+      "state": "published",
+      "pullRequest": {
+        "number": 1,
+        "url": "https://github.com/fixture/preview/pull/1",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "base": "main",
+        "draft": true
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+ {
+  "case_id": "extension-integers-must-be-cross-language-safe",
+  "extension_field": "extensions",
+  "document": {
+    "schema_version": "1.0.0",
+    "record_id": "record:one",
+    "extensions": {
+      "future:unsafe": 9007199254740992
+    }
+  },
+  "expected": {
+    "error": "unsafe_integer"
+  }
+}

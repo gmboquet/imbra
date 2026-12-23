@@ -1,0 +1,22 @@
+{
+  "constraint": null,
+  "dependencies": [],
+  "description": "",
+  "dtype": "float64",
+  "expression": null,
+  "id": "background-rate",
+  "prior": null,
+  "role": "fixed",
+  "schema_version": "1.0.0",
+  "shape": [],
+  "transform": {
+    "kind": "identity",
+    "lower": 0.0,
+    "offset": 0.0,
+    "scale": 1.0,
+    "schema_version": "1.0.0",
+    "upper": 1.0
+  },
+  "unit": "kg/s",
+  "value": 0.1
+}

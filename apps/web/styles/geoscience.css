@@ -1,0 +1,362 @@
+/* ------------------------------------------------------------------------------------ the map
+
+   A stack of georeferenced layers over one frame, not a picture of one. The canvas carries the
+   drawing; the legend carries every fact about it, because a legend is where a reader checks that
+   what they are looking at is what they think it is. */
+
+.wb-map { display: flex; flex-direction: column; gap: 0; }
+.wb-map-registration { align-items: baseline; display: flex; gap: 5px; margin-left: auto; min-width: 0; }
+.wb-map-note { font-size: var(--fs-label); }
+
+.wb-map-stage {
+  background: var(--surface-3);
+  flex: 1 1 auto;
+  min-height: 160px;
+  position: relative;
+}
+.wb-map-canvas { cursor: crosshair; display: block; height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.wb-map-overlay { inset: 0; pointer-events: none; position: absolute; }
+
+.wb-map-scrub {
+  align-items: center;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 3px var(--pad-panel);
+}
+.wb-map-scrub:empty { display: none; }
+.wb-map-slider { flex: 1 1 5rem; min-width: 4rem; }
+
+.wb-map-readout {
+  align-items: baseline;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 0 var(--pad-panel) 3px;
+}
+.wb-map-readout:empty { display: none; }
+.wb-map-readout-cell { align-items: baseline; display: flex; gap: 3px; }
+
+.wb-map-legend {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  max-height: 9rem;
+  overflow-y: auto;
+}
+.wb-map-layer {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--fs-data);
+  gap: 4px;
+  padding: 1px var(--pad-panel);
+}
+.wb-map-layer.is-selected { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.wb-map-layer-label { min-width: 0; }
+
+.wb-map-eye {
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 0.6rem;
+  padding: 0 2px;
+}
+.wb-map-eye:hover { color: var(--text); }
+
+.wb-map-swatch { align-self: center; display: inline-block; height: 8px; width: 12px; }
+.wb-map-swatch.is-hillshade { background: linear-gradient(90deg, #3c3c3c, #e0e0e0); }
+.wb-map-swatch.is-raster { background: linear-gradient(90deg, #285a96, #dc9e3c); }
+.wb-map-swatch.is-points { background: var(--error); border-radius: var(--r-full); height: 7px; width: 7px; }
+.wb-map-swatch.is-vector { border: 1.5px dashed var(--accent); height: 7px; }
+.wb-map-swatch.is-mask { background: var(--accent-soft); border: 1px solid var(--accent); }
+/*
+ * An unvalidated derived layer is hatched wherever it appears, legend included.
+ *
+ * A swatch that looks like every other swatch is how a layer that ranks a thing well and delineates
+ * it badly comes to read as a map of that thing.
+ */
+.wb-map-swatch.is-hatched {
+  background: repeating-linear-gradient(45deg, var(--warning) 0 2px, var(--warning-soft) 2px 4px);
+}
+/* One line for the registration note; the legend below carries the same facts at length. */
+.wb-map-note.is-one-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wb-map-registration { flex: 0 1 auto; overflow: hidden; }
+
+/* The sun as a control, per §7.8.5: which way the light falls decides which ridges read as ridges. */
+.wb-map-sun {
+  align-items: center;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  padding: 3px var(--pad-panel);
+}
+.wb-map-sun[hidden] { display: none; }
+.wb-map-sun .wb-input { width: 3.2rem; }
+
+/* The value under the cursor, with the layer named — two rasters have two values at every pixel. */
+.wb-map-hover {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-size: var(--fs-label);
+  padding: 1px 4px;
+  pointer-events: none;
+  position: absolute;
+  white-space: nowrap;
+}
+
+/*
+ * A button's label is one word, whatever script it is in.
+ *
+ * Chinese has no spaces, so a narrow flex button breaks between characters and "追查" came out as two
+ * stacked lines. Every label in the workbench bar is short enough that wrapping it never helps.
+ */
+.wb-bar-button, .wb-tab-handle, .workbench-toggle { white-space: nowrap; }
+
+/* ------------------------------------------------------------------------------------ the well
+
+   Curves against depth, beside what the archive holds. The three availability states are the point:
+   a blank cell cannot say which of them it means. */
+
+.wb-well { display: flex; flex-direction: column; }
+.wb-well-inventory, .wb-well-heads, .wb-well-notes {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px var(--pad-panel) 4px;
+}
+.wb-well-notes { border-bottom: 0; }
+.wb-well-row, .wb-well-head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--fs-data);
+  gap: 4px;
+}
+.wb-well-head.is-selected { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.wb-well-item { min-width: 6rem; }
+.wb-well-value { font-variant-numeric: tabular-nums; }
+.wb-well-source { font-size: var(--fs-label); }
+.wb-well-mnemonic { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.wb-well-label { color: var(--text-2); }
+.wb-well-datum { color: var(--text-3); font-size: var(--fs-label); }
+/* A depth with no datum is not a depth. Marked, not muted. */
+.wb-well-datum.is-unstated { color: var(--error); text-decoration: underline dotted; }
+
+.wb-well-tracks { flex: 1 1 auto; min-height: 140px; position: relative; }
+.wb-well-canvas { display: block; height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+
+/* ------------------------------------------------------------------------------- the matrix
+
+   A table in which no cell can be blank. The two kinds of absence get different glyphs because they
+   are different findings, and a reader scanning a column must tell them apart without reading. */
+
+.wb-matrix { display: flex; flex-direction: column; }
+.wb-matrix-counts { align-items: baseline; display: flex; gap: 4px; margin-left: auto; }
+.wb-matrix-scope { border-bottom: 1px solid var(--border); flex: none; }
+.wb-matrix-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.wb-matrix-grid { display: flex; flex-direction: column; min-width: max-content; }
+.wb-matrix-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) repeat(var(--matrix-columns), minmax(5rem, 1fr));
+}
+.wb-matrix-row.is-head {
+  border-bottom: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.wb-matrix-label {
+  border-right: 1px solid var(--border);
+  font-size: var(--fs-data);
+  overflow: hidden;
+  padding: 2px var(--pad-panel) 2px 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wb-matrix-cell {
+  align-items: baseline;
+  border-right: 1px solid var(--border);
+  display: flex;
+  font-size: var(--fs-data);
+  gap: 3px;
+  min-width: 0;
+  padding: 2px 4px;
+}
+.wb-matrix-cell.is-linked { cursor: pointer; }
+.wb-matrix-cell.is-linked:hover { background: var(--surface-2); }
+.wb-matrix-cell.is-selected { background: var(--accent-soft); }
+.wb-matrix-cell.is-held { background: var(--success-soft); }
+/* Recorded as not done: a fact from the report, so it is quiet rather than alarming. */
+.wb-matrix-cell.is-absent { background: var(--surface-2); color: var(--text-3); }
+/* Not found in what was searched: hatched, because it is a gap in the search and not in the world. */
+.wb-matrix-cell.is-not-found {
+  background: repeating-linear-gradient(45deg, var(--warning-soft) 0 4px, var(--surface) 4px 8px);
+  color: var(--warning);
+}
+.wb-matrix-mark { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.wb-matrix-gaps {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 7rem;
+  overflow-y: auto;
+  padding: 3px var(--pad-panel) 4px;
+}
+.wb-matrix-gap { display: flex; font-size: var(--fs-data); gap: 6px; }
+
+/* The crossplot: every point is two readings from two depths, and the notes say so above the plot. */
+.wb-crossplot { display: flex; flex-direction: column; }
+.wb-crossplot-stage { flex: 1 1 auto; min-height: 140px; position: relative; }
+.wb-crossplot-canvas { display: block; height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.wb-crossplot-notes {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px var(--pad-panel) 4px;
+}
+.wb-crossplot-line { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-data); gap: 4px; }
+
+/* ----------------------------------------------------------------------------------- imagery
+
+   An observation at a magnification, not a picture. The scale is drawn on the image, and its absence
+   is drawn there too — an image without one cannot be measured from and must not look as though it
+   can. Nothing here filters, levels or interpolates: an adjustment to a micrograph edits evidence. */
+
+.wb-imagery { display: flex; flex-direction: column; }
+.wb-imagery-frame {
+  align-items: center;
+  background: var(--surface-3);
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 120px;
+  overflow: hidden;
+  position: relative;
+}
+.wb-imagery-image {
+  display: block;
+  image-rendering: auto;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.wb-imagery-scale {
+  align-items: center;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  bottom: 4px;
+  display: flex;
+  gap: 5px;
+  left: 4px;
+  padding: 1px 4px;
+  position: absolute;
+}
+.wb-imagery-rule { background: var(--text); display: block; height: 3px; }
+.wb-imagery-note { font-size: var(--fs-label); }
+/* A fact nobody recorded is said, not left blank. */
+.wb-imagery-note.is-missing { color: var(--warning); }
+
+.wb-imagery-facts {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 9rem;
+  overflow-y: auto;
+  padding: 3px var(--pad-panel) 4px;
+}
+.wb-imagery-line { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-data); gap: 4px; }
+
+/* Green marks a complete gap report, including a documented reason the run could not proceed. */
+
+.wb-gap { display: flex; flex-direction: column; }
+.wb-gap-card {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px var(--pad-panel) 6px;
+}
+.wb-gap-card:last-child { border-bottom: 0; }
+.wb-gap-card.is-selected { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.wb-gap-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px; }
+.wb-gap-question { font-size: var(--fs-data); margin: 0; }
+/* An incomplete report is not an answer, and says which parts it lacks. */
+.wb-gap-incomplete {
+  background: var(--error-soft);
+  box-shadow: inset 3px 0 0 var(--error);
+  font-size: var(--fs-label);
+  margin: 0;
+  padding: 2px var(--pad-panel);
+}
+.wb-gap-section { display: flex; flex-direction: column; gap: 1px; }
+.wb-gap-list { display: flex; flex-direction: column; gap: 1px; list-style: none; margin: 0; padding: 0; }
+.wb-gap-list li {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--fs-data);
+  gap: 4px;
+}
+.wb-gap-name { font-weight: 560; }
+.wb-gap-gate { color: var(--accent-text); font-size: var(--fs-label); }
+.wb-gap-value { color: var(--text-2); font-size: var(--fs-label); }
+.wb-gap-calls { align-items: baseline; display: flex; flex-wrap: wrap; gap: 3px; }
+
+/* The seismic line. The axis verdict sits above the picture, because a section is believed first. */
+.wb-seismic { display: flex; flex-direction: column; }
+.wb-seismic-stage { flex: 1 1 auto; min-height: 120px; position: relative; }
+.wb-seismic-canvas { display: block; height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.wb-seismic-gain { flex: 0 1 5rem; min-width: 3rem; }
+.wb-seismic-notes {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 9rem;
+  overflow-y: auto;
+  padding: 3px var(--pad-panel) 4px;
+}
+.wb-seismic-line { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-data); gap: 4px; }
+.wb-seismic-name { font-weight: 560; }
+.wb-seismic-note { font-size: var(--fs-label); }
+
+/* The cross-section. What the wells are hung on decides what the picture means, so it is stated. */
+.wb-section { display: flex; flex-direction: column; }
+.wb-section-stage { flex: 1 1 auto; min-height: 140px; position: relative; }
+.wb-section-canvas { display: block; height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.wb-section-notes {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 9rem;
+  overflow-y: auto;
+  padding: 3px var(--pad-panel) 4px;
+}
+.wb-section-line { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-data); gap: 4px; }
+.wb-section-name { font-weight: 560; }

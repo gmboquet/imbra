@@ -1,0 +1,21 @@
+ {
+  "case_id": "consumer-must-understand-required-extension",
+  "producer": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "readable_versions": ["1.0.0"],
+    "writable_versions": ["1.0.0"],
+    "understood_extension_namespaces": ["acme"],
+    "preserves_unknown_extensions": true
+  },
+  "consumer": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "readable_versions": ["1.0.0"],
+    "writable_versions": ["1.0.0"],
+    "understood_extension_namespaces": [],
+    "preserves_unknown_extensions": true
+  },
+  "required_extension_namespaces": ["acme"],
+  "expected": {
+    "error": "consumer_namespace_unsupported"
+  }
+}

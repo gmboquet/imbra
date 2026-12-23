@@ -1,0 +1,76 @@
+{
+  "chat_send": {
+    "schema_version": "1.0.0",
+    "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+    "request": "question-2",
+    "text": "Explain the result.",
+    "recipient": "research",
+    "reply_to": null,
+    "extensions": {}
+  },
+  "chat_submission_result": {
+    "execution": {
+      "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+      "detail": "",
+      "extensions": {},
+      "id": "chat-reply:5f2df343fb015ae55e0a8af26cfd883e4d2d1e69069d18943ca583eaca13eaf8",
+      "identity": "research",
+      "message": "message:18c3dfae3bdb9b89799b75711f461876296669a037ba30978bdbb6d2fe1e844f",
+      "project": "p",
+      "reply": null,
+      "schema_version": "1.0.0",
+      "state": "queued",
+      "task": "p/chat-e650fea7990088ef606d528a886b497afdc273207dcff1b1c63fc4bb15e7d1f9"
+    },
+    "extensions": {},
+    "message": {
+      "author": "alice",
+      "author_kind": "human",
+      "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+      "created_ms": 1788843828391,
+      "id": "message:18c3dfae3bdb9b89799b75711f461876296669a037ba30978bdbb6d2fe1e844f",
+      "kind": "statement",
+      "membership_revision": 1,
+      "participants": [
+        {
+          "binding": "automatic",
+          "id": "imbra",
+          "kind": "assistant",
+          "name": "Imbra"
+        },
+        {
+          "binding": "deployment:v1",
+          "id": "research",
+          "kind": "agent",
+          "name": "Research"
+        }
+      ],
+      "previous_sha256": "ea8c6ef960fda76e85eb78e5550594ffd70100ed8f40728b109cd1cf2d0a1a3d",
+      "recipient": "research",
+      "reply_to": null,
+      "schema_version": "1.0.0",
+      "sequence": 2,
+      "text": "Explain the result."
+    },
+    "schema_version": "1.0.0"
+  },
+  "chat_execution_request": {
+    "schema_version": "1.0.0",
+    "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+    "message": "message:18c3dfae3bdb9b89799b75711f461876296669a037ba30978bdbb6d2fe1e844f",
+    "extensions": {}
+  },
+  "chat_execution": {
+    "chat": "chat:32bb472ee630e08b1b86ef7f51c0ceef35f57c637a82ccd8ddcef1c5420990c6",
+    "detail": "",
+    "extensions": {},
+    "id": "chat-reply:5f2df343fb015ae55e0a8af26cfd883e4d2d1e69069d18943ca583eaca13eaf8",
+    "identity": "research",
+    "message": "message:18c3dfae3bdb9b89799b75711f461876296669a037ba30978bdbb6d2fe1e844f",
+    "project": "p",
+    "reply": "message:f3b037803526f37bc74b4aca837abf356367ac6c02667da2f059fc08fc630a3e",
+    "schema_version": "1.0.0",
+    "state": "published",
+    "task": "p/chat-e650fea7990088ef606d528a886b497afdc273207dcff1b1c63fc4bb15e7d1f9"
+  }
+}

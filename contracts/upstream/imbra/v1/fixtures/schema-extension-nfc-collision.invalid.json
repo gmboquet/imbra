@@ -1,0 +1,15 @@
+{
+  "case_id": "extension-keys-colliding-after-nfc-fail-closed",
+  "extension_field": "extensions",
+  "document": {
+    "schema_version": "1.0.0",
+    "record_id": "record:one",
+    "extensions": {
+      "future:café": 1,
+      "future:café": 2
+    }
+  },
+  "expected": {
+    "error": "nfc_key_collision"
+  }
+}

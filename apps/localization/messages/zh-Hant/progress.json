@@ -1,0 +1,7 @@
+{
+  "progress.failures": "失敗",
+  "progress.phases": "階段",
+  "progress.plan": "計畫",
+  "progress.time": "耗時",
+  "progress.toolTimeNotMeasured": "未測量工具耗時"
+}

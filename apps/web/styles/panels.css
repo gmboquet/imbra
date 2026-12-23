@@ -1,0 +1,403 @@
+/* ---------------------------------------------------------------------------------- progress */
+
+.wb-progress { display: flex; flex-direction: column; gap: 0; }
+.wb-progress-verdict { position: sticky; top: 0; z-index: 1; }
+
+.wb-progress-block {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px var(--pad-panel) 6px;
+}
+.wb-progress-block:last-child { border-bottom: 0; }
+
+.wb-progress-head { align-items: baseline; display: flex; gap: 6px; }
+.wb-progress-head-note {
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  margin-left: auto;
+  text-align: right;
+}
+
+/*
+ * One track, segments proportional to whatever the panel says they are proportional to.
+ *
+ * Ten pixels tall and no rounding: it is a measurement, and a rounded end reads as a bar chart that
+ * has been styled rather than a proportion that has been drawn. `min-width` keeps a one-call segment
+ * visible instead of collapsing it to nothing, which would delete the very thing worth seeing.
+ */
+.wb-strip {
+  background: var(--surface-3);
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+.wb-strip-part { display: block; height: 100%; min-width: 2px; }
+.wb-strip-part.is-good { background: var(--accent); }
+.wb-strip-part.is-warn { background: var(--warning); }
+.wb-strip-part.is-bad { background: var(--error); }
+/* Not a fifth colour: "cannot be told" is hatched, so it cannot be read as a measured quantity. */
+.wb-strip-part.is-none {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--surface-3) 0 3px,
+    var(--border-strong) 3px 6px
+  );
+}
+.wb-strip-part.is-tools { background: var(--accent); }
+.wb-strip-part.is-other { background: var(--text-3); }
+
+.wb-strip-phases .wb-strip-part { box-shadow: inset -1px 0 0 var(--surface); }
+.wb-strip-part.is-done { background: var(--text-2); }
+.wb-strip-part.is-done-with-failures {
+  background: repeating-linear-gradient(45deg, var(--error) 0 4px, var(--error-soft) 4px 8px);
+}
+.wb-strip-part.is-running { background: var(--warning); }
+.wb-strip-part.is-pending { background: var(--surface-3); }
+.wb-strip-part.is-selected { box-shadow: inset 0 0 0 2px var(--accent-text); }
+
+.wb-progress-legend {
+  column-gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 1px;
+}
+.wb-progress-legend-item { align-items: baseline; display: flex; gap: 3px; }
+.wb-progress-legend-text { color: var(--text-2); font-size: var(--fs-label); }
+
+.wb-swatch {
+  align-self: center;
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+}
+.wb-swatch.is-good { background: var(--accent); }
+.wb-swatch.is-warn { background: var(--warning); }
+.wb-swatch.is-bad { background: var(--error); }
+.wb-swatch.is-none {
+  background: repeating-linear-gradient(45deg, var(--surface-3) 0 2px, var(--border-strong) 2px 4px);
+}
+.wb-swatch.is-tools { background: var(--accent); }
+.wb-swatch.is-other { background: var(--text-3); }
+.wb-swatch.is-done { background: var(--text-2); }
+.wb-swatch.is-done-with-failures {
+  background: repeating-linear-gradient(45deg, var(--error) 0 2px, var(--error-soft) 2px 4px);
+}
+.wb-swatch.is-running { background: var(--warning); }
+.wb-swatch.is-pending { background: var(--surface-3); }
+
+.wb-progress-links { display: flex; flex-wrap: wrap; gap: 3px 8px; }
+.wb-progress-link { align-items: baseline; display: inline-flex; gap: 3px; }
+.wb-progress-link.is-selected { background: var(--accent-soft); }
+
+.wb-progress-waiting {
+  align-items: baseline;
+  background: var(--warning-soft);
+  border-top: 1px solid var(--warning-border);
+  display: flex;
+  gap: 6px;
+  padding: 4px var(--pad-panel);
+}
+.wb-progress-waiting-tool { font-size: var(--fs-data); }
+
+/* ---------------------------------------------------------------------------------- evidence */
+
+.wb-evidence { display: flex; flex-direction: column; }
+.wb-ev-block {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px var(--pad-panel) 6px;
+}
+.wb-ev-block:last-child { border-bottom: 0; }
+
+/* Seven columns will not fit a narrow pane. Scrolling them beats dropping the one on the right. */
+.wb-ev-scroll { overflow-x: auto; }
+.wb-ev-table { display: flex; flex-direction: column; min-width: 34rem; }
+.wb-ev-row {
+  align-items: baseline;
+  display: grid;
+  font-size: var(--fs-data);
+  gap: 6px;
+  grid-template-columns: minmax(7rem, 1.6fr) 3.6rem 3.2rem 4rem 4.4rem 5rem minmax(5.5rem, 1fr);
+  padding: 1px 0;
+}
+.wb-ev-row.is-head { border-bottom: 1px solid var(--border); color: var(--text-3); font-size: var(--fs-label); }
+/* No text-transform: the headers are written in their own case, because one of them is σ. */
+.wb-ev-row.is-head .wb-td { letter-spacing: 0.06em; }
+.wb-ev-row.is-linked { cursor: pointer; }
+.wb-ev-row.is-linked:hover { background: var(--surface-2); }
+.wb-ev-row.is-selected { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.wb-ev-row .wb-td { align-items: baseline; display: flex; gap: 3px; min-width: 0; }
+.wb-ev-row .wb-td.is-num { justify-content: flex-end; }
+/*
+ * The two weight columns marked where they disagree.
+ *
+ * Not one of them muted and not either quietly corrected: the whole point of carrying both is that a
+ * reader can see the gap, so the marking says "these two do not match" and says nothing about which
+ * one is right.
+ */
+.wb-ev-row .is-disagreeing { box-shadow: inset 0 -1px 0 var(--warning); color: var(--warning); }
+
+.wb-ev-axis { display: flex; flex-direction: column; gap: 2px; padding: 2px 0; }
+/* Name in a gutter, interval in a track. Drawn over each other neither was readable. */
+.wb-ev-lane { align-items: center; display: grid; gap: 6px; grid-template-columns: 8.5rem 1fr; }
+.wb-ev-lane-label {
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wb-ev-track { display: block; height: 12px; position: relative; }
+.wb-ev-bar { background: var(--text-3); height: 4px; position: absolute; top: 4px; }
+.wb-ev-tick { background: var(--text); height: 12px; position: absolute; top: 0; width: 1px; }
+/* The prior in outline, so it cannot be mistaken for something a tool measured. */
+.wb-ev-lane.is-prior .wb-ev-bar { background: none; box-shadow: inset 0 0 0 1px var(--border-strong); }
+.wb-ev-lane.is-prior .wb-ev-tick { background: var(--border-strong); }
+/* The posterior filled and drawn last, because whether it sits inside the evidence is the question. */
+.wb-ev-lane.is-posterior .wb-ev-bar { background: var(--accent); height: 6px; top: 3px; }
+.wb-ev-lane.is-posterior .wb-ev-tick { background: var(--accent-text); width: 2px; }
+.wb-ev-lane.is-whatif .wb-ev-bar {
+  background: repeating-linear-gradient(45deg, var(--warning) 0 3px, var(--warning-soft) 3px 6px);
+  height: 6px;
+  top: 3px;
+}
+.wb-ev-lane.is-whatif .wb-ev-tick { background: var(--warning); }
+.wb-ev-scale {
+  color: var(--text-3);
+  display: flex;
+  font-size: var(--fs-label);
+  justify-content: space-between;
+  /* Lines up with the track, not with the gutter, or the end labels name the wrong place. */
+  padding-left: calc(8.5rem + 6px);
+}
+
+.wb-ev-steps { display: flex; flex-direction: column; }
+.wb-ev-step {
+  align-items: baseline;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(8rem, 1fr) minmax(9rem, 2fr) 5.5rem;
+}
+.wb-ev-step-name { color: var(--text-2); font-size: var(--fs-label); }
+.wb-ev-step-expr {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-label);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.wb-ev-step-value { font-size: var(--fs-data); text-align: right; }
+
+.wb-ev-checks { display: flex; flex-direction: column; gap: 1px; margin-top: 3px; }
+.wb-ev-check { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-data); gap: 4px; }
+
+.wb-ev-abstain { background: var(--surface-3); height: 10px; position: relative; width: 100%; }
+.wb-ev-abstain-fill { background: var(--accent); display: block; height: 100%; }
+.wb-ev-abstain-fill.is-over { background: var(--error); }
+/* The threshold as a line across the track: a rule is a place on the axis, not a colour. */
+.wb-ev-abstain-threshold {
+  background: var(--text);
+  height: 16px;
+  position: absolute;
+  top: -3px;
+  width: 2px;
+}
+.wb-ev-abstain-line { align-items: baseline; display: flex; gap: 6px; }
+.wb-ev-withheld {
+  background: var(--error-soft);
+  box-shadow: inset 3px 0 0 var(--error);
+  font-size: var(--fs-data);
+  margin: 0;
+  padding: 4px var(--pad-panel);
+}
+.wb-ev-flagged { display: flex; font-size: var(--fs-data); gap: 6px; justify-content: space-between; }
+
+.wb-ev-whatif-fields { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.wb-ev-whatif-fields .wb-field { gap: 3px; }
+.wb-ev-whatif {
+  align-items: baseline;
+  background: var(--warning-soft);
+  box-shadow: inset 3px 0 0 var(--warning);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--fs-data);
+  gap: 6px;
+  padding: 3px var(--pad-panel);
+}
+
+/* ------------------------------------------------------------------------------- computation */
+
+.wb-comp { display: flex; flex-direction: column; }
+.wb-comp-row {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px var(--pad-panel) 6px;
+  /* So the columns below can ask about this row's width rather than the window's. */
+  container-type: inline-size;
+}
+.wb-comp-row:last-child { border-bottom: 0; }
+.wb-comp-row.is-selected { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+/* A failed derivation stays on the page. Marked, and still legible: it is part of what happened. */
+.wb-comp-row.is-failed { background: var(--error-soft); }
+.wb-comp-row.is-superseded { opacity: 0.85; }
+
+.wb-comp-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px; }
+.wb-comp-id { font-size: var(--fs-data); }
+.wb-comp-refusal {
+  color: var(--error);
+  font-size: var(--fs-data);
+  margin: 0;
+}
+
+/*
+ * Three columns, and all three always present.
+ *
+ * They stack below 34rem rather than crushing: operands, operator and result are the whole
+ * derivation, and a column squeezed to nothing is one of the three going missing.
+ *
+ * A *container* query, not a media query. The first version asked the viewport, which is 800 pixels
+ * wide while this panel is 284 — so a docked panel went on rendering three columns at 95, 80 and 73
+ * pixels, which is the crushing the rule was written to prevent. A panel in a dock has no relationship
+ * to the window's width and must never ask about it.
+ */
+.wb-comp-three { display: grid; gap: 4px 10px; grid-template-columns: 1fr; }
+@container (min-width: 34rem) {
+  .wb-comp-three { grid-template-columns: 1.3fr 1.1fr 1fr; }
+}
+.wb-comp-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.wb-comp-operand { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-data); gap: 3px; }
+.wb-comp-operand-name { color: var(--text-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.wb-comp-operand-values { font-size: var(--fs-data); }
+.wb-comp-operand-from { align-items: baseline; display: flex; flex-wrap: wrap; gap: 2px; }
+.wb-comp-operand-from .wb-link.is-selected { background: var(--accent-soft); }
+
+.wb-comp-operator { font-size: var(--fs-data); }
+.wb-comp-expression {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-label);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.wb-comp-units { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-label); gap: 3px; }
+
+.wb-comp-result { align-items: baseline; display: flex; font-size: var(--fs-data); gap: 3px; }
+.wb-comp-check { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-label); gap: 3px; }
+.wb-comp-holdout { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--fs-label); gap: 3px; }
+/* Kept, greyed, labelled. A law the tool threw out is a result about the run, not an absence. */
+.wb-comp-holdout.is-rejected { opacity: 0.75; text-decoration: line-through solid var(--error) 1px; }
+.wb-comp-holdout.is-rejected .wb-chip { text-decoration: none; }
+
+.wb-comp-plot { height: 64px; margin-top: 2px; position: relative; width: 100%; }
+.wb-comp-canvas { display: block; height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.wb-comp-dots { inset: 0; position: absolute; }
+.wb-comp-dot {
+  background: var(--accent);
+  border: 0;
+  cursor: pointer;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  padding: 0;
+  position: absolute;
+  width: 5px;
+}
+.wb-comp-dot:hover { box-shadow: 0 0 0 2px var(--accent-soft); }
+.wb-comp-dot.is-selected { background: var(--accent-text); box-shadow: 0 0 0 3px var(--accent-soft); }
+.wb-comp-scale { color: var(--text-3); display: flex; font-size: var(--fs-label); justify-content: space-between; }
+/* A level whose repeated computations returned different answers, marked on the point itself. */
+.wb-comp-dot.is-disagreeing { background: var(--error); box-shadow: 0 0 0 2px var(--error-soft); }
+
+/* -------------------------------------------------------------------------- the knowledge graph */
+
+.wb-graph { display: flex; flex-direction: column; gap: 3px; height: 100%; min-height: 0; padding: 4px 0; }
+.wb-graph-bar { align-items: center; display: flex; gap: 6px; padding: 0 var(--pad-panel); }
+.wb-graph-scrub { flex: 1 1 6rem; min-width: 4rem; }
+
+.wb-graph-stage {
+  flex: 1 1 auto;
+  min-height: 180px;
+  position: relative;
+}
+.wb-graph-canvas { display: block; height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.wb-graph-nodes { inset: 0; position: absolute; }
+
+/*
+ * A node is a button, not a shape on a canvas.
+ *
+ * Forty-three of them is nothing for the DOM, and it means every stored fact is reachable by keyboard,
+ * announced by a screen reader, and visible to a test. The edges are the only thing on the canvas,
+ * because a line is not something anybody needs to focus.
+ */
+/*
+ * `.workbench button` squares every button in the workspace at 2px, and beats a bare class on
+ * specificity — so these drew as 13-pixel squares. A graph of squares is not wrong so much as
+ * unreadable: the node's size carries the payload's size, and a square reads as a swatch.
+ */
+.wb-graph-nodes .wb-graph-node {
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  cursor: pointer;
+  padding: 0;
+  position: absolute;
+  transition: box-shadow var(--fast), opacity var(--fast);
+}
+.wb-graph-node:hover { box-shadow: 0 0 0 3px var(--accent-soft); }
+.wb-graph-node:focus-visible { box-shadow: var(--ring); outline: none; }
+.wb-graph-node.is-selected { background: var(--accent); border-color: var(--accent-text); }
+.wb-graph-node.is-related { background: var(--accent-soft); border-color: var(--accent); }
+/* Dimmed, never hidden: a node with no relation to the selection is still in the store. */
+.wb-graph-node.is-dimmed { opacity: 0.28; }
+.wb-graph-node.is-linked { box-shadow: 0 0 0 3px var(--warning-soft); }
+/* Written by this run and read back by it — the round trip, marked on the node it happened to. */
+.wb-graph-node.is-roundtrip { border-color: var(--warning); border-width: 2px; }
+.wb-graph-node.is-unchanged { border-style: dashed; }
+
+.wb-graph-label {
+  color: var(--text-2);
+  font-size: var(--fs-label);
+  left: 50%;
+  position: absolute;
+  top: 100%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  /* The label must never eat the click meant for the node underneath it. */
+  pointer-events: none;
+}
+.wb-graph-node.is-dimmed .wb-graph-label { opacity: 0; }
+/*
+ * Too many nodes for the room: names come off, and come back on hover and for the selection.
+ *
+ * Nothing is lost — the whole description is in the node's title and aria-label — and what is gained
+ * is being able to see the graph at all.
+ */
+.wb-graph-schema { margin-right: 3px; }
+.wb-graph-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+/* Tight: the schema name goes, the id stays — the id is the identity. */
+.wb-graph-nodes.is-tight .wb-graph-schema { display: none; }
+/* Crowded: nothing on the page but the nodes themselves. */
+.wb-graph-nodes.is-crowded .wb-graph-label { display: none; }
+/* And at every tier the whole name comes back for what is hovered, focused or selected. */
+.wb-graph-node:hover .wb-graph-label,
+.wb-graph-node:focus-visible .wb-graph-label,
+.wb-graph-node.is-selected .wb-graph-label,
+.wb-graph-node.is-related .wb-graph-label {
+  background: var(--surface);
+  display: block;
+  padding: 0 2px;
+  z-index: 2;
+}
+.wb-graph-node:hover .wb-graph-schema,
+.wb-graph-node:focus-visible .wb-graph-schema,
+.wb-graph-node.is-selected .wb-graph-schema,
+.wb-graph-node.is-related .wb-graph-schema { display: inline; }
+
+.wb-graph-cycles { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px; padding: 0 var(--pad-panel); }

@@ -1,0 +1,19 @@
+{
+  "name": "Imbra scientific workbench",
+  "short_name": "Imbra",
+  "description": "State a typed problem, watch the program that answers it, and inspect every result against the evidence and the limits behind it.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7f6",
+  "theme_color": "#f6f7f6",
+  "categories": ["productivity", "science", "utilities"],
+  "icons": [
+    { "src": "./brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

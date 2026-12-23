@@ -1,0 +1,20 @@
+{
+  "allowed_effects": [
+    "pure",
+    "read",
+    "write"
+  ],
+  "approvals": [
+    "approval:write:owner-1"
+  ],
+  "principals": [
+    "worker:a",
+    "worker:a"
+  ],
+  "readable_scopes": [
+    "knowledge:public"
+  ],
+  "writable_scopes": [
+    "result:project"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "observation_id": "observation-local-01",
+  "captured_at": "2026-07-17T08:30:00Z",
+  "quantity": "water_level",
+  "value": 14.28,
+  "unit": "m",
+  "notes": "Manual field reading",
+  "latitude": 31.2304,
+  "longitude": 121.4737,
+  "consent": "project_only",
+  "attachment_ids": [],
+  "sync_state": "pending",
+  "expected_revision": null,
+  "extensions": {
+    "imbra.field:instrument": "staff-gauge"
+  }
+}

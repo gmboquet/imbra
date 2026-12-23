@@ -1,0 +1,519 @@
+{
+  "scenario": "evidence-required",
+  "describes": "Synthetic gateway scenario for evidence-required.",
+  "client": {
+    "message": "Summarise the column, with evidence?"
+  },
+  "command": {
+    "command_type": "problem.submit",
+    "payload": {
+      "objective": "Summarise the column, with evidence?",
+      "acceptance": {
+        "confidence_target": 0.9,
+        "requires_evidence": true
+      },
+      "execution_environment": {
+        "protocol": "imbra.execution/1",
+        "profile": "native",
+        "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+        "approval": "manual"
+      }
+    }
+  },
+  "outcome": {
+    "refused": null,
+    "ran_on": [
+      [
+        "alpha-provider",
+        "alpha"
+      ]
+    ],
+    "execution": "done",
+    "result": "satisfied"
+  },
+  "signature": [
+    "problem.submitted:execution_environment,idempotency_key,objective,persona,problem_id",
+    "context_manifest:budget_tokens,compiled_at,conversation_run_ids,excluded,included,over_budget_by,preamble_basis,preamble_tokens_estimate,receiving_model,reserve_tokens,retrieval_scope,total_tokens,window_basis,window_tokens",
+    "context_change:entered,left,retreated,tokens_after,tokens_before,unchanged_count",
+    "model_selected:because,model,provider",
+    "step:step,type",
+    "usage:type,usage",
+    "tool_call(read):id,input,name,type",
+    "tool_result(read):id,name,output,type",
+    "step:step,type",
+    "assistant_text:text,type",
+    "usage:type,usage",
+    "done:reason,type",
+    "assistant.completed:artifact_labels,text",
+    "run.finished:limitations,status,terminal"
+  ],
+  "events": [
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-0",
+      "stream_id": "daemon",
+      "sequence": 0,
+      "event_type": "problem.submitted",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 1,
+      "occurred_at": "2030-01-01T00:00:00.000Z",
+      "payload": {
+        "execution_environment": {
+          "protocol": "imbra.execution/1",
+          "profile": "native",
+          "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+          "approval": "manual",
+          "kind": "native",
+          "label": "Native sandbox"
+        },
+        "idempotency_key": "problem.submit:evidence-required",
+        "objective": "Summarise the column, with evidence?",
+        "persona": null,
+        "problem_id": "problem-evidence-required"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-1",
+      "stream_id": "daemon",
+      "sequence": 1,
+      "event_type": "context_manifest",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 2,
+      "occurred_at": "2030-01-01T00:00:01.000Z",
+      "payload": {
+        "budget_tokens": 8192,
+        "compiled_at": "2030-01-01T00:00:01.000Z",
+        "conversation_run_ids": [],
+        "excluded": [],
+        "included": [
+          {
+            "kind": "instruction",
+            "label": "your message",
+            "tokens": 9,
+            "transformation": "passed whole",
+            "content_hash": "e94e763d5caaa5d56754eee427867a6b2c1aa4c5d3acf575bbb693bd4d4f61a6"
+          }
+        ],
+        "over_budget_by": 0,
+        "preamble_basis": "default",
+        "preamble_tokens_estimate": 1024,
+        "receiving_model": "alpha",
+        "reserve_tokens": 1024,
+        "retrieval_scope": {
+          "mode": "workspace"
+        },
+        "total_tokens": 9,
+        "window_basis": "class",
+        "window_tokens": 10240
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-2",
+      "stream_id": "daemon",
+      "sequence": 2,
+      "event_type": "context_change",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 3,
+      "occurred_at": "2030-01-01T00:00:02.000Z",
+      "payload": {
+        "entered": [
+          {
+            "kind": "instruction",
+            "label": "your message",
+            "tokens": 9,
+            "transformation": "passed whole",
+            "contentHash": "e94e763d5caaa5d56754eee427867a6b2c1aa4c5d3acf575bbb693bd4d4f61a6"
+          }
+        ],
+        "left": [],
+        "retreated": [],
+        "tokens_after": 9,
+        "tokens_before": 0,
+        "unchanged_count": 0
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-3",
+      "stream_id": "daemon",
+      "sequence": 3,
+      "event_type": "model_selected",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 4,
+      "occurred_at": "2030-01-01T00:00:03.000Z",
+      "payload": {
+        "because": "the configured default",
+        "model": "alpha",
+        "provider": "alpha-provider"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-4",
+      "stream_id": "daemon",
+      "sequence": 4,
+      "event_type": "step",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 5,
+      "occurred_at": "2030-01-01T00:00:04.000Z",
+      "payload": {
+        "step": 1,
+        "type": "step"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-5",
+      "stream_id": "daemon",
+      "sequence": 5,
+      "event_type": "usage",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 6,
+      "occurred_at": "2030-01-01T00:00:05.000Z",
+      "payload": {
+        "type": "usage",
+        "usage": {}
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-6",
+      "stream_id": "daemon",
+      "sequence": 6,
+      "event_type": "tool_call",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 7,
+      "occurred_at": "2030-01-01T00:00:06.000Z",
+      "payload": {
+        "id": "alpha-call-1-1",
+        "input": {
+          "path": "synthetic/reports/column-a.md"
+        },
+        "name": "read",
+        "type": "tool_call"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-7",
+      "stream_id": "daemon",
+      "sequence": 7,
+      "event_type": "tool_result",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 8,
+      "occurred_at": "2030-01-01T00:00:07.000Z",
+      "payload": {
+        "id": "alpha-call-1-1",
+        "name": "read",
+        "output": "     1\t# Synthetic column A\n     2\tTwo sand beds are separated by a 3 m clay interval.",
+        "type": "tool_result"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-8",
+      "stream_id": "daemon",
+      "sequence": 8,
+      "event_type": "step",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 9,
+      "occurred_at": "2030-01-01T00:00:08.000Z",
+      "payload": {
+        "step": 2,
+        "type": "step"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-9",
+      "stream_id": "daemon",
+      "sequence": 9,
+      "event_type": "assistant_text",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 10,
+      "occurred_at": "2030-01-01T00:00:09.000Z",
+      "payload": {
+        "text": "Two sand beds enclose 3 m of clay (synthetic/reports/column-a.md, line 2).",
+        "type": "assistant_text"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-10",
+      "stream_id": "daemon",
+      "sequence": 10,
+      "event_type": "usage",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 11,
+      "occurred_at": "2030-01-01T00:00:10.000Z",
+      "payload": {
+        "type": "usage",
+        "usage": {}
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-11",
+      "stream_id": "daemon",
+      "sequence": 11,
+      "event_type": "done",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 12,
+      "occurred_at": "2030-01-01T00:00:11.000Z",
+      "payload": {
+        "reason": "end",
+        "type": "done"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-12",
+      "stream_id": "daemon",
+      "sequence": 12,
+      "event_type": "assistant.completed",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 13,
+      "occurred_at": "2030-01-01T00:00:12.000Z",
+      "payload": {
+        "artifact_labels": {
+          "6ebfd6372507c327f555ba5f40d3b3ebcb6444b94becfd4a1c4edf307dad3686": "response.txt"
+        },
+        "text": "Two sand beds enclose 3 m of clay (synthetic/reports/column-a.md, line 2)."
+      },
+      "artifacts": [
+        {
+          "artifact_id": "6ebfd6372507c327f555ba5f40d3b3ebcb6444b94becfd4a1c4edf307dad3686",
+          "schema_id": "mixle-agent://result/text/1",
+          "schema_version": "1.0.0",
+          "content_sha256": "6ebfd6372507c327f555ba5f40d3b3ebcb6444b94becfd4a1c4edf307dad3686",
+          "media_type": "text/plain",
+          "revision": 1,
+          "size_bytes": 74
+        }
+      ],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-evidence-required-13",
+      "stream_id": "daemon",
+      "sequence": 13,
+      "event_type": "run.finished",
+      "subject_id": "run-evidence-required",
+      "subject_revision": 14,
+      "occurred_at": "2030-01-01T00:00:13.000Z",
+      "payload": {
+        "limitations": [],
+        "status": "satisfied",
+        "terminal": "done"
+      },
+      "artifacts": [],
+      "causation_id": "command-evidence-required",
+      "correlation_id": null,
+      "extensions": {}
+    }
+  ],
+  "workbench": {
+    "schema_version": "1.0.0",
+    "session": {
+      "schema_version": "1.0.0",
+      "session_id": "session-evidence-required",
+      "principal_id": "user:person",
+      "created_at": "2030-01-01T00:00:00.000Z",
+      "expires_at": "2030-01-01T01:00:00.000Z",
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [
+          "workspace:synthetic-evidence-required"
+        ],
+        "writable_scopes": [
+          "workspace:synthetic-evidence-required"
+        ],
+        "allowed_effects": [
+          "pure",
+          "read",
+          "write",
+          "external"
+        ],
+        "approvals": []
+      },
+      "event_cursor": "daemon:13",
+      "extensions": {
+        "imbra.app:credentials": [
+          {
+            "provider": "alpha-provider",
+            "default_model": "alpha",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          },
+          {
+            "provider": "beta-provider",
+            "default_model": "beta",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          }
+        ],
+        "imbra.app:default_binding": {
+          "provider": "alpha-provider",
+          "model": "alpha",
+          "usable": true,
+          "because": null
+        },
+        "imbra.app:execution_environments": {
+          "automatic_host_approval": true,
+          "default_profile": "native",
+          "live_approval": true,
+          "profiles": [
+            {
+              "available": true,
+              "id": "native",
+              "kind": "native",
+              "label": "Native sandbox",
+              "reason": "Synthetic test profile.",
+              "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2"
+            }
+          ],
+          "protocol": "imbra.execution/1",
+          "working_directory": true
+        }
+      }
+    },
+    "problem": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-evidence-required",
+      "objective": "Summarise the column, with evidence?",
+      "output_schema": "mixle-agent://result/text/1",
+      "acceptance": {
+        "terminal": "done"
+      },
+      "evidence": [],
+      "inputs": [],
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [],
+        "writable_scopes": [],
+        "allowed_effects": [
+          "pure"
+        ],
+        "approvals": []
+      },
+      "budget": {
+        "wall_seconds": 0,
+        "cpu_seconds": 0,
+        "accelerator_seconds": 0,
+        "memory_bytes": 0,
+        "storage_bytes": 0,
+        "network_bytes": 0,
+        "tokens": 0,
+        "cost": 0,
+        "child_depth": 2
+      },
+      "parent_problem_id": null,
+      "extensions": {}
+    },
+    "program": {
+      "schema_version": "1.0.0",
+      "program_id": "program-run-evidence-required",
+      "problem_id": "problem-evidence-required",
+      "nodes": [
+        {
+          "node_id": "respond",
+          "operation": "respond",
+          "capability": null,
+          "dependencies": [],
+          "input_refs": [],
+          "child_problem": null,
+          "terminal": true
+        }
+      ],
+      "architecture_epoch": "synthetic",
+      "revision": 1,
+      "parent_program_sha256": null
+    },
+    "execution": {
+      "run_id": "run-evidence-required",
+      "revision": 0,
+      "status": "done",
+      "work": []
+    },
+    "result": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-evidence-required",
+      "status": "satisfied",
+      "output": {
+        "artifact_id": "6ebfd6372507c327f555ba5f40d3b3ebcb6444b94becfd4a1c4edf307dad3686",
+        "schema_id": "mixle-agent://result/text/1",
+        "schema_version": "1.0.0",
+        "content_sha256": "6ebfd6372507c327f555ba5f40d3b3ebcb6444b94becfd4a1c4edf307dad3686",
+        "media_type": "text/plain",
+        "revision": 1,
+        "size_bytes": 74
+      },
+      "evidence": [],
+      "limitations": [],
+      "unresolved": [],
+      "run_id": "run-evidence-required"
+    },
+    "approvals": []
+  }
+}

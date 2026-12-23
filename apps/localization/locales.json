@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "source": "en",
+  "locales": [
+    { "code": "en", "endonym": "English", "english": "English", "dir": "ltr", "matches": ["en"] },
+    { "code": "zh-Hans", "endonym": "简体中文", "english": "Chinese (Simplified)", "dir": "ltr", "matches": ["zh-Hans", "zh-CN", "zh-SG", "zh-MY", "zh"] },
+    { "code": "zh-Hant", "endonym": "繁體中文", "english": "Chinese (Traditional)", "dir": "ltr", "matches": ["zh-Hant", "zh-TW", "zh-HK", "zh-MO", "yue"] }
+  ]
+}

@@ -1,0 +1,410 @@
+/* ------------------------------------------------------------------------------ a short window */
+
+/*
+ * In a short window the explanation gives way to the conversation.
+ *
+ * At 720x450 — which is what a 1440x900 window looks like at 200% browser zoom, a common accommodation
+ * — the heading and its two-line explainer took 81 pixels of a 450 pixel viewport, and everything below
+ * was squeezed until the typing box sat 62 pixels off the bottom of the screen. The explainer is worth
+ * having when there is room and is the first thing that should go when there is not: it describes the
+ * box, and the box is more useful than its description.
+ *
+ * Keyed on height rather than width, because this is a vertical problem and a wide short window has it
+ * just as badly as a narrow one.
+ */
+@media (max-height: 560px) {
+  /*
+   * The conversation list gives up its fixed share too.
+   *
+   * Stacked above the transcript at narrow widths it is capped at 176px, which is a sensible slice of a
+   * tall window and more than a third of a 450px one — enough that the typing box was pushed off the
+   * bottom of the screen even after the explainer had gone. It already scrolls, so a smaller cap costs
+   * nothing but a shorter view of a list somebody can scroll.
+   */
+  .conversation-panel { max-height: 5.5rem; }
+  .messenger-header > p { display: none; }
+  .messenger-header { padding-bottom: 0.4rem; }
+  [data-view] > h2 { font-size: 1.125rem; }
+  [data-view] > h2 + p { display: none; }
+}
+
+/*
+ * A measurement summary keeps the line breaks it was written with.
+ *
+ * It arrives as several sentences on separate lines -- what was rendered, what the engine claimed
+ * against what it got, what the gate decided -- and collapsing those into one paragraph makes three
+ * distinct findings read as one run-on claim.
+ */
+.measurement {
+  white-space: pre-line;
+}
+
+/* Six short facts in a column, each a habit and its count. No bullet: the habits are a set of
+   observations rather than steps, and eight bullets in a settings panel read as a checklist. */
+.habit-list {
+  gap: 0.15rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+/* The count belongs on the same line as the habit it counts.
+   Two separate rules were pushing it off. `.plain-list li strong` is a `-webkit-box` so that a long
+   *claim* truncates between lines rather than through one, which makes it a block; and `.muted`, the
+   obvious class for a dimmed count, is itself `display: block`. A habit is six words, so it needs
+   neither the clamp nor a line to itself. */
+.habit-list li strong {
+  display: inline;
+  -webkit-line-clamp: none;
+}
+
+.habit-count {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+/* The editor a correction is typed into, opened inside the row it corrects. */
+.correction {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+}
+
+/* Room to read the whole claim while retyping it. A correction made against three visible lines of a
+   twenty-line passage is a correction that silently deletes the other seventeen. */
+.correction textarea {
+  font-family: inherit;
+  line-height: 1.45;
+  min-height: 6rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.correction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ------------------------------------------------------------------------------ what the agent did
+   Under the message that asked for it, because that is where somebody watching a run is looking.
+   Set apart from the messages rather than styled as one: this is working, not conversation, and a
+   reader scanning for what was said should be able to skip it without reading it. */
+.activity {
+  list-style: none;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.activity > details > summary {
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  padding: 0.2rem 0;
+}
+
+.activity-steps {
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0.2rem 0 0.2rem 0.7rem;
+}
+
+/* The command on one line with its tool, wrapping rather than scrolling: a long command is common and
+   a horizontal scrollbar inside a chat transcript is not something anybody finds. */
+.activity-line {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.activity-line code {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.activity-steps summary {
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+/* A failed step is marked on the step, not only in the summary line: a reader scrolling a long run
+   needs to find the one that went wrong without opening each. */
+.activity-steps li[data-outcome="failed"] {
+  border-left: 2px solid var(--danger, #b3261e);
+  margin-left: -0.7rem;
+  padding-left: 0.5rem;
+}
+
+/* Bounded, and scrollable inside itself. Tool output runs to thousands of lines and a transcript that
+   grows by all of them is one nobody can scroll back through. */
+.activity-output {
+  background: var(--surface-2, rgba(0, 0, 0, 0.04));
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  margin: 0.3rem 0 0;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.5rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ------------------------------------------------------------------------------ a change to a file
+   Written against `renderDiff`, which has produced this markup since it was written and had nowhere to
+   put it. Colour is not the only signal: every line keeps its +, − or space marker, so the change is
+   as readable in a screenshot, in monochrome, or to somebody who does not distinguish the two hues. */
+.activity-diff {
+  margin-top: 0.3rem;
+  max-height: 22rem;
+  overflow: auto;
+}
+
+.diff {
+  font-size: 0.8125rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diff li {
+  padding: 0 0.35rem;
+}
+
+.diff-added {
+  background: var(--added-bg, rgba(46, 160, 67, 0.14));
+}
+
+.diff-removed {
+  background: var(--removed-bg, rgba(179, 38, 30, 0.12));
+}
+
+/* The fold says how much it is standing in for, so a reader can tell a small edit in a big file from
+   a big one. */
+.diff-fold {
+  color: var(--text-2);
+  font-style: italic;
+}
+
+/* Send and Stop share the composer's second column. Two bare buttons in a two-column grid put the
+   second on its own row, spanning the full width — which made Stop look like a banner rather than the
+   counterpart to Send that it is. */
+.composer-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+}
+/* `.icon-button` is display:inline-flex, which beats the attribute's own display:none. */
+.composer-actions [hidden] { display: none; }
+
+/*
+ * A run's controls, beside Send: small, round, drawn rather than worded, and there only while
+ * something runs. Round so they read as a pair of media controls and not as two more commands.
+ */
+.composer-actions .run-state {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.composer-actions .run-control {
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  flex: none;
+}
+.composer-actions .run-control svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: currentColor;
+  stroke: none;
+}
+.composer-actions .run-control:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--text-3);
+  color: var(--text);
+}
+/* Held: the one control that changes what happens next is the one to find. */
+.composer-actions .run-control[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.composer-actions .run-control:disabled { opacity: 0.55; }
+
+/* ------------------------------------------------------------------------------ modalities */
+
+/*
+ * What this machine can read, under the folder picker.
+ *
+ * A row it cannot do is dimmed but never hidden — hiding it is what left somebody with a folder of
+ * recordings watching it index as nothing, with no clue that installing ffmpeg would fix it. The one
+ * line on such a row that can be acted on keeps full contrast, so the eye lands on the fix rather than
+ * on the greyed-out name above it.
+ */
+.modality-list li { margin-bottom: 0.5rem; }
+.modality-list .modality-support summary { font-size: 0.75rem; color: var(--text-2); cursor: pointer; }
+.modality-caveat { font-size: 0.75rem; margin-top: 0.5rem; }
+
+.modality-list li.unavailable > strong,
+.modality-list li.unavailable > .muted { opacity: 0.55; }
+
+.modality-list .modality-formats {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+#modality-details { margin-top: 0.5rem; }
+
+#modality-summary {
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 0.8125rem;
+}
+
+#modality-details[open] #modality-summary { margin-bottom: 0.5rem; }
+
+/*
+ * Two specialists, two decisions.
+ *
+ * A grid rather than a row: each button is followed by the sentence saying what it learns, and those
+ * sentences are the whole difference between the two — "emits a call" and "says why, then emits a
+ * call" are not distinguishable from the button labels alone, which is the mistake the routing picker
+ * made before it was fixed.
+ */
+.specialist-choices {
+  display: grid;
+  gap: 0.35rem 0.75rem;
+  grid-template-columns: max-content 1fr;
+  align-items: baseline;
+  margin-top: 0.5rem;
+}
+
+.specialist-choices .muted { display: block; }
+
+@media (max-width: 620px) {
+  /* The note under its button rather than beside it, where a column of that width would break every
+     sentence into four words a line. */
+  .specialist-choices { grid-template-columns: 1fr; }
+}
+
+/*
+ * The two settings above the fit buttons.
+ *
+ * Same three-column shape as the specialist choices below it — control, then the sentence saying what
+ * it does — because they are read together and a different alignment for each would make the panel
+ * look like two unrelated forms.
+ */
+.training-tuning {
+  display: grid;
+  gap: 0.35rem 0.75rem;
+  grid-template-columns: max-content max-content 1fr;
+  align-items: baseline;
+  margin-top: 0.75rem;
+}
+
+.training-tuning label { display: inline; font-size: 0.8125rem; }
+.training-tuning .muted { display: block; }
+
+@media (max-width: 620px) {
+  .training-tuning { grid-template-columns: 1fr; }
+}
+
+/*
+ * Who ran a step, when it was a delegate rather than the agent being talked to. Quiet, because it is
+ * absent on most rows and a loud badge would make the delegated ones look like errors.
+ */
+.activity-by {
+  display: inline-block;
+  padding: 0 0.35em;
+  border-radius: 3px;
+  background: var(--surface-sunken, rgba(127, 127, 127, 0.14));
+  color: var(--text-muted, #666);
+  font-size: 0.85em;
+}
+
+/*
+ * The route line when it is reporting that Send will fail.
+ *
+ * The quiet styling above is right while the line reports which model answered. Here the line is the
+ * remedy -- "Pick a local model" can only be followed by clicking this sentence -- so it stops being
+ * text and looks like the control it has been all along.
+ */
+.route-pick[data-blocked] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 500;
+  padding: 0.3rem 0.5rem;
+}
+.route-pick[data-blocked]::after {
+  content: " ▾";
+  opacity: 0.6;
+}
+.route-pick[data-blocked]:hover:not(:disabled) { border-color: var(--text-3); }
+
+/*
+ * Making a project, and putting a conversation in one.
+ *
+ * The create button is last in the filter bar and quieter than the filters themselves: it is the
+ * rarer act, and in the first position it reads as another filter rather than as a way to make one.
+ */
+.project-new { border-style: dashed; opacity: 0.85; }
+.project-new:hover:not(:disabled) { opacity: 1; }
+
+/* Shown only while a project is being filtered, which is when "this one too" has an obvious answer. */
+.conversation-project-toggle {
+  margin-left: auto;
+  font-size: 0.75rem;
+  padding: 0.05rem 0.4rem;
+}
+
+/*
+ * Which conversation is open, and what it is filed under.
+ *
+ * A slim bar above the transcript. Quiet, because it is orientation rather than content — but
+ * present, because a reading pane that never names what it is showing leaves somebody with several
+ * conversations unable to tell which one they are in.
+ */
+.conversation-header {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem;
+}
+.conversation-header-title { font-size: 0.875rem; margin-right: 0.15rem; }
+.conversation-header-chip {
+  background: var(--surface-sunken, rgba(127, 127, 127, 0.14));
+  border: 0;
+  border-radius: var(--r-full, 999px);
+  color: var(--text-3);
+  font-size: 0.75rem;
+  padding: 0.05rem 0.5rem;
+}
+/* Says what clicking it does, since a chip that removes on click is not obvious from the chip. */
+.conversation-header-chip:hover:not(:disabled)::after { content: " ×"; }
+/*
+ * Capped, because a native select takes the width of its longest option. One topic called "studying
+ * the flooding disaster in nepal" turned a rarely-used action into a 400px dashed slab stretched
+ * across the top of every conversation. The control is the same size whatever it is filed under now,
+ * and the long name still reads in the open list where there is room for it.
+ */
+.conversation-header-file {
+  background: transparent;
+  border: 1px dashed var(--border-strong, var(--border));
+  color: var(--text-3);
+  font-size: 0.75rem;
+  margin-left: auto;
+  max-width: 11rem;
+  padding: 0.05rem 0.3rem;
+  text-overflow: ellipsis;
+}

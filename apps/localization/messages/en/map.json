@@ -1,0 +1,11 @@
+{
+  "map.altitude": "altitude",
+  "map.azimuth": "azimuth",
+  "map.exaggeration": "exaggeration",
+  "map.export": "export",
+  "map.exportFailed": "This browser could not draw the map into an image, so nothing was saved.",
+  "map.extent": "extent",
+  "map.pause": "pause",
+  "map.play": "play",
+  "map.sun": "sun"
+}

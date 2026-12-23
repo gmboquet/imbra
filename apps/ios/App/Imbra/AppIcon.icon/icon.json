@@ -1,0 +1,10 @@
+{
+  "fill": { "solid": "extended-srgb:1.00000,0.98039,0.94510,1.00000" },
+  "groups": [
+    {
+      "layers": [{ "image-name": "Imbra.png", "name": "Imbra", "glass": false }],
+      "name": "Imbra"
+    }
+  ],
+  "supported-platforms": { "squares": ["iOS"] }
+}

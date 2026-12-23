@@ -1,0 +1,186 @@
+{
+  "scenario": "unknown-route",
+  "describes": "Synthetic gateway scenario for unknown-route.",
+  "client": null,
+  "command": {
+    "command_type": "problem.submit",
+    "payload": {
+      "objective": "Summarise the synthetic note.",
+      "route": "turbo",
+      "acceptance": {
+        "confidence_target": 0.9,
+        "requires_evidence": false
+      },
+      "execution_environment": {
+        "protocol": "imbra.execution/1",
+        "profile": "native",
+        "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+        "approval": "manual"
+      }
+    }
+  },
+  "outcome": {
+    "refused": {
+      "status": 422,
+      "code": "invalid_problem",
+      "message": "unknown routing mode \"turbo\""
+    },
+    "ran_on": [],
+    "execution": "idle",
+    "result": "insufficient"
+  },
+  "signature": [],
+  "events": [],
+  "workbench": {
+    "schema_version": "1.0.0",
+    "session": {
+      "schema_version": "1.0.0",
+      "session_id": "session-unknown-route",
+      "principal_id": "user:person",
+      "created_at": "2030-01-01T00:00:00.000Z",
+      "expires_at": "2030-01-01T01:00:00.000Z",
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [
+          "workspace:synthetic-unknown-route"
+        ],
+        "writable_scopes": [
+          "workspace:synthetic-unknown-route"
+        ],
+        "allowed_effects": [
+          "pure",
+          "read",
+          "write",
+          "external"
+        ],
+        "approvals": []
+      },
+      "event_cursor": "daemon:-1",
+      "extensions": {
+        "imbra.app:credentials": [
+          {
+            "provider": "alpha-provider",
+            "default_model": "alpha",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          },
+          {
+            "provider": "beta-provider",
+            "default_model": "beta",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          }
+        ],
+        "imbra.app:default_binding": {
+          "provider": "alpha-provider",
+          "model": "alpha",
+          "usable": true,
+          "because": null
+        },
+        "imbra.app:execution_environments": {
+          "automatic_host_approval": true,
+          "default_profile": "native",
+          "live_approval": true,
+          "profiles": [
+            {
+              "available": true,
+              "id": "native",
+              "kind": "native",
+              "label": "Native sandbox",
+              "reason": "Synthetic test profile.",
+              "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2"
+            }
+          ],
+          "protocol": "imbra.execution/1",
+          "working_directory": true
+        }
+      }
+    },
+    "problem": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-none",
+      "objective": "(no problem submitted)",
+      "output_schema": "mixle-agent://result/text/1",
+      "acceptance": {
+        "terminal": "done"
+      },
+      "evidence": [],
+      "inputs": [],
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [
+          "workspace:synthetic-unknown-route"
+        ],
+        "writable_scopes": [
+          "workspace:synthetic-unknown-route"
+        ],
+        "allowed_effects": [
+          "pure",
+          "read",
+          "write",
+          "external"
+        ],
+        "approvals": []
+      },
+      "budget": {
+        "wall_seconds": 0,
+        "cpu_seconds": 0,
+        "accelerator_seconds": 0,
+        "memory_bytes": 0,
+        "storage_bytes": 0,
+        "network_bytes": 0,
+        "tokens": 0,
+        "cost": 0,
+        "child_depth": 2
+      },
+      "parent_problem_id": null,
+      "extensions": {}
+    },
+    "program": {
+      "schema_version": "1.0.0",
+      "program_id": "program-none",
+      "problem_id": "problem-none",
+      "nodes": [
+        {
+          "node_id": "respond",
+          "operation": "respond",
+          "capability": null,
+          "dependencies": [],
+          "input_refs": [],
+          "child_problem": null,
+          "terminal": true
+        }
+      ],
+      "architecture_epoch": "synthetic",
+      "revision": 1,
+      "parent_program_sha256": null
+    },
+    "execution": {
+      "run_id": "run-none",
+      "revision": 0,
+      "status": "idle",
+      "work": []
+    },
+    "result": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-none",
+      "status": "insufficient",
+      "output": null,
+      "evidence": [],
+      "limitations": [
+        "No problem submitted"
+      ],
+      "unresolved": [],
+      "run_id": "run-none"
+    },
+    "approvals": []
+  }
+}

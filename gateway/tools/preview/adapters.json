@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "adapters": [
+    {
+      "id": "seismic",
+      "entry": "seismic.py",
+      "extensions": [".sgy", ".segy", ".su"],
+      "reads": "SEG-Y and Seismic Unix: a section drawn from the traces, the middle inline of a 3D survey"
+    },
+    {
+      "id": "grid",
+      "entry": "grid.py",
+      "extensions": [".nc", ".nc4", ".cdf", ".netcdf", ".h5", ".hdf5", ".he5", ".grib", ".grb", ".grib2", ".grb2"],
+      "reads": "NetCDF, HDF5 and GRIB: the largest variable's first 2D slice, in its own units"
+    },
+    {
+      "id": "vector",
+      "entry": "vector.py",
+      "extensions": [".shp", ".geojson", ".kml", ".gpkg", ".gml"],
+      "reads": "Shapefile, GeoJSON, KML, GeoPackage and GML: a map of the features in their own coordinates"
+    },
+    {
+      "id": "waveform",
+      "entry": "waveform.py",
+      "extensions": [".sac", ".mseed", ".miniseed"],
+      "reads": "SAC and miniSEED waveforms: amplitude against time, with the station and channel"
+    }
+  ]
+}

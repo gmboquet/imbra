@@ -1,0 +1,22 @@
+{
+  "backend_id": "backend:reference",
+  "content_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "id": "predictive-01",
+  "method": "posterior-predictive-sample",
+  "posterior_identity": "ebaf43209fd953c7677d9456e25fa32147475e68ced5597b4ac9c10447eb5eae",
+  "schema_version": "1.0.0",
+  "target_value_ids": [
+    "source-rate"
+  ],
+  "uncertainty": [
+    {
+      "artifact_digest": null,
+      "id": "u-meas",
+      "kind": "measurement",
+      "measure": "stddev",
+      "schema_version": "1.0.0",
+      "unit": "kg/s",
+      "value": 0.1
+    }
+  ]
+}

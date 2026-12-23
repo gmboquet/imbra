@@ -1,0 +1,19 @@
+{
+  "name": "@imbra/gateway-core",
+  "private": true,
+  "version": "0.2.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.39.0",
+    "fast-glob": "3.3.3",
+    "gray-matter": "4.0.3",
+    "openai": "4.104.0"
+  },
+  "license": "MIT"
+}

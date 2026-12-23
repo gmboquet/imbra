@@ -1,0 +1,8 @@
+{
+  "id": "capability:custom-solver",
+  "input_schema_uri": "https://imbra.ai/protocols/v1/custom-solver-input.schema.json",
+  "maturity": "design",
+  "output_schema_uri": "https://imbra.ai/protocols/v1/custom-solver-output.schema.json",
+  "owner_project": "imbra-app",
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,18 @@
+{
+  "alternatives": [
+    "evacuate",
+    "shelter"
+  ],
+  "assumptions": [
+    "no-secondary-release"
+  ],
+  "id": "decision-01",
+  "posterior_identity": "ebaf43209fd953c7677d9456e25fa32147475e68ced5597b4ac9c10447eb5eae",
+  "risk_measure": "expected-utility",
+  "schema_version": "1.0.0",
+  "selected": "shelter",
+  "utility": {
+    "evacuate": -2.0,
+    "shelter": -1.0
+  }
+}

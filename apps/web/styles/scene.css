@@ -1,0 +1,222 @@
+/* --------------------------------------------------------- the reconstructed scene and provenance
+
+   Two panels the workbench did not have. `geo-scene` renders a registered reconstruction in physical
+   coordinates, beside the index-space volume panel rather than instead of it; `capability` records
+   where a model-authored tool came from and what was actually checked about it. */
+
+.geo-scene { display: flex; flex-direction: column; gap: 0.375rem; height: 100%; min-height: 0; }
+.geo-scene-host { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+
+.geo-scene-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.geo-scene-button {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+.geo-scene-button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.geo-scene-button:disabled { color: var(--text-3); cursor: not-allowed; }
+
+.geo-scene-field { align-items: center; color: var(--text-2); display: flex; font-size: 0.6875rem; gap: 0.25rem; }
+.geo-scene-field input[type="range"] { width: 5.5rem; }
+
+.geo-scene-stage {
+  background: #0b1a20;
+  border-radius: var(--r-md);
+  flex: 1;
+  min-height: 12rem;
+  overflow: hidden;
+  position: relative;
+}
+.geo-scene-stage canvas { display: block; height: 100%; width: 100%; }
+
+.geo-scene-hint {
+  bottom: 0.375rem;
+  color: #9db3ba;
+  font-size: 0.625rem;
+  left: 0.5rem;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* The pick readout. An output element so a screen reader is told when it changes, which is the whole
+   point of clicking something in a scene: the answer arrives as text, not only as a highlight. */
+.geo-scene-readout {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  gap: 0.375rem;
+  min-height: 1.25rem;
+}
+
+.geo-scene-evidence {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  color: var(--accent-text);
+  cursor: pointer;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.625rem;
+  padding: 0.0625rem 0.3rem;
+}
+
+.geo-scene-footer { display: flex; flex-direction: column; gap: 0.125rem; }
+.geo-scene-note { color: var(--text-3); font-size: 0.6875rem; line-height: 1.4; margin: 0; }
+
+/* Said in the warning colour, because a refused surface is a reconstruction the reader is not seeing
+   all of — which is different from one that has fewer surfaces. */
+.geo-scene-refused {
+  background: var(--warning-soft);
+  border-radius: var(--r-sm);
+  color: var(--warning);
+  font-size: 0.6875rem;
+  margin: 0;
+  padding: 0.25rem 0.375rem;
+}
+
+/* The frame rate, against the 30 fps the plan asks for. A bare number would leave a reader working
+   out whether it is a problem; the colour says so. */
+.geo-scene-fps { color: var(--text-3); font-size: 0.625rem; font-variant-numeric: tabular-nums; }
+.geo-scene-fps[data-under="true"] { color: var(--warning); font-weight: 650; }
+
+.geo-scene-bookmarks { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.geo-scene-bookmark {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 0.625rem;
+  padding: 0.125rem 0.375rem;
+}
+/* A bookmark whose geometry moved under it. Reopening one silently would show a different scene from
+   the same angle, which is the one thing a saved scientific view must never do. */
+.geo-scene-bookmark[data-stale="true"] { border-color: var(--warning); border-style: dashed; color: var(--warning); }
+
+/* ------------------------------------------------------------------------------ tool provenance */
+
+/* `min-width: 0` throughout, because a flex item defaults to `min-width: auto` and therefore refuses
+   to shrink below its content — which makes an inner `overflow-x: auto` never scroll and pushes the
+   whole panel sideways instead. That is what happened to the test table in a narrow pane. */
+.capability { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; min-height: 0; min-width: 0; overflow-y: auto; }
+.capability-list { display: flex; flex-direction: column; gap: 0.125rem; }
+
+.capability-row {
+  align-items: baseline;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  display: grid;
+  gap: 0.25rem 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0.3rem 0.4rem;
+  text-align: start;
+  width: 100%;
+}
+.capability-row:hover { background: var(--surface-2); }
+.capability-row[data-active="true"] { background: var(--surface); border-color: var(--border-strong); }
+/* Truncated rather than allowed to run under the status. A capability id is long by nature —
+   `analyze_prospect_compartments` — and in a narrow pane it overlapped the outstanding count, which
+   made both unreadable. The full name is in the detail heading below, which wraps. */
+.capability-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.capability-summary {
+  color: var(--text-3);
+  font-size: 0.6875rem;
+  grid-column: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Never a tick. The count is what is outstanding, so a list of five tools shows at a glance which one
+   is finished without opening each — and a partial state cannot be mistaken for a complete one. */
+.capability-mark {
+  color: var(--warning);
+  font-size: 0.625rem;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  white-space: nowrap;
+}
+.capability-mark.capability-met { color: var(--accent-text); }
+
+.capability-detail { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
+/* The one place the full name is shown, so it wraps rather than truncates. */
+.capability-heading { font-size: 0.875rem; margin: 0; overflow-wrap: anywhere; }
+.capability-need { color: var(--text-2); font-size: 0.75rem; margin: 0; }
+
+/* `min(12rem, 100%)` rather than a bare `12rem`: a bare minimum track is a floor the grid will
+   overflow its container to honour, so below 192px the panel scrolled sideways instead of stacking.
+   The dock never squeezes it this far — `minWidth` is 300 — but a layout that only behaves above its
+   declared minimum is one that will misbehave the first time that minimum changes. */
+.capability-columns { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+.capability-column h5 { font-size: 0.6875rem; letter-spacing: 0.04em; margin: 0 0 0.25rem; text-transform: uppercase; }
+.capability-column { min-width: 0; }
+.capability-column p { font-size: 0.6875rem; line-height: 1.45; margin: 0 0 0.25rem; overflow-wrap: anywhere; }
+.capability-good { color: var(--accent-text); }
+.capability-bad { color: var(--warning); }
+
+/* Scrolls inside itself. A three-column table in a 300-pixel pane otherwise pushes the whole panel
+   sideways, and a panel that scrolls horizontally loses its own controls off the edge. */
+.capability-tests-scroll { min-width: 0; overflow-x: auto; }
+.capability-tests { border-collapse: collapse; font-size: 0.6875rem; min-width: 18rem; width: 100%; }
+.capability-tests th { color: var(--text-3); font-weight: 600; padding: 0.125rem 0.25rem; text-align: start; }
+.capability-tests td { border-top: 1px solid var(--border); padding: 0.2rem 0.25rem; }
+.capability-outcome-passed { color: var(--accent-text); }
+.capability-outcome-failed,
+.capability-outcome-errored { color: var(--error); }
+.capability-outcome-skipped { color: var(--text-3); }
+
+.capability-used { align-items: center; display: flex; flex-wrap: wrap; font-size: 0.6875rem; gap: 0.25rem; }
+.capability-link {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  color: var(--accent-text);
+  cursor: pointer;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.625rem;
+  padding: 0.0625rem 0.3rem;
+}
+.capability-provenance { color: var(--text-3); font-family: var(--mono, ui-monospace, monospace); font-size: 0.625rem; margin: 0; }
+
+/* ------------------------------------------------- the scene's legend, gain and exploded indicator */
+
+.geo-scene-legend { display: flex; flex-direction: column; gap: 0.1875rem; }
+.geo-scene-legend-row { align-items: center; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.geo-scene-legend-caption { color: var(--text-2); font-size: 0.625rem; }
+.geo-scene-legend-bar { border: 1px solid var(--border); border-radius: 2px; flex: 1; height: 0.5rem; min-width: 6rem; }
+.geo-scene-legend-ends {
+  color: var(--text-3);
+  display: flex;
+  font-size: 0.5625rem;
+  font-variant-numeric: tabular-nums;
+  gap: 0.5rem;
+}
+/* The grey has to appear in the legend or it reads as the dark end of the ramp rather than as
+   "nothing constrained this". */
+.geo-scene-legend-swatch { border: 1px solid var(--border); border-radius: 2px; display: inline-block; height: 0.5rem; width: 1rem; }
+
+/* The exploded-view indicator the spec asks for by name. A separated stack of horizons is a picture
+   of geology that does not exist, and somebody arriving at a screenshot with no indicator would read
+   the gaps as stratigraphic thickness. Only present while it is true. */
+.geo-scene-exploded { color: var(--warning); font-size: 0.625rem; font-weight: 650; }
+.geo-scene-exploded[data-on="false"] { display: none; }

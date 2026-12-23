@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "shell_id": "ai.imbra.desktop",
+  "content": {
+    "production_entry": "../web/production.html",
+    "remote_navigation": false,
+    "allowed_gateway_origins": [
+      "http://127.0.0.1:8732",
+      "http://127.0.0.1:8733"
+    ]
+  },
+  "content_security_policy": {
+    "default-src": [
+      "'self'"
+    ],
+    "script-src": [
+      "'self'"
+    ],
+    "style-src": [
+      "'self'"
+    ],
+    "img-src": [
+      "'self'",
+      "blob:",
+      "data:"
+    ],
+    "media-src": [
+      "'self'",
+      "http://127.0.0.1:8732",
+      "http://127.0.0.1:8733"
+    ],
+    "connect-src": [
+      "'self'",
+      "http://127.0.0.1:8732",
+      "http://127.0.0.1:8733"
+    ],
+    "frame-src": [
+      "https://zero2xlab.zero2x.org.cn",
+      "https://auth-cn.zero2x.org"
+    ],
+    "object-src": [
+      "'none'"
+    ],
+    "base-uri": [
+      "'none'"
+    ],
+    "frame-ancestors": [
+      "'none'"
+    ]
+  },
+  "bridges": {
+    "credential_store": {
+      "enabled": false,
+      "namespace": "ai.imbra.desktop",
+      "exportable": false
+    },
+    "file_selection": {
+      "enabled": true,
+      "requires_user_gesture": true,
+      "returns_opaque_handles": true,
+      "allow_directories": true,
+      "maximum_bytes": 1073741824
+    },
+    "notifications": {
+      "enabled": true,
+      "requires_os_permission": true
+    },
+    "deep_links": {
+      "enabled": true,
+      "schemes": [
+        "imbra"
+      ],
+      "allowed_routes": [
+        "problem",
+        "program",
+        "run",
+        "approval",
+        "artifact"
+      ]
+    },
+    "artifact_export": {
+      "enabled": true,
+      "requires_native_save_dialog": true,
+      "accepts_destination_path": false,
+      "maximum_bytes": 268435456
+    },
+    "web_pages": {
+      "enabled": true,
+      "opens_in": "default_browser",
+      "schemes": [
+        "https",
+        "http"
+      ],
+      "accepts_credentials_in_url": false,
+      "navigates_this_window": false
+    }
+  },
+  "denied_capabilities": [
+    "arbitrary_filesystem",
+    "camera",
+    "clipboard_read",
+    "location",
+    "process_spawn",
+    "raw_socket",
+    "shell",
+    "webview_credentials"
+  ],
+  "updates": {
+    "signed_only": true,
+    "allow_downgrade": false
+  }
+}

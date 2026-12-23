@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Verified chat · Imbra</title>
+  <link rel="stylesheet" href="./chat.css">
+  <script src="./chat.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="layers" viewBox="0 0 24 24">
+      <path d="m2 8 10-5 10 5-10 5Zm0 4 10 5 10-5M2 16l10 5 10-5"/>
+    </symbol>
+    <symbol id="edit" viewBox="0 0 24 24">
+      <path d="M4 15 16 3a1 1 0 0 1 2 0l3 3a1 1 0 0 1 0 2L9 20l-6 1zM14 5l5 5"/>
+    </symbol>
+    <symbol id="flask" viewBox="0 0 24 24">
+      <path d="M8 3h8M10 3v6L4 19a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3M8 14h8"/>
+    </symbol>
+    <symbol id="atom" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="1.2"/>
+      <ellipse cx="12" cy="12" rx="4.1" ry="11.5" transform="rotate(45 12 12)"/>
+      <ellipse cx="12" cy="12" rx="4.1" ry="11.5" transform="rotate(-45 12 12)"/>
+    </symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="goal" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>
+      <circle cx="12" cy="12" r=".8" fill="currentColor"/>
+    </symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="caret" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.1"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path stroke-width="2.6" d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M12 5v9M12 18v.4"/></symbol>
+    <symbol id="dash" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24">
+      <path d="M20 10a8 8 0 1 0-1.2 7M20 4v6h-6"/>
+    </symbol>
+    <symbol id="math" viewBox="0 0 24 24"><path d="M4 7h6M7 4v6M14 7h6M5 15l4 4m0-4-4 4m9-4h6m-6 4h6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="bubble" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-8 13l-1 5 5-1a9 9 0 1 0 4-17Z"/></symbol>
+  </svg>
+  <aside id="sidebar" aria-label="Chat history">
+    <div class="brand">
+      <svg aria-hidden="true"><use href="#layers"/></svg>Imbra
+      <button type="button" id="close-nav" aria-label="Close conversations"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <button type="button" id="new-chat"><svg aria-hidden="true"><use href="#add"/></svg>New chat</button>
+    <h2>Conversations</h2>
+    <nav id="threads" aria-label="Conversations"></nav>
+    <button id="explain" type="button"><svg aria-hidden="true"><use href="#info"/></svg>How checks work</button>
+  </aside>
+  <dialog id="drawer" aria-label="Conversations"></dialog>
+  <main>
+    <header>
+      <button type="button" id="open-nav" aria-label="Open conversations" aria-controls="drawer"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+      <strong>Verified chat</strong>
+      <span id="coverage" role="status"></span>
+      <a href="/#research"><svg aria-hidden="true"><use href="#flask"/></svg>Research</a>
+    </header>
+    <div id="scroll" tabindex="0" aria-label="Message history" role="region">
+      <section id="welcome">
+        <svg class="emblem" aria-hidden="true" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="28" fill="var(--mint)" stroke="none"/>
+          <g transform="translate(14 14) scale(1.33)" stroke-width="1.5">
+            <path d="M4 4h12a3 3 0 0 1 3 3v5m-8 6H8l-5 3V7a3 3 0 0 1 3-3"/>
+            <path d="M7 9h7m-7 4h3"/>
+            <circle cx="17" cy="16" r="4.2"/>
+            <path d="m20 19 3 3"/>
+          </g>
+        </svg>
+        <h1>What would you like to explore?</h1>
+        <p>Ask a question in your own words. Imbra automatically checks supported scientific claims in your message and the model’s reply.</p>
+        <div id="examples" aria-label="Try a question"></div>
+      </section>
+      <section id="turns" aria-label="Messages"></section>
+      <div id="pending" role="status" hidden></div>
+    </div>
+    <footer>
+      <div id="outcome" role="status" class="visually-hidden"></div>
+      <div id="error" role="alert" hidden></div>
+      <div id="goal-progress" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="goal-status" role="status" aria-atomic="true"></span>
+        <button id="goal-stop" type="button" title="Stop after the current attempt">Stop</button>
+      </div>
+      <form id="composer">
+        <textarea id="message" aria-label="Message Imbra" aria-describedby="check-note" rows="1" maxlength="4000" required placeholder="Ask Imbra a question…"></textarea>
+        <div>
+          <select id="goal-mode" aria-label="Chat mode" aria-describedby="check-note" disabled>
+            <option value="chat">Normal chat</option>
+            <option value="verify">Verification goal</option>
+            <option value="prove">Proof goal</option>
+          </select>
+          <select id="goal-limit" aria-label="Maximum attempts" hidden disabled>
+            <option value="1">1 attempt</option>
+            <option value="2">2 attempts</option>
+            <option value="3">3 attempts</option>
+            <option value="4" selected>4 attempts</option>
+            <option value="5">5 attempts</option>
+            <option value="6">6 attempts</option>
+            <option value="7">7 attempts</option>
+            <option value="8">8 attempts</option>
+            <option value="until">Until resolved</option>
+          </select>
+          <button id="science-toggle" type="button" aria-label="Science examples" title="Science examples" aria-controls="science-menu" aria-haspopup="dialog" disabled>
+            <svg aria-hidden="true"><use href="#atom"/></svg><span>Science examples</span>
+          </button>
+          <span id="model"></span>
+          <button id="send" type="submit" aria-label="Send message" disabled><svg aria-hidden="true"><use href="#up"/></svg></button>
+        </div>
+      </form>
+      <p id="check-note">Checks run automatically. Open Evidence to see exactly what each checkmark covers.</p>
+    </footer>
+  </main>
+  <dialog id="science-menu" aria-labelledby="science-title" aria-describedby="science-hint">
+    <div class="science-header">
+      <button type="button" id="science-close" aria-label="Close science examples"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="science-title">Science examples</h2>
+      <p id="science-hint"></p>
+      <label class="search-field">
+        <svg aria-hidden="true"><use href="#search"/></svg>
+        <input type="search" id="science-filter" aria-label="Find a check or study" placeholder="Find a check or study" autocomplete="off" autofocus>
+      </label>
+    </div>
+    <div class="science-list">
+      <section aria-labelledby="studies-title" hidden>
+        <h3 id="studies-title">Local studies</h3>
+        <div id="science-studies"></div>
+      </section>
+      <section aria-labelledby="prompts-title" hidden>
+        <h3 id="prompts-title">Questions and claims</h3>
+        <div id="science-prompts"></div>
+      </section>
+      <p id="science-empty" class="quiet" role="status" hidden>No matches. Try a shorter search.</p>
+    </div>
+    <button type="button" id="science-guide"><svg aria-hidden="true"><use href="#info"/></svg>How checks work</button>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <button aria-label="Close guide" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="guide-title">How checks work</h2>
+      <p>Ask as you normally would. Try “Is 36 km/h equal to 10 m/s?” or “How did our latest RSI experiment do?” Use <strong>Science examples</strong> for more ideas and local studies.</p>
+      <p>Imbra checks supported claims automatically. Open <strong>Evidence</strong> to inspect the calculations, sources and assumptions. Counts cover the listed claims only. Other prose stays unverified.</p>
+      <h3>Work toward a goal</h3>
+      <p>Choose <strong>Verification goal</strong> for a checked answer or certificate, or <strong>Proof goal</strong> for a Lean proof. The selected model writes each draft. Imbra checks it against the fixed target and returns feedback to the model. Expand the goal to inspect each draft and the verifier’s response.</p>
+      <p>Choose a limit or select <strong>Until resolved</strong>. You can also type “Keep trying until you prove (x + y)^2 = x^2 + 2*x*y + y^2” in normal chat. Automatic attempts end on success, a counterexample, a blocker or an error. Three identical rejected drafts pause the search.</p>
+      <p><strong>Stop</strong> takes effect between attempts. Keep this page open for automatic retries. Use <strong>Resume goal</strong> or <strong>Until resolved</strong> below the reply to continue later. Goals never start training.</p>
+      <p>Try “Write a proof of (x + y)^2 = x^2 + 2*x*y + y^2” or “Construct a V&amp;V certificate for my latest RSI experiment”. When the goal succeeds, download the Lean proof or the certificate ZIP. Compare the SHA-256 of the extracted <code>Certificate.json</code> with the digest shown in chat.</p>
+      <dl>
+        <dt>SciCert (optional)</dt><dd>A separate installation can replay supported calculations. Only completed replays receive a SciCert checkmark. Ask “Is SciCert installed?” to check availability.</dd>
+        <dt>Lean</dt><dd>Checks a formal proof. Read the theorem to see precisely what it establishes.</dd>
+        <dt>Validation</dt><dd>Tests a claim against independent calculations, observations or acceptance limits. Checking a score alone cannot reproduce a training run.</dd>
+        <dt>Reproduced</dt><dd>Repeats a recorded transformation or compares results from a fresh run. Asking “Repeat my RSI experiment from scratch and compare the results” starts local training and can take several minutes.</dd>
+        <dt>Sourced</dt><dd>Checks the link to supplied source material. A matching source can still contain errors.</dd>
+        <dt>Consistent</dt><dd>Checks declared constraints such as units or compatibility between statements.</dd>
+      </dl>
+      <p>Use <strong>Recheck</strong> to repeat the checks on the recorded reply. A missing, stale or failed required check prevents full verification. <strong>Edit as new</strong> keeps the original record.</p>
+    </form>
+  </dialog>
+</body>
+</html>

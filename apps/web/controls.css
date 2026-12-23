@@ -1,0 +1,354 @@
+/*
+ * Defaults for the controls every view uses, so a form or a disclosure nobody styled does not fall back to
+ * the browser's own 1990s look: triangles on <summary>, underlined blue links, text boxes as wide as the
+ * window, grey native checkboxes.
+ *
+ * Everything here sits inside :where(), which has no specificity, so any component rule still wins. This
+ * only decides what an element looks like when nothing more particular was said about it.
+ */
+
+/* Text boxes and pickers size to their content's likely length, not to the window. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="search"]), select) {
+  max-width: min(100%, 30rem);
+}
+:where(input[type="search"]) {
+  max-width: min(100%, 44rem);
+}
+:where(input, select, textarea, button) {
+  font: inherit;
+}
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea) {
+  min-height: 2.25rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--r-md, 8px);
+  background-color: var(--surface, #fff);
+  color: var(--text);
+  transition: border-color var(--fast, 120ms) ease, box-shadow var(--fast, 120ms) ease;
+}
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):hover {
+  border-color: var(--text-3, var(--border-strong));
+}
+:where(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring, color-mix(in srgb, var(--accent) 30%, transparent));
+}
+:where(input, select, textarea):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+:where(input[type="checkbox"], input[type="radio"], input[type="range"], progress) {
+  accent-color: var(--accent);
+}
+:where(label:has(> input[type="checkbox"], > input[type="radio"])) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Disclosures: a chevron that turns, a row you can see is clickable, no browser triangle. */
+:where(details) > :where(summary) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  padding-block: 0.375rem;
+  border-radius: var(--r-sm, 6px);
+  font-weight: 600;
+}
+:where(details) > :where(summary)::-webkit-details-marker {
+  display: none;
+}
+:where(details) > :where(summary)::before {
+  content: "";
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  opacity: 0.6;
+  transition: transform var(--fast, 120ms) ease;
+}
+:where(details[open]) > :where(summary)::before {
+  transform: rotate(45deg);
+}
+:where(details) > :where(summary):hover {
+  color: var(--accent-text, var(--accent));
+}
+
+/* Links read as part of the interface: accent colour, underline only on hover. */
+:where(a[href]) {
+  color: var(--accent-text, var(--accent));
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+:where(a[href]):hover {
+  text-decoration: underline;
+}
+/* A download is an action, so it looks like one. */
+:where(a[download]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-full, 999px);
+  background: var(--surface-2, transparent);
+  font-size: 0.9em;
+}
+:where(a[download]):hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+
+:where(button, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------------------ button sizes */
+
+/*
+ * Two button sizes. Regular, 32px, is a button in a form, a card, a panel or the composer. Small, 28px,
+ * is one riding on a heading, a title bar or a list row, beside text rather than under it. They were
+ * 27, 30, 32, 33 and 34 pixels, each set by the component that drew them; a component that needs a
+ * different size says so with these variables rather than a number of its own.
+ *
+ * Plain, primary and secondary buttons take the regular size. Chips, pills, tabs and links drawn as
+ * buttons carry classes of their own and keep their own size.
+ */
+:root {
+  /* Pixels, not rem: the workspace sets its own root size, and 2rem there came out at 28px. */
+  --button-height: 32px;
+  --button-height-small: 28px;
+}
+button:where(:not([class]), .primary, .secondary) {
+  min-height: var(--button-height);
+  padding-block: 0.25rem;
+}
+button.button-small,
+:is(.catalog-heading, .library-heading, .dataset-heading, .workspace-hub-actions, .team-people-toolbar, .view-actions, .model-directory-actions, .routing-class-head, .index-job-line) button:not(.tool-button, .icon-button),
+.workspace-hub-section > button:not(.tool-button, .icon-button) {
+  min-height: var(--button-height-small);
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+}
+/* ------------------------------------------------------------------ icon buttons, copying, previews */
+
+/* A small square button that is an icon and a label to a screen reader, not a word on screen. */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm, 6px);
+  background: transparent;
+  color: var(--text-2, var(--text));
+  cursor: pointer;
+}
+.icon-button svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-button:hover {
+  background: var(--surface-2, rgba(0, 0, 0, 0.06));
+  border-color: var(--border);
+  color: var(--text);
+}
+/* What just happened, said where it happened rather than in a toast somewhere else. */
+[data-said]::after {
+  content: attr(data-said);
+  position: absolute;
+  transform: translate(-50%, -140%);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--r-full, 999px);
+  background: var(--text);
+  color: var(--surface, #fff);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.icon-button[data-said] {
+  position: relative;
+}
+
+/* Stable content actions: never cover words, equations or plot annotations. */
+li.space-post { position: relative; grid-template-areas: "avatar header" "avatar body" "avatar tools"; }
+#imbra-app[data-experience="simple"] .space-post[data-mine="true"] { grid-template-areas: "header" "body" "tools"; }
+.post-tools {
+  grid-area: tools;
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: .25rem;
+  margin-top: .25rem;
+  color: var(--text-3);
+}
+#imbra-app[data-experience="simple"] .space-post[data-mine="true"] .post-tools {
+  grid-area: tools;
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+.post-tools .icon-button, .artifact-download { width: 2rem; height: 2rem; }
+.post-tools .post-pick { opacity: .45; }
+li.space-post:hover .post-pick, li.space-post:focus-within .post-pick,
+li.space-post[data-selected="true"] .post-pick { opacity: 1; }
+.post-pick {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+}
+li.space-post[data-selected="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  border-radius: var(--r-md, 8px);
+}
+.copy-selection-bar {
+  position: sticky;
+  bottom: 0.5rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin: 0.5rem auto 0;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-full, 999px);
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-md, 0 6px 20px rgba(0, 0, 0, 0.12));
+}
+.copy-selection-bar[data-said]::after {
+  transform: translate(-50%, -180%);
+}
+
+/* Downloads stay with the caption, clear of scientific image content. */
+.artifact-picture-media { display: inline-block; max-width: 100%; line-height: 0; }
+.artifact-picture figcaption { display: flex; align-items: center; gap: .75rem; max-width: 100%; padding-top: .25rem; }
+.artifact-picture figcaption > span { flex: 1; min-width: 0; }
+.picture-download {
+  position: static; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 6px; color: var(--text-2); background: var(--surface-2);
+}
+.picture-download svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.picture-download:hover, .picture-download:focus-visible { color: var(--accent); background: var(--accent-soft); }
+.artifact-file { width: min(100%, 40rem); min-width: 0; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); overflow: hidden; white-space: normal; }
+.artifact-file-head { display: flex; align-items: center; gap: .6rem; padding: .45rem .65rem; }
+.artifact-file-open { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; border: 0; background: transparent; color: var(--text); font: inherit; font-size: .8rem; cursor: pointer; padding: .3rem 0; }
+.artifact-file-head small { color: var(--text-3); font-size: .7rem; }
+.artifact-file .artifact-download { flex: none; padding: 0; background: transparent; border: 0; }
+.artifact-inline summary { padding: .5rem .65rem; font-size: .75rem; color: var(--text-2); cursor: pointer; border-top: 1px solid var(--border); }
+.artifact-inline-body { max-height: 22rem; overflow: auto; overscroll-behavior: contain; padding: .75rem; border-top: 1px solid var(--border); }
+.artifact-inline-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.artifact-inline-body img, .artifact-inline-body canvas { max-width: 100%; height: auto; }
+.artifact-inline-body .dv-document-text { white-space: pre-wrap; }
+/* Inside a file card, a picture is just the picture: the card's own line already names the file, its
+   kind and its download, and the preview said all three again above and below it. */
+.artifact-inline-body > .dv-kind:has(+ .artifact-picture), .artifact-inline-body .artifact-picture > figcaption { display: none; }
+/* A file drawn in the conversation: the picture is the point, so it is not held to a thumbnail's height. */
+.artifact-inline-body .resource-scientific-figure { margin: .5rem 0; }
+.artifact-inline-body .resource-scientific-figure img { max-height: none; width: 100%; border-radius: 6px; }
+.resource-scientific-figure figcaption, .resource-scientific-reader { font-size: .72rem; }
+.artifact-teach { flex: none; font-size: .72rem; padding: .25rem .55rem; }
+.format-decision { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; }
+
+/* The preview: moved by its header, and never bigger than the window it opens over. */
+.resource-preview-popover {
+  left: var(--preview-left, auto);
+}
+.resource-preview-header {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.resource-preview-popover[data-dragging="true"] {
+  box-shadow: var(--shadow-lg, 0 18px 50px rgba(0, 0, 0, 0.25));
+}
+.resource-preview-body :where(img, canvas, video) {
+  max-width: 100%;
+  max-height: calc(var(--preview-max-height, 70vh) - 8rem);
+  height: auto;
+  object-fit: contain;
+}
+.copy-selection-bar[hidden] {
+  display: none;
+}
+
+.artifact-file-head { flex-wrap:wrap; }
+.artifact-download-status { flex-basis:100%; font-size:11px; color:var(--text-2); white-space:normal; }
+
+/*
+ * A message's tools when the reader is on it, as every chat app does it. Printed under every line,
+ * a copy icon and a tick box sat beneath each approval and each "Allowed:" as well as each answer —
+ * more controls than words in some stretches. Kept visible while anything is picked, and always on a
+ * screen with no hover.
+ */
+.post-tools { opacity: 0; transition: opacity var(--fast, 120ms); }
+li.space-post:hover .post-tools,
+li.space-post:focus-within .post-tools,
+li.space-post[data-selected="true"] .post-tools,
+#messenger-stream:has(.post-pick input:checked) .post-tools { opacity: 1; }
+@media (hover: none) { .post-tools { opacity: 1; } }
+
+/* An approval's line: quiet and small, with the command in code type and the toggle in text type. */
+.space-post-literal { font-size: 12.5px; color: var(--text-2); }
+.space-post-literal .space-post-code > summary { font-family: var(--font-sans, system-ui, -apple-system, sans-serif); font-weight: 400; }
+
+/*
+ * Floating rather than in the flow. A hidden row that still reserved its height left a gap as tall as
+ * the buttons under every line of the conversation; laid over the message's top corner on hover, the
+ * tools take no room until somebody reaches for them.
+ */
+li.space-post .post-tools {
+  position: absolute;
+  top: -0.7rem;
+  right: 0.5rem;
+  z-index: 2;
+  margin: 0;
+  padding: 1px 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+@media (hover: none) {
+  li.space-post .post-tools { position: static; border: 0; background: none; box-shadow: none; padding: 0; }
+}
+#imbra-app[data-workspace-layout] .space-post-body.space-post-literal,
+#imbra-app .space-post-body.space-post-literal { font-size: 12.5px; color: var(--text-2); }
+/* A one-line approval or decision is a note in the run, not a message: it gets a note's spacing. */
+li.space-post:has(> .space-post-body.space-post-literal) { padding-top: 2px; padding-bottom: 2px; }
+#imbra-app[data-workspace-layout] .space-post-body.space-post-literal,
+#imbra-app .space-post-body.space-post-literal { padding-top: 2px; padding-bottom: 2px; }
+/* SmartGIS stays a compact, opt-in action above the evidence catalogue. */
+.wb-smartgis {
+  border-bottom: 1px solid var(--line, #d8d8d8);
+  padding: 0.45rem 0.65rem;
+}
+
+.wb-smartgis > summary {
+  cursor: pointer;
+}
+
+.wb-smartgis-form {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.wb-smartgis-form textarea {
+  resize: vertical;
+}

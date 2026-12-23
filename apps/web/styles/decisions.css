@@ -1,0 +1,204 @@
+/* ----------------------------------------------------------------------------------- blocked */
+
+/*
+ * The decision a run is waiting on, shown in the conversation.
+ *
+ * Somebody watching "Sending…" is looking here, not at a badge on a tab they have no reason to open.
+ * Four decisions once waited behind that badge while a question sat apparently unanswered, and three
+ * of them expired unanswered.
+ */
+.space-blocking {
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.9rem;
+}
+
+.space-blocking h3 { font-size: 0.9375rem; margin: 0 0 0.5rem; }
+
+.blocking-card + .blocking-card { border-top: 1px solid var(--border); margin-top: 0.6rem; padding-top: 0.6rem; }
+
+/* The command verbatim, wrapped rather than cut: a decision made on a truncated command is a decision
+   made on something other than what would run. */
+.blocking-action {
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+  padding: 0.4rem 0.5rem;
+  white-space: pre-wrap;
+}
+
+/* Your own record of refusing this, beside the decision.
+
+   Deliberately not styled as a warning. It is a fact about what you did, not the app taking a side --
+   colouring it like an error would be the interface leaning on a decision it has no business leaning
+   on, and the Allow button is meant to stay as available as it was. */
+/* Text that came from somewhere else, wrapped anywhere it has to be.
+
+   These panels quote strings the runtime supplies -- a refused shell command, a subject term, a
+   verdict, a tool name -- and any of them can be one unbroken run: a deep path, a base64 blob, a
+   hash. Without this a single 200-character path pushed the Settings view 1006px sideways, which is
+   the defect `.blocking-action` was already given `overflow-wrap: anywhere` to prevent. The panels
+   added later display the same kind of text and did not inherit the caution.
+
+   Scoped to the panels rather than to a list of classes. The first attempt named the four classes I
+   had used, and missed a plain `.muted` paragraph carrying a tool name -- which is exactly how this
+   rule rots: the next element added to one of these panels would have to remember to opt in. */
+#admin-learning,
+#admin-learning *,
+#admin-calibration,
+#admin-calibration *,
+#admin-training,
+#admin-training *,
+#knowledge-ontology,
+#knowledge-ontology *,
+.blocking-history {
+  overflow-wrap: anywhere;
+}
+
+.blocking-history {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin: 0 0 0.5rem;
+}
+
+.space-blocking .button-row { display: flex; gap: 0.4rem; }
+
+/* A picture nobody has chosen a model to read is neither ready nor broken. */
+.attachment[data-state="unread"] { border-style: dashed; }
+.attachment[data-state="unread"] .attachment-status { color: var(--text-3); }
+
+/*
+ * A dropped picture shows itself.
+ *
+ * A row of identical glyphs says four files are attached and nothing about which four. With
+ * photographs especially the thumbnail *is* the name — "16750.jpg" identifies nothing, and seeing the
+ * image is the whole reason for dropping one into a conversation.
+ */
+.attachment-thumb {
+  border-radius: var(--r-sm);
+  display: block;
+  /*
+   * Big enough to recognise the picture, which is the whole claim above.
+   *
+   * At 1.5rem — the size of the glyph it replaces — a photograph is a smudge, and two screenshots from
+   * the same afternoon are the same smudge. That is the failure this exists to fix, at a size that
+   * cannot fix it. This is still a chip and still sits on one line with the name beside it.
+   */
+  height: 2.5rem;
+  object-fit: cover;
+  width: 2.5rem;
+}
+
+.attachment:has(.attachment-thumb) { padding-left: 0.25rem; }
+
+/*
+ * The plan's shape, not a numbered list of its pieces.
+ *
+ * Indent is dependency depth: a piece sitting further right is waiting on the ones above and left of
+ * it. A run that broke a question into six and handed three to other agents used to look exactly like
+ * a run that did one thing.
+ */
+.program-node[data-depth="1"] { margin-left: 1.25rem; }
+.program-node[data-depth="2"] { margin-left: 2.5rem; }
+.program-node[data-depth="3"] { margin-left: 3.75rem; }
+.program-node[data-depth="4"] { margin-left: 5rem; }
+
+/* Where the work actually went: this piece did not run a step, it handed the step to somebody else. */
+.program-node[data-delegated="true"] { border-left: 3px solid var(--accent); padding-left: 0.5rem; }
+
+.program-node > div > span { display: block; }
+
+/* ------------------------------------------------------------------------------- who answers */
+
+/*
+ * Which model this message will go to, said before it goes.
+ *
+ * Small, under the box, out of the way until wanted — the answer to "who is about to reply" should be
+ * available without being an announcement. Choosing who answers was the least visible decision in the
+ * application, and the only lever was knowing that `@name` meant something.
+ */
+.messenger-route { grid-column: 1 / -1; margin: 0.15rem 0 0; }
+
+.route-pick {
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.25rem;
+  text-align: left;
+}
+
+.route-pick:hover:not(:disabled) { color: var(--text); text-decoration: underline; }
+/* Dictated by the message rather than by this control, so it is text and not a button. */
+.route-pick:disabled { cursor: default; opacity: 1; }
+
+/*
+ * The model and approval lists float over the conversation, above the button that opened them.
+ *
+ * They sat in the composer's own flow, so opening one grew the box upward from its pinned bottom
+ * edge: the button that was pressed moved 220 pixels up, an option landed where it had been, and a
+ * second click on the same spot changed the chat's model. Floated, the button stays under the pointer
+ * and a second click closes the list. `pickers.ts` lines each list up with its own button.
+ */
+.messenger-composer { position: relative; }
+
+.route-options {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  bottom: calc(100% + 4px);
+  box-shadow: var(--shadow-md);
+  box-sizing: border-box;
+  left: 0;
+  list-style: none;
+  margin: 0;
+  max-height: min(18rem, 60vh);
+  max-width: min(40rem, 100%);
+  min-width: min(16rem, 100%);
+  overflow-y: auto;
+  padding: 0.25rem;
+  position: absolute;
+  width: max-content;
+  z-index: 30;
+}
+
+.route-option {
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  display: flex;
+  font-size: 0.8125rem;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 0.35rem 0.5rem;
+}
+
+.route-option:hover, .route-option:focus-visible { background: var(--surface-2); outline: none; }
+.route-option[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+/* A name is never broken across lines; what it costs gives way instead. */
+.route-option-name { flex: none; font-weight: 500; white-space: nowrap; }
+.route-option-name + .muted { min-width: 0; text-align: right; }
+
+
+/*
+ * A checkbox is only as big as its label.
+ *
+ * The box itself is fifteen pixels, which sounds like a problem and is not: the label wraps it, so the
+ * whole row is the target and tapping the words works. What *was* two pixels short is the row — 22px
+ * against the 24 a pointer target needs, which is the difference between "small" and "missable" for
+ * anyone whose hands are not steady.
+ */
+.agent-traffic-toggle,
+.sidebar-settings label,
+label:has(> input[type="checkbox"]) {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+  min-height: 24px;
+}

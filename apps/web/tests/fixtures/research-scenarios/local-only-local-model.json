@@ -1,0 +1,440 @@
+{
+  "scenario": "local-only-local-model",
+  "describes": "Synthetic gateway scenario for local-only-local-model.",
+  "client": {
+    "message": "Summarise the synthetic note.",
+    "chosen": "local-only"
+  },
+  "command": {
+    "command_type": "problem.submit",
+    "payload": {
+      "objective": "Summarise the synthetic note.",
+      "must_stay_local": true,
+      "acceptance": {
+        "confidence_target": 0.9,
+        "requires_evidence": false
+      },
+      "execution_environment": {
+        "protocol": "imbra.execution/1",
+        "profile": "native",
+        "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+        "approval": "manual"
+      }
+    }
+  },
+  "outcome": {
+    "refused": null,
+    "ran_on": [
+      [
+        "local-provider",
+        "local-small"
+      ]
+    ],
+    "execution": "done",
+    "result": "satisfied"
+  },
+  "signature": [
+    "problem.submitted:execution_environment,idempotency_key,objective,persona,problem_id",
+    "context_manifest:budget_tokens,compiled_at,conversation_run_ids,excluded,included,over_budget_by,preamble_basis,preamble_tokens_estimate,receiving_model,reserve_tokens,retrieval_scope,total_tokens,window_basis,window_tokens",
+    "context_change:entered,left,retreated,tokens_after,tokens_before,unchanged_count",
+    "model_selected:because,estimated_cost,model,provider",
+    "step:step,type",
+    "assistant_text:text,type",
+    "usage:type,usage",
+    "done:reason,type",
+    "assistant.completed:artifact_labels,text",
+    "run.finished:limitations,status,terminal"
+  ],
+  "events": [
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-0",
+      "stream_id": "daemon",
+      "sequence": 0,
+      "event_type": "problem.submitted",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 1,
+      "occurred_at": "2030-01-01T00:00:00.000Z",
+      "payload": {
+        "execution_environment": {
+          "protocol": "imbra.execution/1",
+          "profile": "native",
+          "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2",
+          "approval": "manual",
+          "kind": "native",
+          "label": "Native sandbox"
+        },
+        "idempotency_key": "problem.submit:local-only-local-model",
+        "objective": "Summarise the synthetic note.",
+        "persona": null,
+        "problem_id": "problem-local-only-local-model"
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-1",
+      "stream_id": "daemon",
+      "sequence": 1,
+      "event_type": "context_manifest",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 2,
+      "occurred_at": "2030-01-01T00:00:01.000Z",
+      "payload": {
+        "budget_tokens": 8192,
+        "compiled_at": "2030-01-01T00:00:01.000Z",
+        "conversation_run_ids": [],
+        "excluded": [],
+        "included": [
+          {
+            "kind": "instruction",
+            "label": "your message",
+            "tokens": 8,
+            "transformation": "passed whole",
+            "content_hash": "eafd692b18e3d34453585524a596ed53f2c328220e7dded3f3964a00547c5298"
+          }
+        ],
+        "over_budget_by": 0,
+        "preamble_basis": "default",
+        "preamble_tokens_estimate": 1024,
+        "receiving_model": "local-small",
+        "reserve_tokens": 1024,
+        "retrieval_scope": {
+          "mode": "workspace"
+        },
+        "total_tokens": 8,
+        "window_basis": "class",
+        "window_tokens": 10240
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-2",
+      "stream_id": "daemon",
+      "sequence": 2,
+      "event_type": "context_change",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 3,
+      "occurred_at": "2030-01-01T00:00:02.000Z",
+      "payload": {
+        "entered": [
+          {
+            "kind": "instruction",
+            "label": "your message",
+            "tokens": 8,
+            "transformation": "passed whole",
+            "contentHash": "eafd692b18e3d34453585524a596ed53f2c328220e7dded3f3964a00547c5298"
+          }
+        ],
+        "left": [],
+        "retreated": [],
+        "tokens_after": 8,
+        "tokens_before": 0,
+        "unchanged_count": 0
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-3",
+      "stream_id": "daemon",
+      "sequence": 3,
+      "event_type": "model_selected",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 4,
+      "occurred_at": "2030-01-01T00:00:03.000Z",
+      "payload": {
+        "because": "available locally at no cost",
+        "model": "local-small",
+        "provider": "local-provider",
+        "estimated_cost": 0
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-4",
+      "stream_id": "daemon",
+      "sequence": 4,
+      "event_type": "step",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 5,
+      "occurred_at": "2030-01-01T00:00:04.000Z",
+      "payload": {
+        "step": 1,
+        "type": "step"
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-5",
+      "stream_id": "daemon",
+      "sequence": 5,
+      "event_type": "assistant_text",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 6,
+      "occurred_at": "2030-01-01T00:00:05.000Z",
+      "payload": {
+        "text": "The local model summarised the note.",
+        "type": "assistant_text"
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-6",
+      "stream_id": "daemon",
+      "sequence": 6,
+      "event_type": "usage",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 7,
+      "occurred_at": "2030-01-01T00:00:06.000Z",
+      "payload": {
+        "type": "usage",
+        "usage": {}
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-7",
+      "stream_id": "daemon",
+      "sequence": 7,
+      "event_type": "done",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 8,
+      "occurred_at": "2030-01-01T00:00:07.000Z",
+      "payload": {
+        "reason": "end",
+        "type": "done"
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-8",
+      "stream_id": "daemon",
+      "sequence": 8,
+      "event_type": "assistant.completed",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 9,
+      "occurred_at": "2030-01-01T00:00:08.000Z",
+      "payload": {
+        "artifact_labels": {
+          "9e6c73097cad00eefea767f18c8a6753baabbef79e8ff21939326b77be0a9f61": "response.txt"
+        },
+        "text": "The local model summarised the note."
+      },
+      "artifacts": [
+        {
+          "artifact_id": "9e6c73097cad00eefea767f18c8a6753baabbef79e8ff21939326b77be0a9f61",
+          "schema_id": "mixle-agent://result/text/1",
+          "schema_version": "1.0.0",
+          "content_sha256": "9e6c73097cad00eefea767f18c8a6753baabbef79e8ff21939326b77be0a9f61",
+          "media_type": "text/plain",
+          "revision": 1,
+          "size_bytes": 36
+        }
+      ],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "event-local-only-local-model-9",
+      "stream_id": "daemon",
+      "sequence": 9,
+      "event_type": "run.finished",
+      "subject_id": "run-local-only-local-model",
+      "subject_revision": 10,
+      "occurred_at": "2030-01-01T00:00:09.000Z",
+      "payload": {
+        "limitations": [],
+        "status": "satisfied",
+        "terminal": "done"
+      },
+      "artifacts": [],
+      "causation_id": "command-local-only-local-model",
+      "correlation_id": null,
+      "extensions": {}
+    }
+  ],
+  "workbench": {
+    "schema_version": "1.0.0",
+    "session": {
+      "schema_version": "1.0.0",
+      "session_id": "session-local-only-local-model",
+      "principal_id": "user:person",
+      "created_at": "2030-01-01T00:00:00.000Z",
+      "expires_at": "2030-01-01T01:00:00.000Z",
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [
+          "workspace:synthetic-local-only-local-model"
+        ],
+        "writable_scopes": [
+          "workspace:synthetic-local-only-local-model"
+        ],
+        "allowed_effects": [
+          "pure",
+          "read",
+          "write",
+          "external"
+        ],
+        "approvals": []
+      },
+      "event_cursor": "daemon:9",
+      "extensions": {
+        "imbra.app:credentials": [
+          {
+            "provider": "alpha-provider",
+            "default_model": "alpha",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": false
+          },
+          {
+            "provider": "local-provider",
+            "default_model": "local-small",
+            "variable": "(none)",
+            "configured": true,
+            "masked_prefix": null,
+            "local": true
+          }
+        ],
+        "imbra.app:default_binding": {
+          "provider": "alpha-provider",
+          "model": "alpha",
+          "usable": true,
+          "because": null
+        },
+        "imbra.app:execution_environments": {
+          "automatic_host_approval": true,
+          "default_profile": "native",
+          "live_approval": true,
+          "profiles": [
+            {
+              "available": true,
+              "id": "native",
+              "kind": "native",
+              "label": "Native sandbox",
+              "reason": "Synthetic test profile.",
+              "revision": "f945c888c750f67c38f47097c452aa850df194c67fe3186c9666a3a804ea71e2"
+            }
+          ],
+          "protocol": "imbra.execution/1",
+          "working_directory": true
+        }
+      }
+    },
+    "problem": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-local-only-local-model",
+      "objective": "Summarise the synthetic note.",
+      "output_schema": "mixle-agent://result/text/1",
+      "acceptance": {
+        "terminal": "done"
+      },
+      "evidence": [],
+      "inputs": [],
+      "authority": {
+        "principals": [
+          "user:person"
+        ],
+        "readable_scopes": [],
+        "writable_scopes": [],
+        "allowed_effects": [
+          "pure"
+        ],
+        "approvals": []
+      },
+      "budget": {
+        "wall_seconds": 0,
+        "cpu_seconds": 0,
+        "accelerator_seconds": 0,
+        "memory_bytes": 0,
+        "storage_bytes": 0,
+        "network_bytes": 0,
+        "tokens": 0,
+        "cost": 0,
+        "child_depth": 2
+      },
+      "parent_problem_id": null,
+      "extensions": {}
+    },
+    "program": {
+      "schema_version": "1.0.0",
+      "program_id": "program-run-local-only-local-model",
+      "problem_id": "problem-local-only-local-model",
+      "nodes": [
+        {
+          "node_id": "respond",
+          "operation": "respond",
+          "capability": null,
+          "dependencies": [],
+          "input_refs": [],
+          "child_problem": null,
+          "terminal": true
+        }
+      ],
+      "architecture_epoch": "synthetic",
+      "revision": 1,
+      "parent_program_sha256": null
+    },
+    "execution": {
+      "run_id": "run-local-only-local-model",
+      "revision": 0,
+      "status": "done",
+      "work": []
+    },
+    "result": {
+      "schema_version": "1.0.0",
+      "problem_id": "problem-local-only-local-model",
+      "status": "satisfied",
+      "output": {
+        "artifact_id": "9e6c73097cad00eefea767f18c8a6753baabbef79e8ff21939326b77be0a9f61",
+        "schema_id": "mixle-agent://result/text/1",
+        "schema_version": "1.0.0",
+        "content_sha256": "9e6c73097cad00eefea767f18c8a6753baabbef79e8ff21939326b77be0a9f61",
+        "media_type": "text/plain",
+        "revision": 1,
+        "size_bytes": 36
+      },
+      "evidence": [],
+      "limitations": [],
+      "unresolved": [],
+      "run_id": "run-local-only-local-model"
+    },
+    "approvals": []
+  }
+}

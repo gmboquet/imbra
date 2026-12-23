@@ -1,0 +1,466 @@
+{
+  "project_create": {
+    "schema_version": "1.0.0",
+    "id": "p",
+    "title": "Research",
+    "limits": {
+      "tokens": {
+        "unit": "token",
+        "ceiling": 100,
+        "renewable": false
+      }
+    },
+    "max_active": 2,
+    "max_outstanding": 1000,
+    "extensions": {
+      "lab:display": {
+        "accent": "teal",
+        "name": "研究"
+      }
+    }
+  },
+  "project_detail": {
+    "balance": {
+      "account": "project/p",
+      "resources": {
+        "tokens": {
+          "available": 100,
+          "ceiling": 100,
+          "renewable": false,
+          "reserved": 0,
+          "spent": 0,
+          "unit": "token"
+        }
+      },
+      "revision": 1
+    },
+    "counts": {},
+    "extensions": {
+      "lab:display": {
+        "accent": "teal",
+        "name": "研究"
+      }
+    },
+    "parent_balance": {
+      "account": "account/alice",
+      "resources": {
+        "tokens": {
+          "available": 100,
+          "ceiling": 100,
+          "renewable": false,
+          "reserved": 0,
+          "spent": 0,
+          "unit": "token"
+        }
+      },
+      "revision": 1
+    },
+    "project": {
+      "id": "p",
+      "max_active": 2,
+      "max_outstanding": 1000,
+      "revision": 1,
+      "state": "active",
+      "title": "Research"
+    },
+    "schema_version": "1.0.0"
+  },
+  "workspace_policy": {
+    "account": {
+      "account": "account/alice",
+      "resources": {
+        "tokens": {
+          "available": 100,
+          "ceiling": 100,
+          "renewable": false,
+          "reserved": 0,
+          "spent": 0,
+          "unit": "token"
+        }
+      },
+      "revision": 1
+    },
+    "can_dispatch": true,
+    "can_manage": true,
+    "extensions": {},
+    "max_active": 2,
+    "max_outstanding": 1000,
+    "principal": "alice",
+    "schema_version": "1.0.0"
+  },
+  "project_list": {
+    "extensions": {},
+    "items": [
+      {
+        "id": "p",
+        "max_active": 2,
+        "max_outstanding": 1000,
+        "revision": 1,
+        "state": "active",
+        "title": "Research"
+      }
+    ],
+    "next_cursor": null,
+    "schema_version": "1.0.0"
+  },
+  "revision_result": {
+    "extensions": {},
+    "revision": 2,
+    "schema_version": "1.0.0"
+  },
+  "task_page": {
+    "extensions": {},
+    "items": [
+      {
+        "assignee": null,
+        "due": "2026-09-30",
+        "error": null,
+        "id": "p/first",
+        "milestone": "Review",
+        "result": null,
+        "sequence": 1,
+        "state": "queued",
+        "title": "first"
+      }
+    ],
+    "next_cursor": null,
+    "schema_version": "1.0.0"
+  },
+  "change_page": {
+    "extensions": {},
+    "items": [
+      {
+        "detail": {
+          "action": "tasks_added",
+          "extensions": {},
+          "tasks": [
+            "p/first"
+          ]
+        },
+        "digest": "6293cdef4561661fccf77b9935317ec52cae75f3f02c29888a07bb087cde1516",
+        "request": "first",
+        "revision": 2
+      }
+    ],
+    "next_cursor": null,
+    "schema_version": "1.0.0"
+  },
+  "dispatch_result": {
+    "extensions": {},
+    "outcomes": {
+      "p/first": "submitted"
+    },
+    "schema_version": "1.0.0"
+  },
+  "pulse_result": {
+    "after": 1,
+    "extensions": {},
+    "remaining_cancellations": 0,
+    "schema_version": "1.0.0"
+  },
+  "plan_document": {
+    "criteria": [
+      "Every conclusion has a source"
+    ],
+    "extensions": {
+      "lab:display": {
+        "name": "研究"
+      }
+    },
+    "milestones": [
+      {
+        "due": "2026-09-30",
+        "id": "review",
+        "title": "Evidence review"
+      }
+    ],
+    "objective": "Assess the new evidence",
+    "schema_version": "1.0.0",
+    "sources": [
+      {
+        "artifact_id": "fixture-evidence",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "media_type": "text/plain",
+        "revision": 1,
+        "schema_id": "imbra.fixture",
+        "schema_version": "1.0.0",
+        "size_bytes": 3
+      }
+    ],
+    "strategy": "Compare primary measurements",
+    "tasks": [
+      {
+        "assignee": null,
+        "dependencies": [],
+        "due": null,
+        "id": "extract",
+        "instructions": "",
+        "kind": "ai",
+        "milestone": "review",
+        "resources": {},
+        "title": "Extract measurements"
+      },
+      {
+        "assignee": "alice",
+        "dependencies": [
+          "extract"
+        ],
+        "due": null,
+        "id": "check",
+        "instructions": "",
+        "kind": "human",
+        "milestone": "review",
+        "resources": {},
+        "title": "Check extraction"
+      }
+    ]
+  },
+  "plan_snapshot": {
+    "author": "alice",
+    "digest": "845851c9fed083f11362ae5eaeec3122a5202a23d93a0e4609c6c3cdf5df26a5",
+    "extensions": {},
+    "plan": {
+      "criteria": [
+        "Every conclusion has a source"
+      ],
+      "extensions": {
+        "lab:display": {
+          "name": "研究"
+        }
+      },
+      "milestones": [
+        {
+          "due": "2026-09-30",
+          "id": "review",
+          "title": "Evidence review"
+        }
+      ],
+      "objective": "Assess the new evidence",
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "artifact_id": "fixture-evidence",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "media_type": "text/plain",
+          "revision": 1,
+          "schema_id": "imbra.fixture",
+          "schema_version": "1.0.0",
+          "size_bytes": 3
+        }
+      ],
+      "strategy": "Compare primary measurements",
+      "tasks": [
+        {
+          "assignee": null,
+          "dependencies": [],
+          "due": null,
+          "id": "extract",
+          "instructions": "",
+          "kind": "ai",
+          "milestone": "review",
+          "resources": {},
+          "title": "Extract measurements"
+        },
+        {
+          "assignee": "alice",
+          "dependencies": [
+            "extract"
+          ],
+          "due": null,
+          "id": "check",
+          "instructions": "",
+          "kind": "human",
+          "milestone": "review",
+          "resources": {},
+          "title": "Check extraction"
+        }
+      ]
+    },
+    "project": "p",
+    "revision": 1,
+    "schema_version": "1.0.0"
+  },
+  "program_request": {
+    "schema_version": "1.0.0",
+    "request": "execute",
+    "expected_revision": 1,
+    "plan_revision": 1,
+    "programs": {
+      "double": {
+        "artifact_id": "sha256:ca593c1eee82f33409fa4dbf31846f82c1ed062fbdca575da796cc5742d81cce",
+        "schema_id": "imbra.runtime.program-bundle",
+        "schema_version": "1.0.0",
+        "content_sha256": "ca593c1eee82f33409fa4dbf31846f82c1ed062fbdca575da796cc5742d81cce",
+        "media_type": "application/octet-stream",
+        "revision": 1,
+        "size_bytes": 2226
+      }
+    },
+    "extensions": {
+      "lab:execution": "研究"
+    }
+  },
+  "program_result": {
+    "extensions": {
+      "lab:execution": "研究"
+    },
+    "plan_revision": 1,
+    "project": "p",
+    "revision": 2,
+    "schema_version": "1.0.0",
+    "tasks": {
+      "double": "p/plan-1/2820f7b46f81999e1fafde6ede68336e"
+    }
+  },
+  "result_request": {
+    "schema_version": "1.0.0",
+    "task": "p/plan-1/2820f7b46f81999e1fafde6ede68336e",
+    "extensions": {}
+  },
+  "result_preview_request": {
+    "schema_version": "1.0.0",
+    "task": "p/plan-1/2820f7b46f81999e1fafde6ede68336e",
+    "extensions": {},
+    "role": "output",
+    "index": 0
+  },
+  "task_result": {
+    "evidence": [
+      {
+        "artifact_id": "sha256:847771581a7fd8eb18d1550c6ad5e5b85c15dd2ec0382849c59e2ebb636f41c7",
+        "content_sha256": "847771581a7fd8eb18d1550c6ad5e5b85c15dd2ec0382849c59e2ebb636f41c7",
+        "media_type": "text/plain",
+        "revision": 1,
+        "schema_id": "test.evidence",
+        "schema_version": "1.0.0",
+        "size_bytes": 34
+      }
+    ],
+    "extensions": {},
+    "limitations": [],
+    "output": {
+      "artifact_id": "sha256:dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+      "content_sha256": "dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+      "media_type": "application/json",
+      "revision": 1,
+      "schema_id": "test.number",
+      "schema_version": "1.0.0",
+      "size_bytes": 77
+    },
+    "project": "p",
+    "schema_version": "1.0.0",
+    "status": "satisfied",
+    "task": "p/plan-1/2820f7b46f81999e1fafde6ede68336e",
+    "unresolved": []
+  },
+  "result_preview": {
+    "artifact": {
+      "artifact_id": "sha256:dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+      "content_sha256": "dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+      "media_type": "application/json",
+      "revision": 1,
+      "schema_id": "test.number",
+      "schema_version": "1.0.0",
+      "size_bytes": 77
+    },
+    "content": "W3sibWVhc3VyZW1lbnQiOiJzYW1wbGUgQSIsInZhbHVlIjoxMn0seyJtZWFzdXJlbWVudCI6InNhbXBsZSBCIiwidmFsdWUiOjE0fV0=",
+    "extensions": {},
+    "format": "json",
+    "index": 0,
+    "project": "p",
+    "role": "output",
+    "schema_version": "1.0.0",
+    "task": "p/plan-1/2820f7b46f81999e1fafde6ede68336e"
+  },
+  "human_completion_request": {
+    "schema_version": "1.0.0",
+    "plan_revision": 1,
+    "task": "review",
+    "request": "human-review",
+    "note": "Checked the measurements against the source.",
+    "evidence": [
+      {
+        "artifact_id": "sha256:dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+        "content_sha256": "dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+        "media_type": "application/json",
+        "revision": 1,
+        "schema_id": "test.number",
+        "schema_version": "1.0.0",
+        "size_bytes": 77
+      }
+    ],
+    "extensions": {}
+  },
+  "human_completion": {
+    "actor": "alice",
+    "completed_at": "2026-09-07T18:59:21.770338+00:00",
+    "evidence": [
+      {
+        "artifact_id": "sha256:dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+        "content_sha256": "dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+        "media_type": "application/json",
+        "revision": 1,
+        "schema_id": "test.number",
+        "schema_version": "1.0.0",
+        "size_bytes": 77
+      }
+    ],
+    "extensions": {},
+    "note": "Checked the measurements against the source.",
+    "plan_revision": 1,
+    "project": "p",
+    "receipt": {
+      "artifact_id": "sha256:8b928f037e1cca87147374e1628462c85d77d18c61b0599f3502adb8c8f3be6a",
+      "content_sha256": "8b928f037e1cca87147374e1628462c85d77d18c61b0599f3502adb8c8f3be6a",
+      "media_type": "application/json",
+      "revision": 1,
+      "schema_id": "imbra.project.human-attestation",
+      "schema_version": "1.0.0",
+      "size_bytes": 677
+    },
+    "schema_version": "1.0.0",
+    "task": "review"
+  },
+  "human_task_page": {
+    "extensions": {},
+    "items": [
+      {
+        "can_complete": false,
+        "completion": {
+          "actor": "alice",
+          "completed_at": "2026-09-07T18:59:21.770338+00:00",
+          "evidence": [
+            {
+              "artifact_id": "sha256:dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+              "content_sha256": "dfe7515b400f9ac29738d13eb2bae81c904512e1a6e2e79504e677ac3c5d39c0",
+              "media_type": "application/json",
+              "revision": 1,
+              "schema_id": "test.number",
+              "schema_version": "1.0.0",
+              "size_bytes": 77
+            }
+          ],
+          "note": "Checked the measurements against the source.",
+          "plan_revision": 1,
+          "project": "p",
+          "receipt": {
+            "artifact_id": "sha256:8b928f037e1cca87147374e1628462c85d77d18c61b0599f3502adb8c8f3be6a",
+            "content_sha256": "8b928f037e1cca87147374e1628462c85d77d18c61b0599f3502adb8c8f3be6a",
+            "media_type": "application/json",
+            "revision": 1,
+            "schema_id": "imbra.project.human-attestation",
+            "schema_version": "1.0.0",
+            "size_bytes": 677
+          },
+          "task": "review"
+        },
+        "task": "review",
+        "waiting_for": []
+      }
+    ],
+    "next_cursor": null,
+    "plan_revision": 1,
+    "project": "p",
+    "schema_version": "1.0.0"
+  }
+}

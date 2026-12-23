@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "application-workbench-vertical-slice",
+  "session": {
+    "schema_version": "1.0.0",
+    "session_id": "session-field-study-01",
+    "principal_id": "user:scientist",
+    "created_at": "2026-07-17T08:00:00Z",
+    "expires_at": "2026-07-17T18:00:00Z",
+    "authority": {
+      "principals": ["user:scientist"],
+      "readable_scopes": ["project:field-study"],
+      "writable_scopes": ["project:field-study"],
+      "allowed_effects": ["pure", "read", "write"],
+      "approvals": []
+    },
+    "event_cursor": "run:field-study:7",
+    "extensions": {
+      "imbra.app:display_name": "Field study"
+    }
+  },
+  "problem": {
+    "schema_version": "1.0.0",
+    "problem_id": "problem-groundwater-01",
+    "objective": "Estimate the groundwater source region and explain the uncertainty.",
+    "output_schema": "imbra://science/posterior-summary/1",
+    "acceptance": {
+      "credible_mass": 0.95,
+      "requires_evidence": true
+    },
+    "evidence": ["observation-set-01"],
+    "inputs": [],
+    "authority": {
+      "principals": ["user:scientist"],
+      "readable_scopes": ["project:field-study"],
+      "writable_scopes": ["project:field-study"],
+      "allowed_effects": ["pure", "read", "write"],
+      "approvals": []
+    },
+    "budget": {
+      "wall_seconds": 900,
+      "cpu_seconds": 3600,
+      "accelerator_seconds": 0,
+      "memory_bytes": 4294967296,
+      "storage_bytes": 1073741824,
+      "network_bytes": 104857600,
+      "tokens": 20000,
+      "cost": 25,
+      "child_depth": 3
+    },
+    "parent_problem_id": null,
+    "extensions": {
+      "imbra.app:priority": "normal"
+    }
+  },
+  "program": {
+    "schema_version": "1.0.0",
+    "program_id": "program-groundwater-01",
+    "problem_id": "problem-groundwater-01",
+    "nodes": [
+      {
+        "node_id": "collect",
+        "operation": "call",
+        "capability": {
+          "capability_id": "imbra.data.observations.read",
+          "version": "1.0.0",
+          "input_schema": "imbra://data/query/1",
+          "output_schema": "imbra://data/observations/1",
+          "effects": ["read"],
+          "verifier": "imbra.eval.data.lineage"
+        },
+        "dependencies": [],
+        "input_refs": ["observation-set-01"],
+        "child_problem": null,
+        "terminal": false
+      },
+      {
+        "node_id": "invert",
+        "operation": "call",
+        "capability": {
+          "capability_id": "imbra.math.inference.posterior",
+          "version": "1.0.0",
+          "input_schema": "imbra://math/inverse-problem/1",
+          "output_schema": "imbra://math/posterior/1",
+          "effects": ["pure"],
+          "verifier": "imbra.eval.posterior.calibration"
+        },
+        "dependencies": ["collect"],
+        "input_refs": [],
+        "child_problem": null,
+        "terminal": false
+      },
+      {
+        "node_id": "report",
+        "operation": "synthesize",
+        "capability": null,
+        "dependencies": ["invert"],
+        "input_refs": [],
+        "child_problem": null,
+        "terminal": true
+      }
+    ],
+    "architecture_epoch": "epoch-2026-07",
+    "revision": 2,
+    "parent_program_sha256": null
+  },
+  "execution": {
+    "run_id": "run-field-study-01",
+    "revision": 7,
+    "status": "partial",
+    "work": [
+      {
+        "work_id": "work-collect-01",
+        "node_id": "collect",
+        "status": "satisfied",
+        "progress": 1,
+        "worker": "data-reader-2"
+      },
+      {
+        "work_id": "work-invert-01",
+        "node_id": "invert",
+        "status": "satisfied",
+        "progress": 1,
+        "worker": "inference-worker-4"
+      },
+      {
+        "work_id": "work-report-01",
+        "node_id": "report",
+        "status": "partial",
+        "progress": 0.72,
+        "worker": "synthesis-worker-1"
+      }
+    ]
+  },
+  "event_page": {
+    "schema_version": "1.0.0",
+    "events": [
+      {
+        "schema_version": "1.0.0",
+        "event_id": "event-field-study-07",
+        "stream_id": "run:field-study",
+        "sequence": 7,
+        "event_type": "work.progressed",
+        "subject_id": "work-report-01",
+        "subject_revision": 3,
+        "occurred_at": "2026-07-17T08:04:00Z",
+        "payload": {
+          "progress": 0.72,
+          "status": "partial"
+        },
+        "artifacts": [],
+        "causation_id": "command-problem-submit-01",
+        "correlation_id": "run-field-study-01",
+        "extensions": {
+          "imbra.app:summary": "Evidence synthesis is in progress"
+        }
+      }
+    ],
+    "next_cursor": "run:field-study:7",
+    "has_more": false
+  },
+  "result": {
+    "schema_version": "1.0.0",
+    "problem_id": "problem-groundwater-01",
+    "status": "partial",
+    "output": {
+      "artifact_id": "artifact-posterior-01",
+      "schema_id": "imbra://science/posterior-summary/1",
+      "schema_version": "1.0.0",
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "media_type": "application/json",
+      "revision": 1,
+      "size_bytes": 18420
+    },
+    "evidence": [
+      {
+        "artifact_id": "artifact-lineage-01",
+        "schema_id": "imbra://data/lineage/1",
+        "schema_version": "1.0.0",
+        "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "media_type": "application/json",
+        "revision": 1,
+        "size_bytes": 8040
+      }
+    ],
+    "limitations": [
+      "One monitoring well has a two-day observation gap."
+    ],
+    "unresolved": [
+      "External precipitation data has not been admitted."
+    ],
+    "run_id": "run-field-study-01"
+  },
+  "knowledge": {
+    "snapshot_id": "knowledge-field-study-12",
+    "claims": [
+      {
+        "claim_id": "claim-flow-direction-01",
+        "statement": "The median inferred flow direction is northeast.",
+        "state": "supported",
+        "confidence": 0.86,
+        "evidence_ids": ["artifact-lineage-01"]
+      }
+    ],
+    "gaps": [
+      {
+        "gap_id": "gap-precipitation-01",
+        "statement": "Precipitation forcing for the final two days is missing.",
+        "state": "unresolved"
+      }
+    ]
+  },
+  "approvals": [
+    {
+      "schema_version": "1.0.0",
+      "approval_id": "approval-weather-01",
+      "command_id": "command-weather-fetch-01",
+      "requested_authority": {
+        "principals": ["user:scientist"],
+        "readable_scopes": ["project:field-study"],
+        "writable_scopes": [],
+        "allowed_effects": ["external"],
+        "approvals": ["approval-weather-01"]
+      },
+      "action": "Fetch two days of precipitation observations from the configured weather provider.",
+      "reason": "Resolve the forcing-data gap before final posterior synthesis.",
+      "expires_at": "2026-07-17T12:00:00Z",
+      "evidence": [
+        {
+          "artifact_id": "artifact-lineage-01",
+          "schema_id": "imbra://data/lineage/1",
+          "schema_version": "1.0.0",
+          "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "media_type": "application/json",
+          "revision": 1,
+          "size_bytes": 8040
+        }
+      ],
+      "rollback": "Discard the fetched candidate observations before Knowledge admission."
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "artifact-posterior-01",
+      "schema_id": "imbra://science/posterior-summary/1",
+      "schema_version": "1.0.0",
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "media_type": "application/json",
+      "revision": 1,
+      "size_bytes": 18420
+    },
+    {
+      "artifact_id": "artifact-lineage-01",
+      "schema_id": "imbra://data/lineage/1",
+      "schema_version": "1.0.0",
+      "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "media_type": "application/json",
+      "revision": 1,
+      "size_bytes": 8040
+    }
+  ]
+}

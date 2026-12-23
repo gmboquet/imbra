@@ -1,0 +1,11 @@
+{
+  "map.altitude": "高度角",
+  "map.azimuth": "方位角",
+  "map.exaggeration": "垂直誇張",
+  "map.export": "匯出",
+  "map.exportFailed": "此瀏覽器無法將地圖繪製成影像，因此未儲存任何內容。",
+  "map.extent": "範圍",
+  "map.pause": "暫停",
+  "map.play": "播放",
+  "map.sun": "光照"
+}

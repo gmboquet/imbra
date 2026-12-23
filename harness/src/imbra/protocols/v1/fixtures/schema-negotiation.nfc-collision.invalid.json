@@ -1,0 +1,21 @@
+{
+  "case_id": "namespace-identities-colliding-after-nfc-fail-closed",
+  "producer": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "readable_versions": ["1.0.0"],
+    "writable_versions": ["1.0.0"],
+    "understood_extension_namespaces": ["café"],
+    "preserves_unknown_extensions": true
+  },
+  "consumer": {
+    "schema_id": "https://imbra.ai/protocols/example",
+    "readable_versions": ["1.0.0"],
+    "writable_versions": ["1.0.0"],
+    "understood_extension_namespaces": ["café"],
+    "preserves_unknown_extensions": true
+  },
+  "required_extension_namespaces": ["café", "café"],
+  "expected": {
+    "error": "invalid_support"
+  }
+}

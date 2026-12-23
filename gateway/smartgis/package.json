@@ -1,0 +1,14 @@
+{
+  "name": "@imbra/gateway-smartgis",
+  "private": true,
+  "version": "0.2.1",
+  "type": "module",
+  "main": "./dist/smartgis.js",
+  "types": "./dist/smartgis.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}

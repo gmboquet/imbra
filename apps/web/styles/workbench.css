@@ -1,0 +1,805 @@
+/* =============================================================================================
+   The research workbench
+
+   A second scale, not a replacement. Everything below is scoped to `.workbench`, so the messenger,
+   activity and settings views keep the reading layout the rest of this file describes: 15px base,
+   1.55 leading, roomy panels. That is right for reading and wrong for an instrument.
+
+   The instrument's problem is different. A run worth looking at is 137 tool calls across six
+   modalities, and the reader needs four of them visible at once — the data, the store, the chain,
+   and what the model concluded. At the reading scale, four panels of that on one screen is four
+   scrollbars and no context. So: 12px base, 1px gaps, 22px chrome, and 40 table rows in 400px
+   rather than twelve.
+
+   Nothing here decides what is shown. The honesty markers — NOT RUN, FAILED, UNSUPPORTED, the
+   dimming of a panel that cannot express the selection — are decided in TypeScript and only
+   coloured here.
+   ============================================================================================= */
+
+/* The view's own header, compressed.
+   A 26px heading over four lines of lede is right for a page somebody reads and wrong above an
+   instrument: it was ninety pixels of introduction over the panels, on every visit, forever. The
+   sentence still earns its place the first time — so it stays, at the size of a caption. */
+[data-view="research"] > h2 { font-size: 1.05rem; margin-bottom: 0.15rem; }
+[data-view="research"] > .lede {
+  color: var(--text-3);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin: 0 0 0.5rem;
+  max-width: 92ch;
+}
+
+.workbench {
+  --fs-base: 12px;
+  --fs-data: 11px;
+  --fs-label: 10px;
+  --fs-title: 11px;
+  --fs-num: 13px;
+  --lh: 1.35;
+  --lh-data: 1.25;
+  --pad-panel: 8px;
+  /* The divider *is* the gap. Six panels then spend six pixels on furniture rather than eighty. */
+  --gap: 1px;
+  --row-h: 20px;
+  --titlebar-h: 22px;
+
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-base);
+  gap: var(--gap);
+  height: calc(100vh - 11rem);
+  line-height: var(--lh);
+  min-height: 24rem;
+}
+
+/* One object, not a scatter of cards.
+   Every panel was the same flat white as the page with a hairline outline, so nothing grouped and
+   nothing receded — which is the same complaint this stylesheet's own header makes about the version
+   before it. The instrument gets an edge and a recessed ground; the panels sit on it. */
+.wb-dock-root {
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  border-radius: 0 0 2px 2px;
+  border-top: 0;
+}
+.workbench > .wb-bar {
+  border: 1px solid var(--border-strong);
+  border-bottom-color: var(--border);
+}
+
+.workbench button,
+.workbench input,
+.workbench select {
+  border-radius: 2px;
+  font-size: var(--fs-data);
+}
+
+/* Overlay, and 7px. A 15px scrollbar inside a 200px panel is 7% of the panel. */
+.workbench *::-webkit-scrollbar { height: 7px; width: 7px; }
+.workbench *::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+.workbench *::-webkit-scrollbar-track { background: transparent; }
+.workbench * { scrollbar-width: thin; }
+
+/* ------------------------------------------------------------------------------------ the bar */
+
+.wb-bar {
+  align-items: center;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  height: var(--titlebar-h);
+  padding: 0 var(--pad-panel);
+}
+
+/* Outlined boxes with uppercase labels, all the same weight, read as a 1998 toolbar. These are text
+   until you point at them, which is what a toolbar in an instrument should be. */
+.wb-bar-button,
+.wb-toggle,
+.wb-button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  text-transform: uppercase;
+}
+
+.wb-bar-button:hover, .wb-toggle:hover, .wb-button:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.wb-button { border-color: var(--border); color: var(--text); }
+
+/* The definition of an edge: reachable in one click, not three lines resident in a 22px strip. */
+.wb-why { position: relative; }
+.wb-why > summary {
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  list-style: none;
+  padding: 2px 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wb-why > summary::-webkit-details-marker { display: none; }
+.wb-why > summary::before { content: "ⓘ "; }
+.wb-why[open] > summary { color: var(--accent-text); }
+.wb-why-note {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-2);
+  font-size: var(--fs-data);
+  left: 0;
+  line-height: var(--lh-data);
+  margin: 0;
+  padding: 6px 8px;
+  position: absolute;
+  top: 100%;
+  width: 300px;
+  z-index: 6;
+}
+
+.wb-bar-selection {
+  color: var(--accent-text);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  margin-left: auto;
+  text-transform: uppercase;
+}
+
+.wb-status {
+  color: var(--text-3);
+  flex: none;
+  font-size: var(--fs-label);
+  margin: 0;
+  padding: 0 var(--pad-panel);
+}
+
+/* ----------------------------------------------------------------------------------- the dock */
+
+.wb-dock-root { flex: 1 1 auto; min-height: 0; position: relative; }
+.wb-dock { height: 100%; position: relative; }
+.wb-dock-tree { display: flex; height: 100%; }
+
+.wb-split { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; }
+.wb-split[data-orientation="row"] { flex-direction: row; }
+.wb-split[data-orientation="column"] { flex-direction: column; }
+.wb-pane { display: flex; min-height: 0; min-width: 0; overflow: hidden; }
+.wb-pane > * { flex: 1 1 auto; min-height: 0; min-width: 0; }
+
+/* One pixel of line inside four pixels of grab. A one-pixel target cannot be hit with a mouse, and a
+   four-pixel line is a gutter — so the hit area is the element and the line is drawn inside it. The
+   first version padded a 1px element by 1.5px each side, which under `box-sizing: border-box` simply
+   produced a 3px line: the whole reason the gap is one pixel, undone by the thing meant to be
+   invisible. */
+.wb-divider {
+  background: transparent;
+  border: 0;
+  flex: none;
+  position: relative;
+  z-index: 2;
+}
+.wb-divider::after {
+  background: var(--border);
+  content: "";
+  position: absolute;
+}
+.wb-divider[data-orientation="row"] { cursor: col-resize; margin: 0 -1.5px; width: 4px; }
+.wb-divider[data-orientation="row"]::after { bottom: 0; left: 1.5px; top: 0; width: 1px; }
+.wb-divider[data-orientation="column"] { cursor: row-resize; height: 4px; margin: -1.5px 0; }
+.wb-divider[data-orientation="column"]::after { height: 1px; left: 0; right: 0; top: 1.5px; }
+.wb-divider:hover::after, .wb-divider.is-dragging::after, .wb-divider:focus-visible::after {
+  background: var(--accent);
+}
+
+/* -------------------------------------------------------------------------------- the tabsets */
+
+.wb-tabset {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* One 22px strip doing both jobs: the tabs are the title bar. A tab strip above a title bar is
+   44px of chrome over a body that may be 120px tall. */
+.wb-titlebar {
+  align-items: stretch;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  gap: 1px;
+  height: var(--titlebar-h);
+  overflow: hidden;
+}
+
+.wb-tab-handle {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--border);
+  color: var(--text-2);
+  cursor: grab;
+  font-size: var(--fs-title);
+  letter-spacing: 0.06em;
+  padding: 0 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wb-tab-handle.is-active { background: var(--surface); color: var(--text); }
+.wb-tab-handle.is-focused { box-shadow: inset 0 -2px 0 var(--accent); }
+.wb-tab-handle[aria-grabbed="true"] { cursor: grabbing; opacity: 0.6; }
+/* Something to say it can be dragged. A title bar that is also the drag handle looks like a label
+   until somebody happens to try, and "snap in place" is the feature nobody would have found. */
+.wb-tab-handle::before {
+  color: var(--text-3);
+  content: "⠿";
+  font-size: 9px;
+  margin-right: 5px;
+  opacity: 0;
+  transition: opacity var(--fast);
+}
+.wb-titlebar:hover .wb-tab-handle::before, .wb-tab-handle:focus-visible::before { opacity: 1; }
+
+.wb-titlebar-spacer { flex: 1 1 auto; }
+
+.wb-subtitle {
+  align-self: center;
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  max-width: 60%;
+  overflow: hidden;
+  padding-right: 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-overflow { position: relative; }
+.wb-overflow > summary {
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: var(--fs-title);
+  line-height: var(--titlebar-h);
+  list-style: none;
+  padding: 0 8px;
+}
+.wb-overflow > summary::-webkit-details-marker { display: none; }
+.wb-overflow-menu {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  right: 0;
+  top: var(--titlebar-h);
+  z-index: 6;
+}
+.wb-overflow-item {
+  background: none;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--fs-data);
+  padding: 4px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.wb-overflow-item:hover { background: var(--surface-3); }
+
+.wb-tabset-body { display: flex; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.wb-tabset.is-maximised { flex: 1 1 100%; }
+
+/* --------------------------------------------------------------------------------- the panels */
+
+.wb-panel { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; min-width: 0; position: relative; }
+.wb-panel-body { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: auto; padding: 0; }
+
+/* A panel that cannot express the current selection dims. It does not clear: clearing would assert
+   that nothing here relates to the selection, which is a claim about the data. */
+.wb-panel.is-dim { opacity: 0.6; }
+
+.wb-panel-compact { display: none; }
+.wb-panel.is-compact > .wb-panel-body { display: none; }
+.wb-panel.is-compact > .wb-panel-compact { display: flex; flex: 1 1 auto; }
+
+.wb-toolbar {
+  align-items: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  gap: 4px;
+  min-height: var(--titlebar-h);
+  padding: 0 var(--pad-panel);
+}
+.wb-toolbar-controls { align-items: center; display: flex; gap: 6px; }
+
+/* The controls, which were the loudest thing on the screen.
+   A native `<select>` inside a 22px strip brings its own chrome — a raised bezel, a platform arrow,
+   its own idea of height — and four of them across a toolbar is what makes a dense workspace read as
+   a form. These keep the browser's behaviour and drop its costume. */
+.wb-select, .wb-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--text-2);
+  max-width: 14rem;
+  padding: 1px 4px;
+}
+.wb-select:hover, .wb-input:hover { background-color: var(--surface-3); }
+.wb-select:focus-visible, .wb-input:focus-visible { border-color: var(--accent); color: var(--text); }
+
+/* The arrow, drawn rather than inherited, so it is the same on every platform and follows the theme. */
+.wb-select {
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 7px center, right 4px center;
+  background-repeat: no-repeat;
+  background-size: 3px 3px, 3px 3px;
+  padding-right: 14px;
+}
+/* The list itself is the platform's, so its own surface has to be readable in both themes. */
+.wb-select option { background: var(--surface); color: var(--text); }
+
+/* Spinners belong on a quantity somebody nudges. A corner frequency is typed. */
+.wb-input[type="number"]::-webkit-inner-spin-button,
+.wb-input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.wb-input[type="number"] { -moz-appearance: textfield; font-variant-numeric: tabular-nums; text-align: right; }
+.wb-input[type="search"], .wb-input[type="text"], .wb-input[type="date"] {
+  border-bottom-color: var(--border);
+}
+
+.wb-field { align-items: center; display: flex; gap: 4px; }
+.wb-field .wb-input { width: 3.6rem; }
+
+.wb-stage { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; }
+
+.wb-note {
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  line-height: var(--lh-data);
+  margin: 0;
+  padding: 3px var(--pad-panel);
+}
+
+/* --------------------------------------------------------------------------- type and markers */
+
+.wb-label {
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wb-num, .is-num, .wb-mono {
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+}
+.wb-num { font-size: var(--fs-num); }
+.wb-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-data); }
+.wb-dim { color: var(--text-3); }
+
+/*
+ * An alternative in Research › Alternatives: its name, pin and standing on one line, what it departed
+ * from and what it changed beneath. The row had no layout at all, so its spans ran into each other:
+ * "…file hand-offspinned at knowledge-0evidence moved on", "…carried outstages declare…".
+ */
+.branch-list { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.branch-row { display: grid; gap: 2px; justify-items: start; }
+.branch-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.branch-label { font-weight: 600; }
+.branch-snapshot, .branch-standing, .branch-parent { color: var(--text-3); font-size: var(--fs-data); }
+.branch-standing.is-behind { color: var(--warning); }
+/* A question in Research › Questions: its words and its state on one line — "…end to end?open" before. */
+.question-list { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+.question-row { display: grid; gap: 4px; justify-items: start; }
+.question-row > p { margin: 0; }
+.question-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.question-text { font-weight: 600; }
+.question-state { color: var(--text-3); font-size: var(--fs-label); letter-spacing: 0.06em; text-transform: uppercase; }
+.question-refs.is-challenge, .question-stale { color: var(--warning); }
+
+.wb-chip {
+  border: 1px solid var(--border-strong);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  padding: 0 3px;
+  white-space: nowrap;
+}
+.wb-chip-warn { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning); }
+.wb-chip-bad { background: var(--error-soft); border-color: var(--error); color: var(--error); }
+.wb-chip-good { background: var(--success-soft); border-color: var(--accent); color: var(--success-text); }
+
+.wb-link {
+  background: none;
+  border: 0;
+  color: var(--accent-text);
+  cursor: pointer;
+  font-size: var(--fs-data);
+  padding: 0 3px;
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------------------------- the states */
+
+.wb-state {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: var(--pad-panel);
+}
+.wb-state-line { color: var(--text-2); font-size: var(--fs-data); margin: 0; max-width: 40ch; text-align: center; }
+.wb-state-error .wb-state-line { color: var(--error); }
+.wb-state-request { display: block; font-size: var(--fs-label); margin-top: 4px; }
+
+/* ---------------------------------------------------------------------------------- the tables */
+
+.wb-thead, .wb-tr {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  line-height: var(--lh-data);
+  min-height: var(--row-h);
+  padding: 0 var(--pad-panel);
+}
+.wb-thead { border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1; background: var(--surface); }
+.wb-th {
+  background: none;
+  border: 0;
+  color: var(--text-3);
+  cursor: pointer;
+  flex: 1 1 0;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wb-th.is-num, .wb-td.is-num { text-align: right; }
+.wb-td {
+  flex: 1 1 0;
+  font-size: var(--fs-data);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wb-tr:hover { background: var(--surface-2); }
+.wb-tr.is-selected { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.wb-tr.is-unavailable { opacity: 0.55; }
+.wb-rows-plain, .wb-calls { display: flex; flex-direction: column; }
+.wb-call-row { cursor: pointer; }
+/* Reserved whether or not this call carries a mark, so the columns beside it do not move row to row. */
+.wb-call-marks { display: flex; flex: 0 0 7.5rem; gap: 3px; justify-content: flex-end; overflow: visible; }
+
+.wb-table-stage { display: flex; flex-direction: column; overflow: hidden; }
+.wb-table-stage > .wb-thead { flex: none; }
+.wb-tbody { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; }
+.wb-spacer { pointer-events: none; }
+.wb-rows { left: 0; position: absolute; right: 0; top: 0; }
+.wb-stage.is-linked { box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* --------------------------------------------------------------------------------- the canvases */
+
+.wb-canvas { display: block; left: 0; position: absolute; top: 0; }
+.wb-lanes { inset: 0; pointer-events: none; position: absolute; }
+/* Inside the gutter the canvas leaves for it, so nothing is written over the signal. */
+.wb-lane {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  left: 0;
+  overflow: hidden;
+  padding-left: var(--pad-panel);
+  pointer-events: auto;
+  position: absolute;
+}
+.wb-lane.is-selected { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.wb-lane-name { font-size: var(--fs-data); font-weight: 600; line-height: 1.2; }
+.wb-lane-channel {
+  color: var(--text-3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-label);
+  line-height: 1.2;
+}
+.wb-lane-peak {
+  color: var(--text-2);
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.wb-lane .wb-chip { align-self: flex-start; margin-top: 2px; }
+
+.wb-readout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  bottom: 4px;
+  font-size: var(--fs-label);
+  left: 4px;
+  padding: 1px 4px;
+  position: absolute;
+}
+.wb-scalebar { bottom: 4px; position: absolute; right: 4px; text-align: center; }
+.wb-scalebar-rule { border-bottom: 2px solid var(--text-2); display: block; }
+.wb-legend { display: flex; gap: 10px; padding: 2px var(--pad-panel); position: absolute; right: 0; top: 0; }
+.wb-legend-item { align-items: baseline; display: flex; gap: 3px; }
+
+/* ----------------------------------------------------------------------------------- the chain */
+
+.wb-chain { display: flex; flex-direction: row; }
+.wb-chain-gutter { border-right: 1px solid var(--border); flex: none; padding-top: 0; width: 88px; }
+.wb-chain-row {
+  align-items: center;
+  color: var(--text-3);
+  display: flex;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  padding-left: 4px;
+  text-transform: uppercase;
+}
+.wb-chain-scroll { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; position: relative; }
+.wb-chain-canvas { position: absolute; }
+
+.wb-popover {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-size: var(--fs-label);
+  max-height: 60%;
+  overflow: auto;
+  padding: 4px 6px;
+  pointer-events: none;
+  position: absolute;
+  width: 320px;
+  z-index: 5;
+}
+.wb-popover-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px; }
+.wb-popover-timing { display: flex; gap: 6px; padding: 2px 0; }
+.wb-popover-label {
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  padding-top: 4px;
+  text-transform: uppercase;
+}
+.wb-popover-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.3;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wb-program, .wb-plan { list-style: none; margin: 0; padding: 4px var(--pad-panel); }
+.wb-program-row, .wb-plan-row {
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  line-height: var(--lh-data);
+  padding: 2px 0;
+}
+.wb-program-name { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-data); }
+.wb-plan-n { color: var(--text-3); font-size: var(--fs-label); min-width: 2.2em; text-align: right; }
+.wb-plan-text { flex: 1 1 16rem; font-size: var(--fs-data); }
+/* Not-done is displayed, never implied. Greyed and chipped, but present. */
+.wb-plan-row.is-not-run { opacity: 0.7; }
+.wb-plan-row.is-not-run .wb-plan-text { text-decoration: line-through solid var(--error) 1px; }
+
+/* ------------------------------------------------------------------------------- the reasoning */
+
+.wb-verdict {
+  align-items: baseline;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 3px var(--pad-panel);
+}
+/* A rejected run must not look like a successful one. */
+.wb-verdict.is-rejected { background: var(--error-soft); box-shadow: inset 3px 0 0 var(--error); }
+.wb-verdict.is-passed { background: var(--success-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.wb-verdict-why { color: var(--text); font-size: var(--fs-data); }
+.wb-verdict-count { color: var(--text-2); font-size: var(--fs-label); margin-left: auto; }
+
+.wb-tabs { gap: 0; }
+.wb-tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  padding: 0 8px;
+  text-transform: uppercase;
+}
+.wb-tab[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--text); }
+
+/* The answer, as the document it is.
+   It used to render with `white-space: pre-wrap` over the raw source, so a reviewer looking for one
+   number in a six-column table read `|---|---|---|` and `**Catalogue**` instead. The model writes a
+   report; this renders one. */
+.wb-answer {
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  padding: var(--pad-panel) 10px 12px;
+}
+
+.wb-answer-p { margin: 0 0 0.55em; }
+.wb-answer-heading {
+  color: var(--text);
+  font-weight: 640;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  margin: 1.1em 0 0.4em;
+}
+.wb-answer-heading:first-child { margin-top: 0; }
+h1.wb-answer-heading { font-size: 15px; }
+h2.wb-answer-heading { font-size: 13px; }
+/* The third level carries a rule rather than a size: below 13px a heading stops reading as one, and
+   a report that nests three deep still needs its sections to separate. */
+h3.wb-answer-heading {
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: var(--fs-data);
+  letter-spacing: 0.04em;
+  padding-top: 0.5em;
+  text-transform: uppercase;
+}
+
+.wb-answer-rule { border: 0; border-top: 1px solid var(--border); margin: 0.9em 0; }
+.wb-answer-list { margin: 0 0 0.6em; padding-left: 1.15em; }
+.wb-answer-list li { margin-bottom: 0.15em; }
+.wb-inline-code, .wb-answer-code code {
+  background: var(--surface-2);
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-data);
+  padding: 0 3px;
+}
+.wb-answer-code {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin: 0 0 0.6em;
+  overflow-x: auto;
+  padding: 6px 8px;
+}
+.wb-answer-code code { background: none; padding: 0; }
+
+/* Wide tables scroll inside themselves. A panel whose contents push the workspace sideways is a
+   worse failure than one column off the edge. */
+.wb-answer-tablebox { margin: 0 0 0.7em; max-width: 100%; overflow-x: auto; }
+.wb-answer-table { border-collapse: collapse; font-size: var(--fs-data); width: 100%; }
+.wb-answer-table th {
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 8px 3px 0;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wb-answer-table td {
+  border-bottom: 1px solid var(--border);
+  line-height: var(--lh-data);
+  padding: 2px 8px 2px 0;
+  vertical-align: top;
+}
+.wb-answer-table td.is-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.wb-answer-table tr:last-child td { border-bottom: 0; }
+.wb-figure {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+}
+/* A number with no call behind it is marked where it sits, not summarised into a footnote. */
+.wb-figure.is-unsupported { background: var(--error-soft); border-bottom: 1px dashed var(--error); color: var(--error); }
+.wb-unsupported-mark { font-weight: 700; }
+.wb-figure.is-linked { background: var(--accent-soft); }
+
+.wb-claims { display: flex; flex-direction: column; padding-bottom: var(--pad-panel); }
+.wb-claim {
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 3px var(--pad-panel);
+}
+.wb-claim.is-selected { background: var(--accent-soft); }
+.wb-claim-text { flex: 1 1 14rem; font-size: var(--fs-data); }
+
+.wb-decision {
+  border-top: 1px solid var(--border-strong);
+  flex: none;
+  padding: var(--pad-panel);
+}
+.wb-decision-head { align-items: baseline; display: flex; gap: 6px; }
+.wb-decision-value { font-size: var(--fs-num); letter-spacing: 0.02em; }
+.wb-decision-reason { font-size: var(--fs-data); line-height: var(--lh-data); margin: 2px 0 0; }
+
+/* ----------------------------------------------------------------------------------- the store */
+
+.wb-store { display: flex; flex-direction: row; }
+.wb-store-list { border-right: 1px solid var(--border); flex: 1 1 55%; min-width: 0; overflow: auto; }
+.wb-store-detail { flex: 1 1 45%; min-width: 0; overflow: auto; padding: 0 var(--pad-panel) var(--pad-panel); }
+.wb-store-row { cursor: pointer; }
+.wb-store-head { align-items: baseline; display: flex; gap: 6px; padding-top: 4px; }
+.wb-store-provenance { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0; }
+.wb-tree { font-size: var(--fs-data); margin-left: 4px; }
+.wb-tree > summary { color: var(--text-3); cursor: pointer; }
+.wb-tree-row { display: flex; gap: 6px; padding-left: 8px; }
+
+/* --------------------------------------------------------------------------------- the project */
+
+.wb-project { padding-bottom: var(--pad-panel); }
+.wb-spec { display: flex; flex-direction: column; gap: 2px; padding: var(--pad-panel); }
+.wb-spec-line { font-size: var(--fs-data); line-height: var(--lh-data); margin: 0; }
+.wb-milestone-form { display: flex; gap: 4px; padding: 4px var(--pad-panel); }
+/* Named apart from `.wb-bar`, which is the workspace's own top strip. Two things called "bar" in
+   one stylesheet is one rename away from a budget meter styling the toolbar. */
+.wb-meter { background: var(--surface-3); flex: 1 1 6rem; height: 6px; }
+.wb-meter-fill { background: var(--accent); display: block; height: 100%; }
+.wb-meter-fill.is-over { background: var(--error); }
+
+/* --------------------------------------------------------------------------------- the dropzone */
+
+.wb-dropzone {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border: 1px solid var(--accent);
+  opacity: 1;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 90ms linear;
+  z-index: 8;
+}
+.wb-dropzone[hidden] { display: none; }
+
+/* --------------------------------------------------------------------------------- small screens
+
+   Below 900px the dock stops being a dock. Panes stack, dividers go, and each panel keeps a usable
+   height — nothing more. Snapping panels into place on a phone is a gesture nobody wants, and a
+   half-working version of it would be worse than the stack. */
+
+@media (max-width: 900px) {
+  .workbench { height: auto; }
+  .wb-dock-tree, .wb-split { display: block; }
+  .wb-pane { display: block; }
+  .wb-divider { display: none; }
+  /* Bounded as well as floored. Without the cap a stacked panel grows to its content — the answer
+     alone came out five thousand pixels tall — so the panels beneath it are somewhere below the
+     horizon rather than in a list somebody can scan. Each keeps its own scroll instead. */
+  .wb-tabset { max-height: 80vh; min-height: 18rem; }
+  .wb-store, .wb-chain { flex-direction: column; }
+  .wb-chain-gutter { display: flex; overflow-x: auto; width: auto; }
+}

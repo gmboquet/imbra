@@ -1,0 +1,36 @@
+{
+  "case_id": "older-minor-version-with-unknown-extension-is-accepted",
+  "schema_id": "https://imbra.ai/test/versioned-compat-record",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "required_fields": ["record_id", "value"],
+      "optional_fields": [],
+      "extension_field": "extensions",
+      "extension_required": false
+    },
+    {
+      "version": "1.1.0",
+      "required_fields": ["record_id", "value"],
+      "optional_fields": ["confidence"],
+      "extension_field": "extensions",
+      "extension_required": false
+    }
+  ],
+  "document": {
+    "record_id": "record:one",
+    "value": {"measurement": 12.5},
+    "extensions": {
+      "acme:trace": {"source": "instrument:7", "samples": [1, 2, 3]}
+    },
+    "schema_version": "1.0.0"
+  },
+  "expected": {
+    "record_id": "record:one",
+    "value": {"measurement": 12.5},
+    "extensions": {
+      "acme:trace": {"source": "instrument:7", "samples": [1, 2, 3]}
+    },
+    "schema_version": "1.0.0"
+  }
+}

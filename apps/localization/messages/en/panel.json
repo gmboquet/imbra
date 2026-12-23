@@ -1,0 +1,22 @@
+{
+  "panel.calls": "Calls",
+  "panel.capability": "Tool provenance",
+  "panel.chain": "Chain",
+  "panel.computation": "Computation",
+  "panel.crossplot": "Crossplot",
+  "panel.data": "Data",
+  "panel.evidence": "Evidence",
+  "panel.filePreview": "File",
+  "panel.gap": "Gaps",
+  "panel.geoScene": "Reconstruction",
+  "panel.imagery": "Imagery",
+  "panel.knowledge": "Store",
+  "panel.map": "Map",
+  "panel.matrix": "Matrix",
+  "panel.progress": "Progress",
+  "panel.project": "Project",
+  "panel.reasoning": "Reasoning",
+  "panel.section": "Section",
+  "panel.seismic": "Seismic",
+  "panel.well": "Well"
+}

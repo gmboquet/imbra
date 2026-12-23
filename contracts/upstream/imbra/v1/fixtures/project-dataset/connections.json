@@ -1,0 +1,1299 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "synthetic-local-transport",
+  "cases": [
+    {
+      "name": "managed-connection-1",
+      "definition": "dataset_connection_list",
+      "value": {
+        "can_manage": true,
+        "connections": [],
+        "extensions": {},
+        "project": "project",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-2",
+      "definition": "dataset_connection_status_result",
+      "value": {
+        "connection_id": "a2a",
+        "extensions": {},
+        "project": "project",
+        "receipt": null,
+        "request": "missing-save",
+        "schema_version": "1.0.0",
+        "state": "missing"
+      }
+    },
+    {
+      "name": "managed-connection-3",
+      "definition": "dataset_connection_mutation_result",
+      "value": {
+        "connection": {
+          "config": {
+            "enabled": true,
+            "label": "Synthetic slack",
+            "options": {
+              "app": "A123",
+              "bot": "B123",
+              "channel": "C123",
+              "team": "T123",
+              "users": [
+                "U123"
+              ]
+            },
+            "protocol": "slack"
+          },
+          "credential_status": "stored",
+          "id": "slack",
+          "last_test": null,
+          "local_principal": "owner",
+          "mode": "synthetic",
+          "revision": 1
+        },
+        "extensions": {},
+        "project": "project",
+        "removed": false,
+        "request": "save-http-slack",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-4",
+      "definition": "dataset_connection_test_result",
+      "value": {
+        "connection": {
+          "config": {
+            "enabled": true,
+            "label": "Synthetic slack",
+            "options": {
+              "app": "A123",
+              "bot": "B123",
+              "channel": "C123",
+              "team": "T123",
+              "users": [
+                "U123"
+              ]
+            },
+            "protocol": "slack"
+          },
+          "credential_status": "stored",
+          "id": "slack",
+          "last_test": {
+            "checked_at": 1789347616.920461,
+            "revision": 1,
+            "status": "passed",
+            "summary": "Slack authenticated the configured workspace and bot. Channel/app access and signed inbound delivery still require an actual exchange."
+          },
+          "local_principal": "owner",
+          "mode": "synthetic",
+          "revision": 1
+        },
+        "extensions": {},
+        "project": "project",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-5",
+      "definition": "dataset_connection_mutation_result",
+      "value": {
+        "connection": {
+          "config": {
+            "enabled": true,
+            "label": "Synthetic a2a",
+            "options": {
+              "agent_card": {
+                "capabilities": {
+                  "extensions": [
+                    {
+                      "required": true,
+                      "uri": "urn:imbra:project-dataset:1"
+                    }
+                  ]
+                },
+                "defaultInputModes": [
+                  "application/json"
+                ],
+                "defaultOutputModes": [
+                  "application/json"
+                ],
+                "description": "Fixture",
+                "name": "Synthetic agent",
+                "securityRequirements": [
+                  {
+                    "schemes": {
+                      "bearer": {
+                        "list": []
+                      }
+                    }
+                  }
+                ],
+                "securitySchemes": {
+                  "bearer": {
+                    "httpAuthSecurityScheme": {
+                      "scheme": "Bearer"
+                    }
+                  }
+                },
+                "skills": [
+                  {
+                    "description": "Synthetic",
+                    "id": "gather",
+                    "name": "Gather",
+                    "tags": [
+                      "dataset"
+                    ]
+                  }
+                ],
+                "supportedInterfaces": [
+                  {
+                    "protocolBinding": "JSONRPC",
+                    "protocolVersion": "1.0",
+                    "url": "https://synthetic-agent.invalid/a2a"
+                  }
+                ],
+                "version": "1"
+              },
+              "card_url": "https://synthetic-agent.invalid/.well-known/agent-card.json",
+              "endpoint": "https://synthetic-agent.invalid/a2a",
+              "remote_principal": "agent:synthetic",
+              "security_scheme": "bearer",
+              "tenant": null
+            },
+            "protocol": "a2a"
+          },
+          "credential_status": "stored",
+          "id": "a2a",
+          "last_test": null,
+          "local_principal": "owner",
+          "mode": "synthetic",
+          "revision": 1
+        },
+        "extensions": {},
+        "project": "project",
+        "removed": false,
+        "request": "save-http-a2a",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-6",
+      "definition": "dataset_connection_test_result",
+      "value": {
+        "connection": {
+          "config": {
+            "enabled": true,
+            "label": "Synthetic a2a",
+            "options": {
+              "agent_card": {
+                "capabilities": {
+                  "extensions": [
+                    {
+                      "required": true,
+                      "uri": "urn:imbra:project-dataset:1"
+                    }
+                  ]
+                },
+                "defaultInputModes": [
+                  "application/json"
+                ],
+                "defaultOutputModes": [
+                  "application/json"
+                ],
+                "description": "Fixture",
+                "name": "Synthetic agent",
+                "securityRequirements": [
+                  {
+                    "schemes": {
+                      "bearer": {
+                        "list": []
+                      }
+                    }
+                  }
+                ],
+                "securitySchemes": {
+                  "bearer": {
+                    "httpAuthSecurityScheme": {
+                      "scheme": "Bearer"
+                    }
+                  }
+                },
+                "skills": [
+                  {
+                    "description": "Synthetic",
+                    "id": "gather",
+                    "name": "Gather",
+                    "tags": [
+                      "dataset"
+                    ]
+                  }
+                ],
+                "supportedInterfaces": [
+                  {
+                    "protocolBinding": "JSONRPC",
+                    "protocolVersion": "1.0",
+                    "url": "https://synthetic-agent.invalid/a2a"
+                  }
+                ],
+                "version": "1"
+              },
+              "card_url": "https://synthetic-agent.invalid/.well-known/agent-card.json",
+              "endpoint": "https://synthetic-agent.invalid/a2a",
+              "remote_principal": "agent:synthetic",
+              "security_scheme": "bearer",
+              "tenant": null
+            },
+            "protocol": "a2a"
+          },
+          "credential_status": "stored",
+          "id": "a2a",
+          "last_test": {
+            "checked_at": 1789347616.929375,
+            "revision": 1,
+            "status": "passed",
+            "summary": "The HTTPS agent card matches the saved A2A 1.0 JSONRPC dataset profile. RPC authentication and task execution remain untested."
+          },
+          "local_principal": "owner",
+          "mode": "synthetic",
+          "revision": 1
+        },
+        "extensions": {},
+        "project": "project",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-7",
+      "definition": "dataset_connection_status_result",
+      "value": {
+        "connection_id": "a2a",
+        "extensions": {},
+        "project": "project",
+        "receipt": {
+          "connection": {
+            "config": {
+              "enabled": true,
+              "label": "Synthetic a2a",
+              "options": {
+                "agent_card": {
+                  "capabilities": {
+                    "extensions": [
+                      {
+                        "required": true,
+                        "uri": "urn:imbra:project-dataset:1"
+                      }
+                    ]
+                  },
+                  "defaultInputModes": [
+                    "application/json"
+                  ],
+                  "defaultOutputModes": [
+                    "application/json"
+                  ],
+                  "description": "Fixture",
+                  "name": "Synthetic agent",
+                  "securityRequirements": [
+                    {
+                      "schemes": {
+                        "bearer": {
+                          "list": []
+                        }
+                      }
+                    }
+                  ],
+                  "securitySchemes": {
+                    "bearer": {
+                      "httpAuthSecurityScheme": {
+                        "scheme": "Bearer"
+                      }
+                    }
+                  },
+                  "skills": [
+                    {
+                      "description": "Synthetic",
+                      "id": "gather",
+                      "name": "Gather",
+                      "tags": [
+                        "dataset"
+                      ]
+                    }
+                  ],
+                  "supportedInterfaces": [
+                    {
+                      "protocolBinding": "JSONRPC",
+                      "protocolVersion": "1.0",
+                      "url": "https://synthetic-agent.invalid/a2a"
+                    }
+                  ],
+                  "version": "1"
+                },
+                "card_url": "https://synthetic-agent.invalid/.well-known/agent-card.json",
+                "endpoint": "https://synthetic-agent.invalid/a2a",
+                "remote_principal": "agent:synthetic",
+                "security_scheme": "bearer",
+                "tenant": null
+              },
+              "protocol": "a2a"
+            },
+            "credential_status": "stored",
+            "id": "a2a",
+            "last_test": null,
+            "local_principal": "owner",
+            "mode": "synthetic",
+            "revision": 1
+          },
+          "extensions": {},
+          "project": "project",
+          "removed": false,
+          "request": "save-http-a2a",
+          "schema_version": "1.0.0"
+        },
+        "request": "save-http-a2a",
+        "schema_version": "1.0.0",
+        "state": "saved"
+      }
+    },
+    {
+      "name": "managed-connection-8",
+      "definition": "dataset_exchange_destinations",
+      "value": {
+        "destinations": [
+          {
+            "can_reconcile": true,
+            "can_send": true,
+            "id": "a2a",
+            "integration": "managed-dataset:e4aeb49e8d9e5195c8727c3c6f89b33bfecd89dde5446ede6726a09c320c01e5",
+            "label": "Synthetic a2a",
+            "limitation": "The HTTPS agent card matches the saved A2A 1.0 JSONRPC dataset profile. RPC authentication and task execution remain untested.",
+            "mode": "synthetic",
+            "remote_principal": "agent:synthetic"
+          },
+          {
+            "can_reconcile": true,
+            "can_send": true,
+            "id": "slack",
+            "integration": "managed-dataset:e60984dd42aca494b7dc9f0859120f096381938f3fd5ff8891f5feba31fbf3a5",
+            "label": "Synthetic slack",
+            "limitation": "Slack authenticated the configured workspace and bot. Channel/app access and signed inbound delivery still require an actual exchange.",
+            "mode": "synthetic",
+            "remote_principal": "slack:T123:C123"
+          }
+        ],
+        "extensions": {},
+        "project": "project",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-9",
+      "definition": "dataset_exchange_submission_receipt",
+      "value": {
+        "accepted": {
+          "action": "delivery",
+          "collection": "dataset",
+          "event_sequence": 2,
+          "project": "project",
+          "record": {
+            "artifact": {
+              "artifact_id": "sha256:ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+              "content_sha256": "ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+              "media_type": "application/octet-stream",
+              "revision": 1,
+              "schema_id": "imbra.dataset.exchange-request",
+              "schema_version": "1.0.0",
+              "size_bytes": 657
+            },
+            "collection": "dataset",
+            "collection_revision": 2,
+            "conversation": null,
+            "created_at": "2026-09-14T01:00:16.946974+00:00",
+            "digest": "476787b147800f9c6df79d07ebc85dd58f4dd1b31b40d20d41ac923126b93a5c",
+            "error": null,
+            "id": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+            "integration": "managed-dataset:e4aeb49e8d9e5195c8727c3c6f89b33bfecd89dde5446ede6726a09c320c01e5",
+            "message": null,
+            "operation": "http-dataset-gather",
+            "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+            "plan_revision": 1,
+            "previous_digest": null,
+            "project": "project",
+            "receipt": null,
+            "recorded_by": "owner",
+            "remote_principal": "agent:synthetic",
+            "remote_task": null,
+            "revision": 1,
+            "schema_version": "1.0.0",
+            "scope": "external-delivery-only",
+            "state": "prepared",
+            "task": "gather"
+          },
+          "request": "prepare-http",
+          "revision": 2,
+          "schema_version": "1.0.0"
+        },
+        "account": "account",
+        "action": "prepare",
+        "collection": "dataset",
+        "extensions": {},
+        "outcome": "accepted",
+        "project": "project",
+        "rejection": null,
+        "request": "prepare-http",
+        "request_body": {
+          "destination": "a2a",
+          "expected_revision": 1,
+          "instruction": "Gather native observations with exact evidence.",
+          "native_refs": [
+            {
+              "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+              "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+              "media_type": "text/csv",
+              "revision": 1,
+              "schema_id": "fixture.csv",
+              "schema_version": "1.0.0",
+              "size_bytes": 23
+            }
+          ],
+          "operation": "http-dataset-gather",
+          "requirement_ids": [
+            "temperature"
+          ]
+        },
+        "request_digest": "60d4e460dd8f9428caed388eee78bbf29798bc3fa0dcf1eef03589d0cb94c486",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-10",
+      "definition": "dataset_exchange_read_result",
+      "value": {
+        "collection": {
+          "actor": "owner",
+          "can_contribute": true,
+          "can_prepare_delivery": true,
+          "can_record_delivery": false,
+          "can_review": true,
+          "collection": "dataset",
+          "counts": {
+            "contributions": 0,
+            "deliveries": 1,
+            "reviews": 0,
+            "versions": 0
+          },
+          "created_at": "2026-09-14T01:00:16.903489+00:00",
+          "current_plan": true,
+          "id": "dataset",
+          "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+          "plan_revision": 1,
+          "project": "project",
+          "revision": 2,
+          "schema_version": "1.0.0",
+          "spec": {
+            "downstream_tasks": [
+              "simulate"
+            ],
+            "purpose": "Gather physical evidence",
+            "requirements": [
+              {
+                "acceptance": "Check declared units",
+                "expected_fidelity": "native",
+                "id": "temperature",
+                "statement": "Temperature observations"
+              },
+              {
+                "acceptance": "",
+                "expected_fidelity": "unspecified",
+                "id": "calibration",
+                "statement": "Instrument calibration"
+              }
+            ],
+            "sources": [
+              {
+                "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                "media_type": "text/csv",
+                "revision": 1,
+                "schema_id": "fixture.csv",
+                "schema_version": "1.0.0",
+                "size_bytes": 23
+              }
+            ],
+            "title": "Observations"
+          },
+          "spec_digest": "e0bdf96da052239ccff03780f79a9abff4d9d7dac36c6b2f12e04718ebffa9f7",
+          "stale_reason": null,
+          "task": "gather"
+        },
+        "delivery": {
+          "artifact": {
+            "artifact_id": "sha256:ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+            "content_sha256": "ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+            "media_type": "application/octet-stream",
+            "revision": 1,
+            "schema_id": "imbra.dataset.exchange-request",
+            "schema_version": "1.0.0",
+            "size_bytes": 657
+          },
+          "collection": "dataset",
+          "collection_revision": 2,
+          "conversation": null,
+          "created_at": "2026-09-14T01:00:16.946974+00:00",
+          "digest": "476787b147800f9c6df79d07ebc85dd58f4dd1b31b40d20d41ac923126b93a5c",
+          "error": null,
+          "id": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+          "integration": "managed-dataset:e4aeb49e8d9e5195c8727c3c6f89b33bfecd89dde5446ede6726a09c320c01e5",
+          "message": null,
+          "operation": "http-dataset-gather",
+          "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+          "plan_revision": 1,
+          "previous_digest": null,
+          "project": "project",
+          "receipt": null,
+          "recorded_by": "owner",
+          "remote_principal": "agent:synthetic",
+          "remote_task": null,
+          "revision": 1,
+          "schema_version": "1.0.0",
+          "scope": "external-delivery-only",
+          "state": "prepared",
+          "task": "gather"
+        },
+        "destination": {
+          "can_reconcile": true,
+          "can_send": true,
+          "id": "a2a",
+          "integration": "managed-dataset:e4aeb49e8d9e5195c8727c3c6f89b33bfecd89dde5446ede6726a09c320c01e5",
+          "label": "Synthetic a2a",
+          "limitation": "The HTTPS agent card matches the saved A2A 1.0 JSONRPC dataset profile. RPC authentication and task execution remain untested.",
+          "mode": "synthetic",
+          "remote_principal": "agent:synthetic"
+        },
+        "extensions": {},
+        "request_document": {
+          "binding": {
+            "collection": "dataset",
+            "content_revision": 1,
+            "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+            "plan_revision": 1,
+            "project": "project",
+            "task": "gather"
+          },
+          "instruction": "Gather native observations with exact evidence.",
+          "native_refs": [
+            {
+              "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+              "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+              "media_type": "text/csv",
+              "revision": 1,
+              "schema_id": "fixture.csv",
+              "schema_version": "1.0.0",
+              "size_bytes": 23
+            }
+          ],
+          "operation": "http-dataset-gather",
+          "requirement_ids": [
+            "temperature"
+          ],
+          "schema": "urn:imbra:dataset-request:1"
+        },
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-11",
+      "definition": "dataset_exchange_submission_receipt",
+      "value": {
+        "accepted": {
+          "action": "send",
+          "collection": {
+            "actor": "owner",
+            "can_contribute": true,
+            "can_prepare_delivery": true,
+            "can_record_delivery": false,
+            "can_review": true,
+            "collection": "dataset",
+            "counts": {
+              "contributions": 0,
+              "deliveries": 3,
+              "reviews": 0,
+              "versions": 0
+            },
+            "created_at": "2026-09-14T01:00:16.903489+00:00",
+            "current_plan": true,
+            "id": "dataset",
+            "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+            "plan_revision": 1,
+            "project": "project",
+            "revision": 4,
+            "schema_version": "1.0.0",
+            "spec": {
+              "downstream_tasks": [
+                "simulate"
+              ],
+              "purpose": "Gather physical evidence",
+              "requirements": [
+                {
+                  "acceptance": "Check declared units",
+                  "expected_fidelity": "native",
+                  "id": "temperature",
+                  "statement": "Temperature observations"
+                },
+                {
+                  "acceptance": "",
+                  "expected_fidelity": "unspecified",
+                  "id": "calibration",
+                  "statement": "Instrument calibration"
+                }
+              ],
+              "sources": [
+                {
+                  "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                  "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                  "media_type": "text/csv",
+                  "revision": 1,
+                  "schema_id": "fixture.csv",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 23
+                }
+              ],
+              "title": "Observations"
+            },
+            "spec_digest": "e0bdf96da052239ccff03780f79a9abff4d9d7dac36c6b2f12e04718ebffa9f7",
+            "stale_reason": null,
+            "task": "gather"
+          },
+          "delivery": {
+            "artifact": {
+              "artifact_id": "sha256:ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+              "content_sha256": "ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+              "media_type": "application/octet-stream",
+              "revision": 1,
+              "schema_id": "imbra.dataset.exchange-request",
+              "schema_version": "1.0.0",
+              "size_bytes": 657
+            },
+            "collection": "dataset",
+            "collection_revision": 4,
+            "conversation": "remote-context-1",
+            "created_at": "2026-09-14T01:00:16.981445+00:00",
+            "digest": "30d62273d924c0a334a9ab1079e831aa331ccd6d98c5063c1a31674ea77bdded",
+            "error": null,
+            "id": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+            "integration": "managed-dataset:e4aeb49e8d9e5195c8727c3c6f89b33bfecd89dde5446ede6726a09c320c01e5",
+            "message": null,
+            "operation": "http-dataset-gather",
+            "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+            "plan_revision": 1,
+            "previous_digest": "4ae69925178f26374da46025314ee9cc86613392c8580079096950168e3990f5",
+            "project": "project",
+            "receipt": {
+              "artifact_id": "sha256:a16128ed4b59b4a138d544f04c6a6c89f6bee98bc45ca463692cb2e470e4124a",
+              "content_sha256": "a16128ed4b59b4a138d544f04c6a6c89f6bee98bc45ca463692cb2e470e4124a",
+              "media_type": "application/octet-stream",
+              "revision": 1,
+              "schema_id": "imbra.dataset.exchange-receipt",
+              "schema_version": "1.0.0",
+              "size_bytes": 2681
+            },
+            "recorded_by": "owner",
+            "remote_principal": "agent:synthetic",
+            "remote_task": "remote-task-1",
+            "revision": 3,
+            "schema_version": "1.0.0",
+            "scope": "external-delivery-only",
+            "state": "sent",
+            "task": "gather"
+          },
+          "observation": {
+            "contributions_admitted": 0,
+            "error": null,
+            "outcome": "sent",
+            "remote_state": "TASK_STATE_COMPLETED"
+          },
+          "request": "send-http",
+          "request_body": {
+            "delivery": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+            "expected_revision": 2
+          },
+          "request_digest": "97d3c100c1133e4dc6bd2c9425b485748805c8331bc34fa5609991f9ea27edad",
+          "request_document": {
+            "binding": {
+              "collection": "dataset",
+              "content_revision": 1,
+              "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+              "plan_revision": 1,
+              "project": "project",
+              "task": "gather"
+            },
+            "instruction": "Gather native observations with exact evidence.",
+            "native_refs": [
+              {
+                "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                "media_type": "text/csv",
+                "revision": 1,
+                "schema_id": "fixture.csv",
+                "schema_version": "1.0.0",
+                "size_bytes": 23
+              }
+            ],
+            "operation": "http-dataset-gather",
+            "requirement_ids": [
+              "temperature"
+            ],
+            "schema": "urn:imbra:dataset-request:1"
+          },
+          "schema_version": "1.0.0"
+        },
+        "account": "account",
+        "action": "send",
+        "collection": "dataset",
+        "extensions": {},
+        "outcome": "accepted",
+        "project": "project",
+        "rejection": null,
+        "request": "send-http",
+        "request_body": {
+          "delivery": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+          "expected_revision": 2
+        },
+        "request_digest": "97d3c100c1133e4dc6bd2c9425b485748805c8331bc34fa5609991f9ea27edad",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-12",
+      "definition": "dataset_exchange_submission_receipt",
+      "value": {
+        "accepted": {
+          "action": "send",
+          "collection": {
+            "actor": "owner",
+            "can_contribute": true,
+            "can_prepare_delivery": true,
+            "can_record_delivery": false,
+            "can_review": true,
+            "collection": "dataset",
+            "counts": {
+              "contributions": 0,
+              "deliveries": 3,
+              "reviews": 0,
+              "versions": 0
+            },
+            "created_at": "2026-09-14T01:00:16.903489+00:00",
+            "current_plan": true,
+            "id": "dataset",
+            "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+            "plan_revision": 1,
+            "project": "project",
+            "revision": 4,
+            "schema_version": "1.0.0",
+            "spec": {
+              "downstream_tasks": [
+                "simulate"
+              ],
+              "purpose": "Gather physical evidence",
+              "requirements": [
+                {
+                  "acceptance": "Check declared units",
+                  "expected_fidelity": "native",
+                  "id": "temperature",
+                  "statement": "Temperature observations"
+                },
+                {
+                  "acceptance": "",
+                  "expected_fidelity": "unspecified",
+                  "id": "calibration",
+                  "statement": "Instrument calibration"
+                }
+              ],
+              "sources": [
+                {
+                  "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                  "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                  "media_type": "text/csv",
+                  "revision": 1,
+                  "schema_id": "fixture.csv",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 23
+                }
+              ],
+              "title": "Observations"
+            },
+            "spec_digest": "e0bdf96da052239ccff03780f79a9abff4d9d7dac36c6b2f12e04718ebffa9f7",
+            "stale_reason": null,
+            "task": "gather"
+          },
+          "delivery": {
+            "artifact": {
+              "artifact_id": "sha256:ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+              "content_sha256": "ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+              "media_type": "application/octet-stream",
+              "revision": 1,
+              "schema_id": "imbra.dataset.exchange-request",
+              "schema_version": "1.0.0",
+              "size_bytes": 657
+            },
+            "collection": "dataset",
+            "collection_revision": 4,
+            "conversation": "remote-context-1",
+            "created_at": "2026-09-14T01:00:16.981445+00:00",
+            "digest": "30d62273d924c0a334a9ab1079e831aa331ccd6d98c5063c1a31674ea77bdded",
+            "error": null,
+            "id": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+            "integration": "managed-dataset:e4aeb49e8d9e5195c8727c3c6f89b33bfecd89dde5446ede6726a09c320c01e5",
+            "message": null,
+            "operation": "http-dataset-gather",
+            "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+            "plan_revision": 1,
+            "previous_digest": "4ae69925178f26374da46025314ee9cc86613392c8580079096950168e3990f5",
+            "project": "project",
+            "receipt": {
+              "artifact_id": "sha256:a16128ed4b59b4a138d544f04c6a6c89f6bee98bc45ca463692cb2e470e4124a",
+              "content_sha256": "a16128ed4b59b4a138d544f04c6a6c89f6bee98bc45ca463692cb2e470e4124a",
+              "media_type": "application/octet-stream",
+              "revision": 1,
+              "schema_id": "imbra.dataset.exchange-receipt",
+              "schema_version": "1.0.0",
+              "size_bytes": 2681
+            },
+            "recorded_by": "owner",
+            "remote_principal": "agent:synthetic",
+            "remote_task": "remote-task-1",
+            "revision": 3,
+            "schema_version": "1.0.0",
+            "scope": "external-delivery-only",
+            "state": "sent",
+            "task": "gather"
+          },
+          "observation": {
+            "contributions_admitted": 0,
+            "error": null,
+            "outcome": "sent",
+            "remote_state": "TASK_STATE_COMPLETED"
+          },
+          "request": "send-http",
+          "request_body": {
+            "delivery": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+            "expected_revision": 2
+          },
+          "request_digest": "97d3c100c1133e4dc6bd2c9425b485748805c8331bc34fa5609991f9ea27edad",
+          "request_document": {
+            "binding": {
+              "collection": "dataset",
+              "content_revision": 1,
+              "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+              "plan_revision": 1,
+              "project": "project",
+              "task": "gather"
+            },
+            "instruction": "Gather native observations with exact evidence.",
+            "native_refs": [
+              {
+                "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                "media_type": "text/csv",
+                "revision": 1,
+                "schema_id": "fixture.csv",
+                "schema_version": "1.0.0",
+                "size_bytes": 23
+              }
+            ],
+            "operation": "http-dataset-gather",
+            "requirement_ids": [
+              "temperature"
+            ],
+            "schema": "urn:imbra:dataset-request:1"
+          },
+          "schema_version": "1.0.0"
+        },
+        "account": "account",
+        "action": "send",
+        "collection": "dataset",
+        "extensions": {},
+        "outcome": "accepted",
+        "project": "project",
+        "rejection": null,
+        "request": "send-http",
+        "request_body": {
+          "delivery": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+          "expected_revision": 2
+        },
+        "request_digest": "97d3c100c1133e4dc6bd2c9425b485748805c8331bc34fa5609991f9ea27edad",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-13",
+      "definition": "dataset_exchange_submission_receipt",
+      "value": {
+        "accepted": {
+          "action": "reconcile",
+          "collection": {
+            "actor": "owner",
+            "can_contribute": true,
+            "can_prepare_delivery": true,
+            "can_record_delivery": false,
+            "can_review": true,
+            "collection": "dataset",
+            "counts": {
+              "contributions": 1,
+              "deliveries": 3,
+              "reviews": 0,
+              "versions": 0
+            },
+            "created_at": "2026-09-14T01:00:16.903489+00:00",
+            "current_plan": true,
+            "id": "dataset",
+            "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+            "plan_revision": 1,
+            "project": "project",
+            "revision": 6,
+            "schema_version": "1.0.0",
+            "spec": {
+              "downstream_tasks": [
+                "simulate"
+              ],
+              "purpose": "Gather physical evidence",
+              "requirements": [
+                {
+                  "acceptance": "Check declared units",
+                  "expected_fidelity": "native",
+                  "id": "temperature",
+                  "statement": "Temperature observations"
+                },
+                {
+                  "acceptance": "",
+                  "expected_fidelity": "unspecified",
+                  "id": "calibration",
+                  "statement": "Instrument calibration"
+                }
+              ],
+              "sources": [
+                {
+                  "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                  "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                  "media_type": "text/csv",
+                  "revision": 1,
+                  "schema_id": "fixture.csv",
+                  "schema_version": "1.0.0",
+                  "size_bytes": 23
+                }
+              ],
+              "title": "Observations"
+            },
+            "spec_digest": "e0bdf96da052239ccff03780f79a9abff4d9d7dac36c6b2f12e04718ebffa9f7",
+            "stale_reason": null,
+            "task": "gather"
+          },
+          "delivery": {
+            "artifact": {
+              "artifact_id": "sha256:ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+              "content_sha256": "ff2354aa783064d99e9faefcdca148f28584e8d79c42ba2fc95027e7f8a6acec",
+              "media_type": "application/octet-stream",
+              "revision": 1,
+              "schema_id": "imbra.dataset.exchange-request",
+              "schema_version": "1.0.0",
+              "size_bytes": 657
+            },
+            "collection": "dataset",
+            "collection_revision": 4,
+            "conversation": "remote-context-1",
+            "created_at": "2026-09-14T01:00:16.981445+00:00",
+            "digest": "30d62273d924c0a334a9ab1079e831aa331ccd6d98c5063c1a31674ea77bdded",
+            "error": null,
+            "id": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+            "integration": "managed-dataset:e4aeb49e8d9e5195c8727c3c6f89b33bfecd89dde5446ede6726a09c320c01e5",
+            "message": null,
+            "operation": "http-dataset-gather",
+            "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+            "plan_revision": 1,
+            "previous_digest": "4ae69925178f26374da46025314ee9cc86613392c8580079096950168e3990f5",
+            "project": "project",
+            "receipt": {
+              "artifact_id": "sha256:a16128ed4b59b4a138d544f04c6a6c89f6bee98bc45ca463692cb2e470e4124a",
+              "content_sha256": "a16128ed4b59b4a138d544f04c6a6c89f6bee98bc45ca463692cb2e470e4124a",
+              "media_type": "application/octet-stream",
+              "revision": 1,
+              "schema_id": "imbra.dataset.exchange-receipt",
+              "schema_version": "1.0.0",
+              "size_bytes": 2681
+            },
+            "recorded_by": "owner",
+            "remote_principal": "agent:synthetic",
+            "remote_task": "remote-task-1",
+            "revision": 3,
+            "schema_version": "1.0.0",
+            "scope": "external-delivery-only",
+            "state": "sent",
+            "task": "gather"
+          },
+          "observation": {
+            "contributions_admitted": 1,
+            "error": null,
+            "outcome": "observed",
+            "remote_state": "TASK_STATE_COMPLETED"
+          },
+          "request": "reconcile-http",
+          "request_body": {
+            "delivery": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+            "expected_revision": 4
+          },
+          "request_digest": "7aba99bd3292bd466609f00ee415987a1e54109c054ee4d304de21d5c33a93da",
+          "request_document": {
+            "binding": {
+              "collection": "dataset",
+              "content_revision": 1,
+              "plan_digest": "da9c74e5306b7e451f5204a1df3af7eafc72b5c796f7cf0312127823c3fd1f86",
+              "plan_revision": 1,
+              "project": "project",
+              "task": "gather"
+            },
+            "instruction": "Gather native observations with exact evidence.",
+            "native_refs": [
+              {
+                "artifact_id": "sha256:7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                "content_sha256": "7d0c8db1cd463f8eb5212fcb34e318061a6d17acd73583cda3987bf68eef80a9",
+                "media_type": "text/csv",
+                "revision": 1,
+                "schema_id": "fixture.csv",
+                "schema_version": "1.0.0",
+                "size_bytes": 23
+              }
+            ],
+            "operation": "http-dataset-gather",
+            "requirement_ids": [
+              "temperature"
+            ],
+            "schema": "urn:imbra:dataset-request:1"
+          },
+          "schema_version": "1.0.0"
+        },
+        "account": "account",
+        "action": "reconcile",
+        "collection": "dataset",
+        "extensions": {},
+        "outcome": "accepted",
+        "project": "project",
+        "rejection": null,
+        "request": "reconcile-http",
+        "request_body": {
+          "delivery": "exchange:6c3bcb2a937293f3cd7965615ca34bf8fb91012a94501e352a84115ab9eaf760",
+          "expected_revision": 4
+        },
+        "request_digest": "7aba99bd3292bd466609f00ee415987a1e54109c054ee4d304de21d5c33a93da",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-14",
+      "definition": "dataset_connection_mutation_result",
+      "value": {
+        "connection": {
+          "config": {
+            "enabled": true,
+            "label": "Synthetic slack",
+            "options": {
+              "app": "A123",
+              "bot": "B123",
+              "channel": "C123",
+              "team": "T123",
+              "users": [
+                "U123"
+              ]
+            },
+            "protocol": "slack"
+          },
+          "credential_status": "missing",
+          "id": "slack",
+          "last_test": null,
+          "local_principal": "owner",
+          "mode": "synthetic",
+          "revision": 2
+        },
+        "extensions": {},
+        "project": "project",
+        "removed": true,
+        "request": "remove-http",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-15",
+      "definition": "dataset_connection_list",
+      "value": {
+        "can_manage": true,
+        "connections": [
+          {
+            "config": {
+              "enabled": true,
+              "label": "Synthetic a2a",
+              "options": {
+                "agent_card": {
+                  "capabilities": {
+                    "extensions": [
+                      {
+                        "required": true,
+                        "uri": "urn:imbra:project-dataset:1"
+                      }
+                    ]
+                  },
+                  "defaultInputModes": [
+                    "application/json"
+                  ],
+                  "defaultOutputModes": [
+                    "application/json"
+                  ],
+                  "description": "Fixture",
+                  "name": "Synthetic agent",
+                  "securityRequirements": [
+                    {
+                      "schemes": {
+                        "bearer": {
+                          "list": []
+                        }
+                      }
+                    }
+                  ],
+                  "securitySchemes": {
+                    "bearer": {
+                      "httpAuthSecurityScheme": {
+                        "scheme": "Bearer"
+                      }
+                    }
+                  },
+                  "skills": [
+                    {
+                      "description": "Synthetic",
+                      "id": "gather",
+                      "name": "Gather",
+                      "tags": [
+                        "dataset"
+                      ]
+                    }
+                  ],
+                  "supportedInterfaces": [
+                    {
+                      "protocolBinding": "JSONRPC",
+                      "protocolVersion": "1.0",
+                      "url": "https://synthetic-agent.invalid/a2a"
+                    }
+                  ],
+                  "version": "1"
+                },
+                "card_url": "https://synthetic-agent.invalid/.well-known/agent-card.json",
+                "endpoint": "https://synthetic-agent.invalid/a2a",
+                "remote_principal": "agent:synthetic",
+                "security_scheme": "bearer",
+                "tenant": null
+              },
+              "protocol": "a2a"
+            },
+            "credential_status": "stored",
+            "id": "a2a",
+            "last_test": {
+              "checked_at": 1789347616.929375,
+              "revision": 1,
+              "status": "passed",
+              "summary": "The HTTPS agent card matches the saved A2A 1.0 JSONRPC dataset profile. RPC authentication and task execution remain untested."
+            },
+            "local_principal": "owner",
+            "mode": "synthetic",
+            "revision": 1
+          }
+        ],
+        "extensions": {},
+        "project": "project",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "managed-connection-16",
+      "definition": "dataset_connection_test_result",
+      "value": {
+        "connection": {
+          "config": {
+            "enabled": true,
+            "label": "Synthetic a2a",
+            "options": {
+              "agent_card": {
+                "capabilities": {
+                  "extensions": [
+                    {
+                      "required": true,
+                      "uri": "urn:imbra:project-dataset:1"
+                    }
+                  ]
+                },
+                "defaultInputModes": [
+                  "application/json"
+                ],
+                "defaultOutputModes": [
+                  "application/json"
+                ],
+                "description": "Fixture",
+                "name": "Synthetic agent",
+                "securityRequirements": [
+                  {
+                    "schemes": {
+                      "bearer": {
+                        "list": []
+                      }
+                    }
+                  }
+                ],
+                "securitySchemes": {
+                  "bearer": {
+                    "httpAuthSecurityScheme": {
+                      "scheme": "Bearer"
+                    }
+                  }
+                },
+                "skills": [
+                  {
+                    "description": "Synthetic",
+                    "id": "gather",
+                    "name": "Gather",
+                    "tags": [
+                      "dataset"
+                    ]
+                  }
+                ],
+                "supportedInterfaces": [
+                  {
+                    "protocolBinding": "JSONRPC",
+                    "protocolVersion": "1.0",
+                    "url": "https://synthetic-agent.invalid/a2a"
+                  }
+                ],
+                "version": "1"
+              },
+              "card_url": "https://synthetic-agent.invalid/.well-known/agent-card.json",
+              "endpoint": "https://synthetic-agent.invalid/a2a",
+              "remote_principal": "agent:synthetic",
+              "security_scheme": "bearer",
+              "tenant": null
+            },
+            "protocol": "a2a"
+          },
+          "credential_status": "stored",
+          "id": "a2a",
+          "last_test": {
+            "checked_at": 1789347617.037038,
+            "revision": 1,
+            "status": "failed",
+            "summary": "Connection test failed. Check the configured endpoint, identity, credentials and protocol profile."
+          },
+          "local_principal": "owner",
+          "mode": "synthetic",
+          "revision": 1
+        },
+        "extensions": {},
+        "project": "project",
+        "schema_version": "1.0.0"
+      }
+    }
+  ]
+}
