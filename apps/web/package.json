@@ -13,6 +13,6 @@
   "dependencies": {
     "@imbra/client-contracts": "0.2.1",
     "@imbra/localization": "0.2.1",
-    "three": "0.170.0"
+    "three": "0.187.0"
   }
 }
